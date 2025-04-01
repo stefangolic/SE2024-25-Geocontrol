@@ -40,11 +40,20 @@ GeoControl is a software system designed for monitoring physical and environment
 
 # Business Model
 
+Lo sviluppo dell'app è commissionato da "Union of Mountain Communities of the Piedmont region", ma la vendita è aperta ad enti pubblici e privati.
+
+Il software è gratis per l'ente che l'ha commissionato, ma per altri enti è stato pensato un "software as a service"/"one time payment".
+
 # Stakeholders
 
-| Stakeholder name | Description |
-| :--------------: | :---------: |
-| Stakeholder x..  |             |
+| Stakeholder name                          | Description |
+| :--------------:                          | :---------: |
+| Concorrenza                               | Altre aziende che producono software simile |
+| Committente                               | "Union of Mountain Communities of the Piedmont region", l'ente che ha commissionato il software |
+| Utente (Admin, Operatore, Visualizzatore) | Coloro che usufruiscono del software |
+| Produttori di hardware (gateway, sensor)  | Aziende che forniscono hardare quali gateway e sersor necessarie per la messa in opera del prodotto |
+| Compratore del software                   | Coloro che acquistano il servizio |
+| Internet sevice provider                  | Aziende che forniscono servizi di interconnetività |
 
 # Context Diagram and interfaces
 
@@ -59,9 +68,12 @@ GeoControl is a software system designed for monitoring physical and environment
 \<describe here each interface in the context diagram>
 
 
-|   Actor   | Logical Interface | Physical Interface |
-| :-------: | :---------------: | :----------------: |
-| Actor x.. |                   |                    |
+|   Actor        | Logical Interface    | Physical Interface    |
+| :-------:      | :---------------:    | :----------------:    |
+| Admin          | GUI                  | Schermo, tastiera     |
+| Operatore      | GUI                  | Schermo, tastiera     |
+| Visualizzatore | GUI                  | Schermo, tastiera     |
+| Gateway        | API                  | Internet connection   |
 
 # Stories and personas
 
@@ -71,6 +83,8 @@ GeoControl is a software system designed for monitoring physical and environment
 
 \<stories will be formalized later as scenarios in use cases>
 
+Admin: 
+
 # Functional and non functional requirements
 
 ## Functional Requirements
@@ -79,11 +93,49 @@ GeoControl is a software system designed for monitoring physical and environment
 
 \<they match to high level use cases>
 
-|  ID   | Description |
-| :---: | :---------: |
-|  FR1  |             |
-|  FR2  |             |
-| FRx.. |             |
+|   ID    |                              Name                              |
+| :-----: | :------------------------------------------------------------: |
+| **FR1** |                       **Manage account**                       |
+|  FR1.1  |                             Login                              |
+|  FR1.2  |                             Logout                             |
+|  FR1.3  |                   Create a new user account                    |
+| **FR2** |                        **Manage users**                        |
+|  FR2.1  |                   Show the list of all users                   |
+|  FR2.2  |             Show the information of a single user              |
+|  FR2.3  |                           Delete user                          |
+| **FR3** |                      **Manage network**                        |
+|  FR3.1  |                 Show the list of all networks                  |
+|  FR3.2  |                      Create a new network                      |
+|  FR3.3  |           Show the information of a single network             |
+|  FR3.4  |                     Update a single network                    |
+|  FR3.5  |                         Delete a network                       |
+| **FR4** |                       **Manage gateways**                      |
+|  FR4.1  |           Show the list of all gateways of a network           |
+|  FR4.2  |               Create a new gateway for a network               |
+|  FR4.3  |           Show the information of a single gateway             |
+|  FR4.4  |                     Update a single gateway                    |
+|  FR4.5  |                         Delete a gateway                       |
+| **FR5** |                        **Manage sensors**                      |
+|  FR5.1  |           Show the list of all sensors of a gateway            |
+|  FR5.2  |               Create a new sensor for a gateway                |
+|  FR5.3  |           Show the information of a single sensor              |
+|  FR5.4  |                     Update a single sensor                     |
+|  FR5.5  |                         Delete a sensor                        |
+| **FR6** |                      **Manage Measurements**                   |
+|  FR6.1  | Show the list of all measurements for a set of sensors of a specific network |
+|  FR6.2  |    Show statistics for a set of sensors of a specific network  |
+|  FR6.3  | Show the list of all outliers for a set of sensors of a specific network |
+|  FR6.4  |                 Store a measurement for a sensor               |
+|  FR6.4.1|Convert and store timestamp in ISO 8601 format using UTC timezone|
+|  FR6.5  |     Show the list of all measurements for a specific sensor    |
+|  FR6.6  |             Show statistics for a specific sensor              |
+|  FR6.7  |show the list of all outliers measurements for a specific sensor|
+| **FR7** |               **Compute Measurements statistics**              |
+|  FR7.1  |                 Compute mean given a time span                 |
+|  FR7.2  |               Compute variance given a time span               |
+|  FR7.3  |               Compute upper and lower threasholds               |
+|  FR7.3  | Flag values higher than upper threashold and lower than lower threashold |
+
 
 ## Non Functional Requirements
 
@@ -91,9 +143,11 @@ GeoControl is a software system designed for monitoring physical and environment
 
 |   ID    | Type (efficiency, reliability, ..) | Description | Refers to |
 | :-----: | :--------------------------------: | :---------: | :-------: |
-|  NFR1   |                                    |             |           |
-|  NFR2   |                                    |             |           |
-|  NFR3   |                                    |             |           |
+|  NFR1   | Usability                          |             |           |
+|  NFR2   | Privacy                            | Sensitive data shall be preserved according to GDPR |           |
+|  NFR3   | Reliability                        | No more than six measurements per year, per sensor, are lost |           |
+|  NFR4   | Reliability                        | System downtime shall be less than 30 minutes per week  |           |
+|  NFR5   | Domain                             | Client should be able to convert timestamp to their local timezone |           |
 | NFRx .. |                                    |             |           |
 
 # Use case diagram and use cases
