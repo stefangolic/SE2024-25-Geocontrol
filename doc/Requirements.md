@@ -63,6 +63,8 @@ Il software è gratis per l'ente che l'ha commissionato, ma per altri enti è st
 
 \<actors are a subset of stakeholders>
 
+![Context diagram](./images/context_diagram.jpg)
+
 ## Interfaces
 
 \<describe here each interface in the context diagram>
