@@ -42,7 +42,7 @@ GeoControl is a software system designed for monitoring physical and environment
 
 Lo sviluppo dell'app è commissionato da "Union of Mountain Communities of the Piedmont region", ma la vendita è aperta ad enti pubblici e privati.
 
-Il software è gratis per l'ente che l'ha commissionato, ma per altri enti è stato pensato un "software as a service"/"one time payment".
+Il software è gratis per l'ente che l'ha commissionato, ma per altri enti è stato pensato un "software as a service" con abbonamento annuale. Il pagamento avviene fuori dall'applicazione.
 
 # Stakeholders
 
@@ -50,7 +50,9 @@ Il software è gratis per l'ente che l'ha commissionato, ma per altri enti è st
 | :--------------:                          | :---------: |
 | Concorrenza                               | Altre aziende che producono software simile |
 | Committente                               | "Union of Mountain Communities of the Piedmont region", l'ente che ha commissionato il software |
-| Utente (Admin, Operatore, Visualizzatore) | Coloro che usufruiscono del software |
+| Admin                                     | Utente con accesso a tutte le funzionalità |
+| Operatore                                 | Utente con accesso a funzionalità di gestione e     visualizzazione|
+| Visualizzatore                            | Utente con accesso alle sole funzionalità di visualizzazione |
 | Produttori di hardware (gateway, sensor)  | Aziende che forniscono hardare quali gateway e sersor necessarie per la messa in opera del prodotto |
 | Compratore del software                   | Coloro che acquistano il servizio |
 | Internet sevice provider                  | Aziende che forniscono servizi di interconnetività |
@@ -75,6 +77,7 @@ Il software è gratis per l'ente che l'ha commissionato, ma per altri enti è st
 | Admin          | GUI                  | Schermo, tastiera     |
 | Operatore      | GUI                  | Schermo, tastiera     |
 | Visualizzatore | GUI                  | Schermo, tastiera     |
+| Utente non autenticato| GUI               | Schermo, tastiera     |
 | Gateway        | API                  | Internet connection   |
 
 # Stories and personas
@@ -85,7 +88,29 @@ Il software è gratis per l'ente che l'ha commissionato, ma per altri enti è st
 
 \<stories will be formalized later as scenarios in use cases>
 
-Admin: 
+Persona 1:
+Laura, 29 anni, è una tecnica ambientale che lavora per l’ufficio regionale. Deve monitorare sensori ambientali installati in aree montane e analizzare i dati raccolti.
+
+Story:
+Laura vuole verificare se ci sono anomalie nei dati. Apre il pannello di analisi, imposta un intervallo temporale e visualizza i valori fuori soglia evidenziati come outlier.
+
+Persona 2:
+Roberta, 45 anni, è responsabile IT per un ente regionale e si occupa della gestione degli utenti all’interno della piattaforma GeoControl. Supervisiona chi ha accesso a cosa, in base ai ruoli.
+
+Story:
+Roberta riceve la richiesta di accesso da parte di un nuovo operatore. Entra nella sezione di gestione utenti, crea il profilo, assegna il ruolo "Operatore".
+
+
+Persona 3:
+Chiara, 31 anni, è un’operatrice ambientale che lavora per un consorzio agricolo. Utilizza GeoControl per monitorare i dati raccolti da sensori installati in campi e serre.
+
+Story:
+Chiara sostituisce un vecchio sensore danneggiato in serra. Entra nel sistema, rimuove il dispositivo non funzionante e registra il nuovo con il suo MAC address.
+
+
+
+
+
 
 # Functional and non functional requirements
 
@@ -157,6 +182,8 @@ Admin:
 ## Use case diagram
 
 \<define here UML Use case diagram UCD summarizing all use cases, and their relationships>
+
+![Use case diagram](./images/use_case_diagram.png)
 
 \<next describe here each use case in the UCD>
 
