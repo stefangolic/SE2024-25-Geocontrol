@@ -65,7 +65,7 @@ Il software è gratis per l'ente che l'ha commissionato, ma per altri enti è st
 
 \<actors are a subset of stakeholders>
 
-![Context diagram](./images/context_diagram.jpg)
+![Context diagram](./images/context_diagram.png)
 
 ## Interfaces
 
@@ -74,10 +74,10 @@ Il software è gratis per l'ente che l'ha commissionato, ma per altri enti è st
 
 |   Actor        | Logical Interface    | Physical Interface    |
 | :-------:      | :---------------:    | :----------------:    |
-| Admin          | GUI                  | Schermo, tastiera     |
-| Operatore      | GUI                  | Schermo, tastiera     |
-| Visualizzatore | GUI                  | Schermo, tastiera     |
-| Utente non autenticato| GUI               | Schermo, tastiera     |
+| Admin          | GUI                  | Schermo, tastiera e mouse     |
+| Operatore      | GUI                  | Schermo, tastiera e mouse    |
+| Visualizzatore | GUI                  | Schermo, tastiera e mouse    |
+| Utente non autenticato| GUI               | Schermo, tastiera e mouse    |
 | Gateway        | API                  | Internet connection   |
 
 # Stories and personas
@@ -170,12 +170,11 @@ Chiara sostituisce un vecchio sensore danneggiato in serra. Entra nel sistema, r
 
 |   ID    | Type (efficiency, reliability, ..) | Description | Refers to |
 | :-----: | :--------------------------------: | :---------: | :-------: |
-|  NFR1   | Usability                          |             |           |
-|  NFR2   | Privacy                            | Sensitive data shall be preserved according to GDPR |           |
-|  NFR3   | Reliability                        | No more than six measurements per year, per sensor, are lost |           |
-|  NFR4   | Reliability                        | System downtime shall be less than 30 minutes per week  |           |
-|  NFR5   | Domain                             | Client should be able to convert timestamp to their local timezone |           |
-| NFRx .. |                                    |             |           |
+|  NFR1   | Privacy                            | Sensitive data shall be preserved according to GDPR | FR1, FR2          |
+|  NFR2   | Reliability                        | No more than six measurements per year, per sensor, are lost | FR6          |
+|  NFR3   | Reliability                        | System downtime shall be less than 1 minutes per week  | Tutti           |
+|  NFR4   | Domain                             | Il client deve essere in grado di convertire il timestamp da fusorario UTC a fusorario locale | FR6          |
+|  NFR5   | Domain                             | Il server deve ricevere i timestamp in formato ISO 8601 utilizzando il fusorario locale       | FR6          |
 
 # Use case diagram and use cases
 
@@ -236,10 +235,8 @@ Chiara sostituisce un vecchio sensore danneggiato in serra. Entra nel sistema, r
 
 # System Design
 
-\<describe here system design>
-
-\<must be consistent with Context diagram>
+![System Design](./images/system_design.png)
 
 # Deployment Diagram
 
-\<describe here deployment diagram >
+![Deployment Diagram](./images/deployment_diagram.png)
