@@ -40,22 +40,22 @@ GeoControl is a software system designed for monitoring physical and environment
 
 # Business Model
 
-Lo sviluppo dell'app è commissionato da "Union of Mountain Communities of the Piedmont region", ma la vendita è aperta ad enti pubblici e privati.
+The development of the app is commisioned by the Union of Mountain Communities of the Piedmont region, but thanks to the modularity of the application it is commercialized to public and private entities. Only the software for the backend is implemented and developed, the front end is already implemented, while the hardware and the firmware running on it is provided by another company. 
 
-Il software è gratis per l'ente che l'ha commissionato, ma per altri enti è stato pensato un "software as a service" con abbonamento annuale. Il pagamento avviene fuori dall'applicazione.
+The software is free of charge for what concernes buying the product for the entity that commisioned it, but for every other entity a software as a service with annual payment is implemented. The payment for the software is done outside the application.
 
 # Stakeholders
 
 | Stakeholder name                          | Description |
 | :--------------:                          | :---------: |
-| Concorrenza                               | Altre aziende che producono software simile |
-| Committente                               | "Union of Mountain Communities of the Piedmont region", l'ente che ha commissionato il software |
-| Admin                                     | Utente con accesso a tutte le funzionalità |
-| Operatore                                 | Utente con accesso a funzionalità di gestione e     visualizzazione|
-| Visualizzatore                            | Utente con accesso alle sole funzionalità di visualizzazione |
-| Produttori di hardware (gateway, sensor)  | Aziende che forniscono hardare quali gateway e sersor necessarie per la messa in opera del prodotto |
-| Compratore del software                   | Coloro che acquistano il servizio |
-| Internet sevice provider                  | Aziende che forniscono servizi di interconnetività |
+| Competitors                               | Companies that develop similar software |
+| Client                                    | "Union of Mountain Communities of the Piedmont region", the entity that commissioned the system |
+| Admin                                     | User with access to all functionalities |
+| Operator                                  | User with Management and Viewing functionalities |
+| Viewer                                    | User with only Viewing functionalities |
+| Hardware producers (gateway, sensor)      | Companies that build hardware such as sensors and gateways needed for the system |
+| Customers                                 | Customers who will use the system |
+| Internet sevice provider                  | Companies that provide internet services |
 
 # Context Diagram and interfaces
 
@@ -67,6 +67,8 @@ Il software è gratis per l'ente che l'ha commissionato, ma per altri enti è st
 
 ![Context diagram](./images/context_diagram.png)
 
+The gateway actor is outside the system and interacts with it by sending measurements.
+
 ## Interfaces
 
 \<describe here each interface in the context diagram>
@@ -74,10 +76,10 @@ Il software è gratis per l'ente che l'ha commissionato, ma per altri enti è st
 
 |   Actor        | Logical Interface    | Physical Interface    |
 | :-------:      | :---------------:    | :----------------:    |
-| Admin          | GUI                  | Schermo, tastiera e mouse     |
-| Operatore      | GUI                  | Schermo, tastiera e mouse    |
-| Visualizzatore | GUI                  | Schermo, tastiera e mouse    |
-| Utente non autenticato| GUI               | Schermo, tastiera e mouse    |
+| Admin          | GUI                  | Screen, Keyboard and mouse    |
+| Operator       | GUI                  | Screen, Keyboard and mouse    |
+| Viewer         | GUI                  | Screen, Keyboard and mouse    |
+| Non-authenticated User| GUI           | Screen, Keyboard and mouse    |
 | Gateway        | API                  | Internet connection   |
 
 # Stories and personas
@@ -88,24 +90,23 @@ Il software è gratis per l'ente che l'ha commissionato, ma per altri enti è st
 
 \<stories will be formalized later as scenarios in use cases>
 
-Persona 1:
-Laura, 29 anni, è una tecnica ambientale che lavora per l’ufficio regionale. Deve monitorare sensori ambientali installati in aree montane e analizzare i dati raccolti.
+Person 1:
+Laura, 29 years old, is an environmental technician working for the regional office. She is responsible for monitoring environmental sensors installed in mountainous areas and analyzing the collected data.
 
 Story:
-Laura vuole verificare se ci sono anomalie nei dati. Apre il pannello di analisi, imposta un intervallo temporale e visualizza i valori fuori soglia evidenziati come outlier.
+Laura wants to check for anomalies in the data. She opens the analysis panel, sets a time range, and views the out-of-threshold values highlighted as outliers.
 
-Persona 2:
-Roberta, 45 anni, è responsabile IT per un ente regionale e si occupa della gestione degli utenti all’interno della piattaforma GeoControl. Supervisiona chi ha accesso a cosa, in base ai ruoli.
-
-Story:
-Roberta riceve la richiesta di accesso da parte di un nuovo operatore. Entra nella sezione di gestione utenti, crea il profilo, assegna il ruolo "Operatore".
-
-
-Persona 3:
-Chiara, 31 anni, è un’operatrice ambientale che lavora per un consorzio agricolo. Utilizza GeoControl per monitorare i dati raccolti da sensori installati in campi e serre.
+Person 2:
+Roberta, 45 years old, is the IT manager for a regional agency and is responsible for user management within the GeoControl platform. She oversees who has access to what, based on roles.
 
 Story:
-Chiara sostituisce un vecchio sensore danneggiato in serra. Entra nel sistema, rimuove il dispositivo non funzionante e registra il nuovo con il suo MAC address.
+Roberta receives an access request from a new operator. She goes to the user management section, creates the profile, and assigns the "Operator" role.
+
+Person 3:
+Chiara, 31 years old, is an environmental operator working for an agricultural consortium. She uses GeoControl to monitor data collected from sensors installed in fields and greenhouses.
+
+Story:
+Chiara replaces an old damaged sensor in a greenhouse. She logs into the system, removes the non-functioning device, and registers the new one using its MAC address.
 
 
 
@@ -172,9 +173,8 @@ Chiara sostituisce un vecchio sensore danneggiato in serra. Entra nel sistema, r
 | :-----: | :--------------------------------: | :---------: | :-------: |
 |  NFR1   | Privacy                            | Sensitive data shall be preserved according to GDPR | FR1, FR2          |
 |  NFR2   | Reliability                        | No more than six measurements per year, per sensor, are lost | FR6          |
-|  NFR3   | Reliability                        | System downtime shall be less than 1 minutes per week  | Tutti           |
-|  NFR4   | Domain                             | Il client deve essere in grado di convertire il timestamp da fusorario UTC a fusorario locale | FR6          |
-|  NFR5   | Domain                             | Il server deve ricevere i timestamp in formato ISO 8601 utilizzando il fusorario locale       | FR6          |
+|  NFR3   | Domain                             | the Client should be able to convert timestamps from UTC to local timezone | FR6          |
+|  NFR4   | Domain                             | the Server must receive timestamps in ISO 8601 format with their local timezone | FR6          |
 
 # Use case diagram and use cases
 
@@ -227,11 +227,73 @@ Chiara sostituisce un vecchio sensore danneggiato in serra. Entra nel sistema, r
 
 ..
 
+### Use Case 1, Login (UC1)
+
+| Actors Involved  |          User           |
+| :--------------: | :---------------------: |
+|   Precondition   | User U is not logged in |
+|  Post condition  |     U is logged in      |
+| Nominal Scenario |      Scenario 1.1       |
+|     Variants     |          None           |
+|    Exceptions    | Scenario 1.2, 1.3, 1.4  |
+
+#### Scenario 1.1
+
+|  Scenario 1.1  |                                       Successful Login                                       |
+| :------------: | :------------------------------------------------------------------------------------------: |
+|  Precondition  |                                       U is registered                                        |
+| Post condition |                                        U is logged in                                        |
+|     Step#      |                                         Description                                          |
+|       1        |                              System asks for username, password                              |
+|       2        |                              User provides username, password.                               |
+|       3        |                               System reads username, password.                               |
+|       4        |                            System finds the user using provided username.                            |
+|       5        | System Retrieves password, compares it with the one provided. Passwords match, user is auhorized |
+
+#### Scenario 1.2
+
+|  Scenario 1.2  |                                           Invalid input data                                            |
+| :------------: | :-----------------------------------------------------------------------------------------------------: |
+|  Precondition  |                                             U is registered                                             |
+| Post condition |                                             U not logged in                                             |
+|     Step#      |                                               Description                                               |
+|       1        |                                      System asks for username, password                                 |
+|       2        |                                        User provides username, password.                                |
+|       3        |      System is not able to reads username and password due to invalid data. User is not authorized      |
+
+#### Scenario 1.3
+
+|  Scenario 1.3  |                                            Invalid password                                             |
+| :------------: | :-----------------------------------------------------------------------------------------------------: |
+|  Precondition  |                                             U is registered                                             |
+| Post condition |                                             U not logged in                                             |
+|     Step#      |                                               Description                                               |
+|       1        |                              System asks for username, password                              |
+|       2        |                              User provides username, password.                               |
+|       3        |                               System reads username, password.                               |
+|       4        |                            System finds the user using provided username.                            |
+|       5        | System Retrieves password, compares it with the one provided. Passwords do not match, user is auhorized |
+
+#### Scenario 1.4
+
+| Scenario 1.4   |                              User not registered                              |
+| -------------- | :---------------------------------------------------------------------------: |
+| Precondition   |                              U is not registered                              |
+| Post condition |                              User not logged in                               |
+| Step#          |                                  Description                                  |
+| 1              |                        System asks username password.                         |
+| 2              |                       User provides username, password.                       |
+| 3              |                        System reads username, password.                       |
+| 4              | System tries to find the user using the provided username. User is not found. User not authorized |
+
+
 # Glossary
 
 \<use UML class diagram to define important terms, or concepts in the domain of the application, and their relationships>
 
 \<concepts must be used consistently all over the document, ex in use cases, requirements etc>
+
+![Deployment Diagram](./images/glossary.png)
 
 # System Design
 
