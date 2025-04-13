@@ -286,6 +286,168 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 | 3              |                        System reads username, password.                       |
 | 4              | System tries to find the user using the provided username. User is not found. User not authorized |
 
+### Use case 5, Add Network (UC5)
+
+| Actors Involved  |                            User                                         |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | User U is authenticated with the role of operator/admin |
+|  Post condition  |  The system has created a network N   |
+| Nominal Scenario |         Scenario 5.1        |
+|     Variants     |                      None                    |
+|    Exceptions    |                        Scenario 5.2, 5.3                       |
+
+##### Scenario 5.1
+
+|  Scenario 5.1  |                             Add Network                                             |
+| :------------: | :------------------------------------------------------------------------: |
+|  Precondition  | None |
+| Post condition |  The system has created a network N   |
+|     Step#      |                                Description                                 |
+|       1        |  U asks the system to create a new network N                                                                          |
+|       2        |  System: asks to provide code, name and description                                                                          |
+|      3       |    U inserts the data                                                                        |
+|      4       |    System: checks the input. Input is valid                                                                        |
+|      5       |    System: creates a network N                                                                        |
+
+##### Scenario 5.2
+
+|  Scenario 5.2  |     Invalid Network data                                                                       |
+| :------------: | :------------------------------------------------------------------------: |
+|  Precondition  | None |
+| Post condition |  The system wasn't unable to create a network N and an error message is shown  |
+|     Step#      |                                Description                                 |
+|       1        |  U asks the system to create a new network N                                                                          |
+|       2        |  System: asks to provide code, name and description                                                                          |
+|      3       |    U inserts the data                                                                         |
+|      4       |   System: checks the input. Input error detected                                                                         |
+|      5       |   System: shows a message error                                                                         |
+
+##### Scenario 5.3
+
+|  Scenario 5.3  |     Network already exists                                                                       |
+| :------------: | :------------------------------------------------------------------------: |
+|  Precondition  | None |
+| Post condition | The system hasn't been able to create a network N and an error message is shown   |
+|     Step#      |                                Description                                 |
+|       1        |  U asks the system to create a new network N                                                                          |
+|       2        |  System: asks to provide code, name and description                                                                          |
+|      3       |    U inserts the data                                                                        |
+|      4       |    System: checks the input. Input is valid                                                                        |
+|      5       |    System: finds another network N' with N'.code=code                                                                        |
+|      6       |    System: shows a message error                                                                      |
+
+### Use case 6, Modify Network (UC6)
+
+| Actors Involved  |                        User                                             |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | User U is authenticated with the role of operator/admin  |
+|  Post condition  | The system has modified one ore more attributes on network N   |
+| Nominal Scenario |        6.1        |
+|     Variants     |                      None                     |
+|    Exceptions    |                        6.2, 6.3, 6.4                       |
+
+##### Scenario 6.1
+
+|  Scenario 6.1  |                          Modify Network                                                  |
+| :------------: | :------------------------------------------------------------------------: |
+|  Precondition  | A Network N exists |
+| Post condition |  The system has modified one ore more attributes on network N   |
+|     Step#      |                                Description                                 |
+|       1        |  U asks the system to modify one or more attributes of N                                                                          |
+|       2        |  System: asks to provide N.code                                                                          |
+|      3       |    U inserts the code                                                                        |
+|      4       |    System: checks that N.code is valid                                                                        |
+|      5       |    System: asks to choose which attributes among N.code, N.name, N.description shall be modified                                                                        |
+|      6       |    U chooses the attributes                                                                       |
+|      7       |    System: asks to provide the new values needed for the modification                                                                        |
+|      8      |     U inserts the data                                                                       |
+|      9      |     System: checks the input and completes the modifications                                                                      |
+
+##### Scenario 6.2
+
+|  Scenario 6.2  |                          Invalid Network data                                                |
+| :------------: | :------------------------------------------------------------------------: |
+|  Precondition  | A Network N exists |
+| Post condition |  The system hasn't been able to modify one ore more attributes on network N and an error message is shown  |
+|     Step#      |                                Description                                 |
+|       1        |  U asks the system to modify one or more attributes of N                                                                          |
+|       2        |  System: asks to provide N.code                                                                          |
+|      3       |    U inserts the code                                                                        |
+|      4       |    System: checks that N.code is valid                                                                        |
+|      5       |    System: asks to choose which attributes among N.code, N.name, N.description shall be modified                                                                        |
+|      6       |    U chooses the attributes                                                                       |
+|      7       |    System: asks to provide the new values needed for the modification                                                                        |
+|      8      |     U inserts the data                                                                       |
+|      9      |     System: checks the input and finds an error related to it                                                                     |
+|      10      |     System: shows an error message                                                                 |
+
+##### Scenario 6.3
+
+|  Scenario 6.3  |                          Network not found                                              |
+| :------------: | :------------------------------------------------------------------------: |
+|  Precondition  | A Network N exists |
+| Post condition |  The system hasn't been able to modify one ore more attributes on network N and an error message is shown  |
+|     Step#      |                                Description                                 |
+|       1        |  U asks the system to modify one or more attributes of N                                                                          |
+|       2        |  System: asks to provide N.code                                                                          |
+|      3       |    U inserts the code                                                                        |
+|      4       |    System: doesn't find an existing N.code                                                                     |
+|      5      |     System: shows an error message                                                                 |
+
+
+##### Scenario 6.4
+
+|  Scenario 6.4  |                Network already exists                                                            |
+| :------------: | :------------------------------------------------------------------------: |
+|  Precondition  | A Network N exists |
+| Post condition |  The system hasn't been able to modify one ore more attributes on network N and an error message is shown  |
+|     Step#      |                                Description                                 |
+|       1        |  U asks the system to modify one or more attributes of N                                                                          |
+|       2        |  System: asks to provide N.code                                                                          |
+|      3       |    U inserts the code                                                                        |
+|      4       |    System: checks that N.code is valid                                                                        |
+|      5       |    System: asks to choose which attributes among N.code, N.name, N.description shall be modified                                                                        |
+|      6       |    U chooses the attributes                                                                       |
+|      7       |    System: asks to provide the new values needed for the modification                                                                        |
+|      8      |     U inserts the data                                                                       |
+|      9      |     System: checks the input and finds that the new N.code provided matches with another N'.code                                                                    |
+|      10      |     System: shows an error message                                                                 |
+
+### Use case 7, Delete Network (UC7)
+
+| Actors Involved  |                      User                                             |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | User U is authenticated with the role of operator/admin |
+|  Post condition  |  The system has deleted a network N   |
+| Nominal Scenario |         7.1        |
+|     Variants     |                      None                     |
+|    Exceptions    |                        7.2                        |
+
+##### Scenario 7.1
+
+|  Scenario 7.1  |                     Delete Network                                                       |
+| :------------: | :------------------------------------------------------------------------: |
+|  Precondition  | A Network N exists |
+| Post condition |  The system has deleted a network N   |
+|     Step#      |                                Description                                 |
+|       1        |  U asks the system to delete a network N                                                                          |
+|       2        |  System: asks to provide N.code                                                                          |
+|      3       |    U inserts the code                                                                        |
+|      4       |    System: checks that N.code is valid                                                                        |
+|      5       |    System: deletes N                                                                        |
+
+##### Scenario 7.2
+
+|  Scenario 7.2  |                  Network not found                                                          |
+| :------------: | :------------------------------------------------------------------------: |
+|  Precondition  | A Network N exists |
+| Post condition |  The system hasn't been able to delete a network N and an error message is shown    |
+|     Step#      |                                Description                                 |
+|       1        |   U asks the system to delete a network N                                                                          |
+|       2        |   System: asks to provide N.code                                                                         |
+|      3       |     U inserts the code                                                                       |
+|      4       |    System: doesn't find an existing N.code                                                                       |
+|      5       |    System: shows an error message                                                                        |
 
 # Glossary
 
