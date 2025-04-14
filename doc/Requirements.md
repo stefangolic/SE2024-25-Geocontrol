@@ -933,24 +933,6 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 |      4       |  System: doesn't find N.code=S.networkCode and/or G.gatewayMac=S.gatewayMac are valid and/or   S.macAddress exists                                                                         |
 |      5       |  System: shows an error message                                                                          |
 
-
-
-# Glossary
-
-\<use UML class diagram to define important terms, or concepts in the domain of the application, and their relationships>
-
-\<concepts must be used consistently all over the document, ex in use cases, requirements etc>
-
-![Deployment Diagram](./images/glossary.png)
-
-# System Design
-
-![System Design](./images/system_design.png)
-
-# Deployment Diagram
-
-![Deployment Diagram](./images/deployment_diagram.png)
-
 ### Use case 14, Record measurement (UC14)
 
 | Actors Involved  | User                                                                   |
@@ -1195,6 +1177,27 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 |       3         | U enters the data                                                                                                |
 |       4         | System: checks input values, invalid input, N.code does not exist                                                |
 |       5         | System: shows the error related to the incorrect value entered in input                                          |
+
+
+
+# Glossary
+
+\<use UML class diagram to define important terms, or concepts in the domain of the application, and their relationships>
+
+\<concepts must be used consistently all over the document, ex in use cases, requirements etc>
+
+![Deployment Diagram](./images/glossary.png)
+
+# System Design
+
+![System Design](./images/system_design.png)
+
+# Deployment Diagram
+
+![Deployment Diagram](./images/deployment_diagram.png)
+
+
+
 
 ---
 
