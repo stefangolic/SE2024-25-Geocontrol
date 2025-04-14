@@ -286,6 +286,132 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 | 3              |                        System reads username, password.                       |
 | 4              | System tries to find the user using the provided username. User is not found. User not authorized |
 
+### Use case 2, UC2 – Create user
+
+| Actors Involved | Admin |
+|-----------------|:------:|
+| Precondition    | User U is authenticated with the role of admin |
+| Postcondition   | A new user is created |
+| Nominal Scenario| Scenario 2.1 |
+| Variants        | None |
+| Exceptions      | Scenario 2.2, 2.3 |
+
+##### Scenario 2.1 
+| Scenario 2.1 | User successfully created |
+|-----------------|:------:|
+| Precondition | User U is authenticated with the role of admin |
+| Postcondition | New user is successfully created |
+| Step# | Description |
+| 1 | Admin: Accesses the "Create new user" section |
+| 2 | System: Requests username, password, and role |
+| 3 | Admin: Enters username, password, and role |
+| 4 | System: Validates inputs and checks if the username is available |
+| 5 | System: Creates the new user |
+
+##### Scenario 2.2 
+| Scenario 2.2 | Username already in use |
+|-----------------|:------:|
+| Precondition | User U is authenticated with the role of admin, username already exists |
+| Postcondition | Operation is blocked and an error is shown |
+| Step# | Description |
+| 1 | Admin: Accesses the "Create new user" section |
+| 2 | System: Requests username, password, and role |
+| 3 | Admin: Enters username, email, and role |
+| 4 | System: Validates inputs |
+| 5 | System: Displays "Username already exists" error |
+
+##### Scenario 2.3 
+| Scenario 2.3 | Invalid input data |
+|-----------------|:------:|
+| Precondition | User U is authenticated with the role of admin, form has incomplete or incorrect data |
+| Postcondition | System shows errors and asks for corrections |
+| Step# | Description |
+| 1 | Admin: Accesses the "Create new user" section |
+| 2 | System: Requests username, password, and role |
+| 3 | Admin: Enters invalid data |
+| 4 | System: Validates input |
+| 5 | System: Displays error for invalid data |
+
+### Use case 3, UC3 – Delete user
+
+| Actors Involved | Admin |
+|-----------------|:------:|
+| Precondition    | User is authenticated with the role of admin |
+| Postcondition   | A user  is deleted |
+| Nominal Scenario| Scenario 3.1 |
+| Variants        | None |
+| Exceptions      | Scenario 3.2 |
+
+##### Scenario 3.1 
+| Scenario 3.1 | User successfully deleted |
+|-----------------|:------:|
+| Precondition | User  is authenticated with the role of admin, user U exists |
+| Postcondition | User U is removed from the system |
+| Step# | Description |
+| 1 | Admin: Accesses the "Delete user" section |
+| 2 | System: Requests the username of the user to delete |
+| 3 | Admin: Provides username |
+| 4 | System: Verifies that user exists |
+| 5 | System: Deletes the user |
+
+##### Scenario 3.2 
+| Scenario 3.2 | User not found |
+|-----------------|:------:|
+| Precondition | User  is authenticated with the role of admin, invalid username |
+| Postcondition | Operation blocked, user not found |
+| Step# | Description |
+| 1 | Admin: Accesses the "Delete user" section |
+| 2 | System: Requests the username |
+| 3 | Admin: Provides the username |
+| 4 | System: Checks if the user exists |
+| 5 | System: Displays "User not found" error |
+
+
+
+### Use case 4, UC4 – View users
+
+| Actors Involved | Admin |
+|-----------------|:------:|
+| Precondition    | User is authenticated with the role of admin |
+| Postcondition   | At least one user is displayed |
+| Nominal Scenario| Scenario 5.1 |
+| Variants        | Scenario 5.2 |
+| Exceptions      | Scenario 5.3 |
+
+##### Scenario 4.1 
+| Scenario 4.1 | View a specific user |
+|-----------------|:------:|
+| Precondition | User is authenticated with the role of admin, user U exists |
+| Postcondition | Correct user detail is shown |
+| Step# | Description |
+| 1 | Admin: Requests information about user U |
+| 2 | System: Requests the username |
+| 3 | Admin: Provides the username |
+| 4 | System: Retrieves information about user U |
+| 5 | System: Displays the information |
+
+##### Scenario 4.2 
+| Scenario 4.2 | View all users |
+|-----------------|:------:|
+| Precondition | User U is authenticated with the role of admin |
+| Postcondition | Complete list of users is shown |
+| Step# | Description |
+| 1 | Admin: Requests to view all users |
+| 2 | System: Retrieves all user data |
+| 3 | System: Displays the list |
+
+##### Scenario 4.3 | User not found
+| Scenario 4.3 | User not found |
+|-----------------|:------:|
+| Precondition | User U is authenticated with the role of admin, username does not exist |
+| Postcondition | System shows "User not found" error |
+| Step# | Description |
+| 1 | Admin: Requests information about user U |
+| 2 | System: Requests the username |
+| 3 | Admin: Provides the username |
+| 4 | System: Tries to retrieve data but user is not found |
+| 5 | System: Displays "User not found" message |
+
 ### Use case 5, Add Network (UC5)
 
 | Actors Involved  |                            User                                         |
