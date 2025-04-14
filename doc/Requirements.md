@@ -302,3 +302,257 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 # Deployment Diagram
 
 ![Deployment Diagram](./images/deployment_diagram.png)
+
+### Use case 14, Record measurement (UC14)
+
+| Actors Involved  | User                                                                   |
+| :--------------: | :--------------------------------------------------------------------: |
+|   Precondition   | User U is authenticated with operator/admin role                       |
+|  Post condition  | A new measurement for a sensor is recorded                             |
+| Nominal Scenario | Scenario 14.1                                                          |
+|     Variants     | None                                                                   |
+|    Exceptions    | Scenario 14.2, 14.3                                                    |
+
+#### Scenario 14.1
+
+|  Scenario 14.1  | Record measurement for a sensor                                                                               |      
+| :-------------: | :----------------------------------------------------------------:            |                                       
+|  Precondition   | User U is authenticated with the role of operator/admin, N.code, G.macAddress and S.macAddress  exist         |
+| Post condition  | A new measurement for a sensor S is recorded                                                                  |
+|     Step#       | Description                                                                                                   |
+|       1         | U asks the system to enter a new measurement for a sensor S                                                   |
+|       2         | System: asks to enter N.code, G.macAddress, S.macAddress, createdAt (the measurement timestamp) and value (the measurement value)|
+|       3         | U enters the data                                                                                             |
+|       4         | System: checks the input values, they are valid                                                               |
+|       5         | System: records the new measurement and shows a message indicating the success of the operation               |
+
+#### Scenario 14.2
+
+|  Scenario 14.2  | Try to enter a new measurement for a sensor but sensor or gateway or network not found                           |
+| :-------------: | :---------------------------------------------------------------------: |
+|  Precondition   | User U is authenticated with the role of operator/admin, one or more values ​​among N.code, G.macAddress and S.macAddress do not exist |
+| Post condition  | An error is shown                                                                                                |
+|     Step#       | Description                                                                                                      |
+|       1         | U asks the system to enter a new measurement for a sensor S                                                      |
+|       2         | System: asks to enter N.code, G.macAddress, S.macAddress, createdAt (the measurement timestamp) and value (the measurement value)|
+|       3         | U enters the data                                                                                                |
+|       4         | System: checks input values, invalid input, one or more values ​​among N.code, G.macAddress and S.macAddress do not exist |
+|       5         | System: shows the error related to incorrect values ​​entered in input                                             |
+
+#### Scenario 14.3
+
+|  Scenario 14.3  | Try to enter a new measurement for a sensor but at least one measurement field is invalid                      |
+| :-------------: | :---------------------------------------------------------------------:                                        |
+|  Precondition   | User U is authenticated with the operator/admin role, at least one measurement field is invalid                |
+| Post condition  | An error is shown                                                                                              |
+|     Step#       | Description                                                                                                    |
+|       1         | U asks the system to enter a new measurement for a sensor S                                                    |
+|       2         | System: asks to enter N.code, G.macAddress, S.macAddress, createdAt (the measurement timestamp) and value (the measurement value)|
+|       3         | U enters the data                                                                                              |
+|       4         | System: checks input values, invalid input, one or both measurement fields are invalid                         |
+|       5         | System: shows the error related to incorrect values ​​entered in input                                           |
+
+### Use case 18, View measurements (UC18)
+
+| Actors Involved  | User                                                                   |
+| :--------------: | :--------------------------------------------------------------------: |
+|   Precondition   | User U is logged in                                                    |
+|  Post condition  | Measurements of at least one sensor are shown                          |
+| Nominal Scenario | Scenario 18.1                                                          |
+|     Variants     | Scenario 18.3                                                          |
+|    Exceptions    | Scenario 18.2, 18.4                                                    |
+
+#### Scenario 18.1
+
+|  Scenario 18.1  | View measurements for a sensor                                                     |
+| :-------------: | :---------------------------------------------------------------------:            |
+|  Precondition   | User U is logged in, N.code, G.macAddress and S.macAddress exist                   |
+| Post condition  | Measurements of a sensor S are shown                                               |
+|     Step#       | Description                                                                        |
+|       1         | U asks the system to show the measurements of S                                    |
+|       2         | System: asks to enter N.code, G.macAddress and S.macAddress, startDate and endDate |
+|       3         | U enters the data                                                                  |
+|       4         | System: checks the input values, they are valid                                    |
+|       5         | System: retrieves measurements by filtering by dates and calculates statistics     |
+|       6         | System: shows the measurements of S                                                |
+
+#### Scenario 18.2
+
+|  Scenario 18.2  | Try to view measurements for a sensor but sensor or gateway or network not found                       |
+| :-------------: | :----------------------------------------------------------------------------------------------------: |
+|  Precondition   | User U is logged in, one or more values ​​among N.code, G.macAddress and S.macAddress do not exist       |
+| Post condition  | An error is shown                                                                                      |
+|     Step#       | Description                                                                                            |
+|       1         | U asks the system to show the measurements of a sensor S                                               |
+|       2         | System: asks to enter N.code, G.macAddress and S.macAddress, startDate and endDate                     |
+|       3         | U enters the data                                                                                      |
+|       4         | System: checks input values, invalid input, one or more values ​​among N.code, G.macAddress and S.macAddress do not exist |
+|       5         | System: shows the error related to incorrect values ​​entered in input                                   |
+
+#### Scenario 18.3
+
+|  Scenario 18.3  | View measurements for a set of sensors of a specific network                                               |
+| :-------------: | :----------------------------------------------------------------------:                                   |
+|  Precondition   | User U is logged in, N.code exists                                                                         |
+| Post condition  | Measurements of a set of sensors of a specific network N are shown                                         |
+|     Step#       | Description                                                                                                |
+|       1         | U asks the system to show the measurements of a list of sensors of a network N                             |
+|       2         | System: asks to enter N.code, a list of sensorMacs, startDate and endDate                                  |
+|       3         | U enters the data                                                                                          |
+|       4         | System: checks the input values, they are valid                                                            |
+|       5         | System: for each sensor in the list retrieves measurements by filtering by dates and calculates statistics |
+|       6         | System: shows the measurements of a list of sensors of a network N                                         |
+
+#### Scenario 18.4
+
+|  Scenario 18.4  | Try to view measurements for a set of sensors of a specific network but network not found |
+| :-------------: | :---------------------------------------------------------------------------------:       |
+|  Precondition   | User U is logged in, N.code does not exist                                                |
+| Post condition  | An error is shown                                                                         |
+|     Step#       | Description                                                                               |
+|       1         | U asks the system to show the measurements of a list of sensors of a network N            |
+|       2         | System: asks to enter N.code, a list of sensorMacs, startDate and endDate                 |
+|       3         | U enters the data                                                                         |
+|       4         | System: checks input values, invalid input, N.code does not exist                         |
+|       5         | System: shows the error related to the incorrect value entered in input                   |
+
+---
+
+### Use case 19, View stats (UC19)
+
+| Actors Involved  | User                                                                   |
+| :--------------: | :--------------------------------------------------------------------: |
+|   Precondition   | User U is logged in                                                    |
+|  Post condition  | Stats of at least one sensor are shown                                 |
+| Nominal Scenario | Scenario 19.1                                                          |
+|     Variants     | Scenario 19.3                                                          |
+|    Exceptions    | Scenario 19.2, 19.4                                                    |
+
+#### Scenario 19.1
+
+|  Scenario 19.1  | View stats for a sensor                                                            |
+| :-------------: | :---------------------------------------------------------------------:            |
+|  Precondition   | User U is logged in, N.code, G.macAddress and S.macAddress exist                   |
+| Post condition  | Stats of a sensor S are shown                                                      |
+|     Step#       | Description                                                                        |
+|       1         | U asks the system to show the stats of S                                           |
+|       2         | System: asks to enter N.code, G.macAddress and S.macAddress, startDate and endDate |
+|       3         | U enters the data                                                                  |
+|       4         | System: checks the input values, they are valid                                    |
+|       5         | System: retrieves measurements by filtering by dates and calculates statistics     |
+|       6         | System: shows the measurements of S                                                |
+
+#### Scenario 19.2
+
+|  Scenario 19.2  | Try to view stats for a sensor but sensor or gateway or network not found                              |
+| :-------------: | :----------------------------------------------------------------------------------------------------: |
+|  Precondition   | User U is logged in, one or more values ​​among N.code, G.macAddress and S.macAddress do not exist       |
+| Post condition  | An error is shown                                                                                      |
+|     Step#       | Description                                                                                            |
+|       1         | U asks the system to show the stats of a sensor S                                                      |
+|       2         | System: asks to enter N.code, G.macAddress and S.macAddress, startDate and endDate                     |
+|       3         | U enters the data                                                                                      |
+|       4         | System: checks input values, invalid input, one or more values ​​among N.code, G.macAddress and S.macAddress do not exist |
+|       5         | System: shows the error related to incorrect values ​​entered in input                                   |
+
+#### Scenario 19.3
+
+|  Scenario 19.3  | View stats for a set of sensors of a specific network                                                      |
+| :-------------: | :----------------------------------------------------------------------:                                   |
+|  Precondition   | User U is logged in, N.code exists                                                                         |
+| Post condition  | Stats of a set of sensors of a specific network N are shown                                                |
+|     Step#       | Description                                                                                                |
+|       1         | U asks the system to show the stats of a list of sensors of a network N                                    |
+|       2         | System: asks to enter N.code, a list of sensorMacs, startDate and endDate                                  |
+|       3         | U enters the data                                                                                          |
+|       4         | System: checks the input values, they are valid                                                            |
+|       5         | System: for each sensor in the list retrieves measurements by filtering by dates and calculates statistics |
+|       6         | System: shows the stats of a list of sensors of a network N                                                |
+
+#### Scenario 19.4
+
+|  Scenario 19.4  | Try to view stats for a set of sensors of a specific network but network not found                         |
+| :-------------: | :---------------------------------------------------------------------------------:                        |
+|  Precondition   | User U is logged in, N.code does not exist                                                                 |
+| Post condition  | An error is shown                                                                                          |
+|     Step#       | Description                                                                                                |
+|       1         | U asks the system to show the stats of a list of sensors of a network N                                    |
+|       2         | System: asks to enter N.code, a list of sensorMacs, startDate and endDate                                  |
+|       3         | U enters the data                                                                                          |
+|       4         | System: checks input values, invalid input, N.code does not exist                                          |
+|       5         | System: shows the error related to the incorrect value entered in input                                    |
+
+---
+
+### Use case 20, View outliers (UC20)
+
+| Actors Involved  | User                                                                   |
+| :--------------: | :--------------------------------------------------------------------: |
+|   Precondition   | User U is logged in                                                    |
+|  Post condition  | Outlier measurements of at least one sensor are shown                  |
+| Nominal Scenario | Scenario 20.1                                                          |
+|     Variants     | Scenario 20.3                                                          |
+|    Exceptions    | Scenario 20.2, 20.4                                                    |
+
+#### Scenario 20.1
+
+|  Scenario 20.1  | View outlier measurements for a sensor                                                                            |
+| :-------------: | :---------------------------------------------------------------------:                                           |
+|  Precondition   | User U is logged in, N.code, G.macAddress and S.macAddress exist                                                  |
+| Post condition  | Outlier measurements of a sensor S are shown                                                                      |
+|     Step#       | Description                                                                                                       |
+|       1         | U asks the system to show the outlier measurements of S                                                           |
+|       2         | System: asks to enter N.code, G.macAddress and S.macAddress, startDate and endDate                                |
+|       3         | U enters the data                                                                                                 |
+|       4         | System: checks the input values, they are valid                                                                   |
+|       5         | System: retrieves measurements by filtering by dates and calculates statistics. <br> Based on these statistics, it discards non-outlier measurements |
+|       6         | System: shows the outlier measurements of S                                                                       |
+
+#### Scenario 20.2
+
+|  Scenario 20.2  | Try to view outlier measurements for a sensor but sensor or gateway or network not found                         |
+| :-------------: | :----------------------------------------------------------------------------------------------------:           |
+|  Precondition   | User U is logged in, one or more values ​​among N.code, G.macAddress and S.macAddress do not exist                 |
+| Post condition  | An error is shown                                                                                                |
+|     Step#       | Description                                                                                                      |
+|       1         | U asks the system to show the outlier measurements of a sensor S                                                 |
+|       2         | System: asks to enter N.code, G.macAddress and S.macAddress, startDate and endDate                               |
+|       3         | U enters the data                                                                                                |
+|       4         | System: checks input values, invalid input, one or more values ​​among N.code, G.macAddress and S.macAddress do not exist |
+|       5         | System: shows the error related to incorrect values ​​entered in input                                             |
+
+#### Scenario 20.3
+
+|  Scenario 20.3  | View outlier measurements for a set of sensors of a specific network                                             |
+| :-------------: | :----------------------------------------------------------------------:                                         |
+|  Precondition   | User U is logged in, N.code exists                                                                               |
+| Post condition  | Outlier measurements of a set of sensors of a specific network N are shown                                       |
+|     Step#       | Description                                                                                                      |
+|       1         | U asks the system to show the outlier measurements of a list of sensors of a network N                           |
+|       2         | System: asks to enter N.code, a list of sensorMacs, startDate and endDate                                        |
+|       3         | U enters the data                                                                                                |
+|       4         | System: checks the input values, they are valid                                                                  |
+|       5         | System: for each sensor in the list retrieves measurements by filtering by dates and calculates statistics. <br> Based on these statistics, it discards non-outlier measurements |
+|       6         | System: shows the outlier measurements of a list of sensors of a network N                                       |
+
+#### Scenario 20.4
+
+|  Scenario 20.4  | Try to view outlier measurements for a set of sensors of a specific network but network not found                |
+| :-------------: | :---------------------------------------------------------------------------------:                              |
+|  Precondition   | User U is logged in, N.code does not exist                                                                       |
+| Post condition  | An error is shown                                                                                                |
+|     Step#       | Description                                                                                                      |
+|       1         | U asks the system to show the outlier measurements of a list of sensors of a network N                           |
+|       2         | System: asks to enter N.code, a list of sensorMacs, startDate and endDate                                        |
+|       3         | U enters the data                                                                                                |
+|       4         | System: checks input values, invalid input, N.code does not exist                                                |
+|       5         | System: shows the error related to the incorrect value entered in input                                          |
+
+---
+
+
+
+
+
+
+
