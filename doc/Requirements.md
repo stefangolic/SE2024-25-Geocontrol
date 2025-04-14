@@ -982,6 +982,233 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 |       4         | System: checks input values, invalid input, one or both measurement fields are invalid                         |
 |       5         | System: shows the error related to incorrect values ​​entered in input                                           |
 
+### Use Case 15, View networks (UC15)
+
+| Actors Involved  |                                        User                                        |
+| :--------------: | :--------------------------------------------------------------------------------: |
+|   Precondition   |                		    User U is logged in            			|
+|  Postcondition   |               	At least one network's information is displayed	        	|
+| Nominal Scenario |                                    Scenario 1.1                                    |
+|     Variants     |                                    Scenario 1.3                                    |
+|    Exceptions    |                                    Scenario 1.2                                    |
+
+#### Scenario 15.1
+<span style="color: red;">forse bisogna specificare che assieme alle informazioni della network anche quelle dei suoi gateways e dei sensori vengono visualizzati</span>
+
+| Scenario 15.1  | 		View a network 					|
+| :-----------: | :--------------------------------------------: 		|
+| Precondition  |            The selected network exists        		|
+| Postcondition | 	The network's information is displayed 			|
+|     Step#     |                  Description                   		|
+|       1       |    User asks to view the information of a network 		|
+|       2	|           System asks for a networkCode      			|
+|       3       | 		User provides a networkCode 			|
+|       4       | System finds the corresponding network using the networkCode 	|
+|       5       | System displays the information of the retrieved newtork 	|
+
+#### Scenario 15.2
+
+| Scenario 15.2  |  Ask to view information of a network that does not exist  	|
+| :-----------: | :-------------------------------------------------------: 	|
+| Precondition  |          The selected network does not exists        	    	|
+| Postcondition |                  An error is displayed                    	|
+|     Step#     |                        Description                        	|
+|       1       |    User asks to view the information of a network 		|
+|       2	|           System asks for a networkCode      			|
+|       3       | 		User provides a networkCode 			|
+|       4       | System tries to find the corresponding network using the networkCode, but the network does not exist |
+|       5       | 	       System displays an error message 		|
+
+#### Scenario 15.3
+
+| Scenario 15.3  |   		 View all networks   				|
+| :-----------: | :----------------------------------------------: 		|
+| Precondition  |           	At least one network exists            		|
+| Postcondition | 	The information of all networks is displayed 		|
+|     Step#     |                   	Description                    		|
+|       1       |   	 User asks to view the information of all network 	|
+|       2       |    	System retrieves the information of all networks 	|
+|       3       | System displays the information of all retrieved newtork 	|
+
+### Use Case 16, View gateways of a network (UC16)
+
+| Actors Involved  |                                        User                                        |
+| :--------------: | :--------------------------------------------------------------------------------: |
+|   Precondition   |                		     User U is logged in                        	|
+|  Postcondition   |                  At least one gateway's information is displayed          		|
+| Nominal Scenario |                                    Scenario 2.1                                    |
+|     Variants     |                                    Scenario 2.4                                    |
+|    Exceptions    |                      Scenario 2.2, Scenario 2.3, Scenario 2.5                      |
+
+#### Scenario 16.1
+<span style="color: red;">forse bisogna specificare che assieme alle informazioni del gateway anche quelle dei suoi sensori vengono visualizzati</span>
+
+| Scenario 16.1  | 		View a gateway 					|
+| :-----------: | :--------------------------------------------: 		|
+| Precondition  |            The selected gateway exists        		|
+| Postcondition | 	The gateway's information is displayed 			|
+|     Step#     |                  Description                   		|
+|       1       |    User asks to view the information of a gateway 		|
+|       2	|    System asks for a networkCode and a gatewayMac      	|
+|       3       |     User provides a networkCode and a gatewayMac       	|
+|       4       | System finds the corresponding gateway using the networkCode and the gatewayMac |
+|       5       |  System displays the information of the retrieved gateway 	|
+
+#### Scenario 16.2
+
+| Scenario 16.2  | Ask to view information of a gateway that does not exist	|
+| :-----------: | :--------------------------------------------: 		|
+| Precondition  |       The selected gateway does not exist        		|
+| Postcondition | 		An error is displayed 				|
+|     Step#     |                  Description                   		|
+|       1       |    User asks to view the information of a gateway 		|
+|       2	|    System asks for a networkCode and a gatewayMac      	|
+|       3       |     User provides a networkCode and a gatewayMac       	|
+|       4       | System tries to find the corresponding gateway using the networkCode and the gatewayMac, but no gateway with specified gatewayMac exists in the network with specified networkCode |
+|       5       |  	   System displays an error message 			|
+
+#### Scenario 16.3
+
+| Scenario 16.3  | Ask to view information of a gateway whose specified network does not exists	|
+| :-----------: | :--------------------------------------------: 		|
+| Precondition  |       The selected network does not exist        		|
+| Postcondition | 		An error is displayed 				|
+|     Step#     |                  Description                   		|
+|       1       |    User asks to view the information of a gateway 		|
+|       2	|    System asks for a networkCode and a gatewayMac      	|
+|       3       |     User provides a networkCode and a gatewayMac       	|
+|       4       | System tries to find the corresponding gateway using the networkCode and the gatewayMac, but no network with specified networkCode exists |
+|       5       |  	   System displays an error message 			|
+
+#### Scenario 16.4
+
+| Scenario 16.4  | 		View all gateways 				|
+| :-----------: | :--------------------------------------------: 		|
+| Precondition  | At lest one gateway exists in the specified network 		|
+| Postcondition |    The information of all gateways is displayed 		|
+|     Step#     |                  Description                   		|
+|       1       | User asks to view the information of all gateway in a network	|
+|       2	|    	   System asks for a networkCode      			|
+|       3       |     	    User provides a networkCode       			|
+|       4       | System retrieves the information of all gateways in the network using the specified networkCode |
+|       5       | System displays the information of all retrieved gateways 	|
+
+#### Scenario 16.5
+
+| Scenario 16.5  | Ask to view information of all gateways whose specified network does not exists	|
+| :-----------: | :--------------------------------------------: 		|
+| Precondition  |       The selected network does not exist        		|
+| Postcondition | 		An error is displayed 				|
+|     Step#     |                  Description                   		|
+|       1       | User asks to view the information of all gateway in a network	|
+|       2	|    	   System asks for a networkCode      			|
+|       3       |     	    User provides a networkCode       			|
+|       4       | System tries to find the information of all gateways in the network using the specified networkCode, but no network with specified networkCode exists |
+|       5       | 	 System displays an error message 			|
+
+
+
+### Use Case 17, View sersors of a gateway (UC17)
+
+| Actors Involved  |                                        User                                        |
+| :--------------: | :--------------------------------------------------------------------------------: |
+|   Precondition   |                		     User U is logged in                        	|
+|  Postcondition   |                  At least one sensor's information is displayed          		|
+| Nominal Scenario |                                    Scenario 3.1                                    |
+|     Variants     |                                    Scenario 3.5                                    |
+|    Exceptions    |      Scenario 3.2, scenario 3.3, scenario 3.4, scenario 3.6, scenario 3.7          |
+
+#### Scenario 17.1
+
+| Scenario 17.1  | 		View a sensor 					|
+| :-----------: | :--------------------------------------------: 		|
+| Precondition  |            The selected sensor exists        			|
+| Postcondition | 	The sensor's information is displayed 			|
+|     Step#     |                  Description                   		|
+|       1       |    User asks to view the information of a sensor 		|
+|       2	| System asks for a networkCode, a gatewayMac and a sensorMac   |
+|       3       | User provides a networkCode, a gatewayMac and a sensorMac     |
+|       4       | System finds the corresponding sensor using the networkCode, the gatewayMac and the sensorMac |
+|       5       | System displays the information of the retrieved sensor 	|
+
+#### Scenario 17.2
+
+| Scenario 17.2  | Ask to view information of a sensor that does not exist	|
+| :-----------: | :--------------------------------------------: 		|
+| Precondition  |       The selected sensor does not exist        		|
+| Postcondition | 		An error is displayed 				|
+|     Step#     |                  Description                   		|
+|       1       |    User asks to view the information of a sensor 		|
+|       2	| System asks for a networkCode, a gatewayMac and a sensorMac   |
+|       3       | User provides a networkCode, a gatewayMac and a sensorMac     |
+|       4       | System tries to find the corresponding sensor using the networkCode, the gatewayMac and the sensorMac, but no sensor with specified gatewayMac exists in the gateway and network specified |
+|       5       |  	   System displays an error message 			|
+
+#### Scenario 17.3
+
+| Scenario 17.3  | Ask to view information of a sensor whose specified gateway does not exists	|
+| :-----------: | :--------------------------------------------: 		|
+| Precondition  |       The selected gateway does not exist        		|
+| Postcondition | 		An error is displayed 				|
+|     Step#     |                  Description                   		|
+|       1       |    User asks to view the information of a sensor 		|
+|       2	| System asks for a networkCode, a gatewayMac and a sensorMac   |
+|       3       | User provides a networkCode, a gatewayMac and a sensorMac     |
+|       4       | System tries to find the corresponding sensor using the networkCode, the gatewayMac and the sensorMac, but no gateway with the specified gatewayMac exists in the specified network 	|
+|       5       |  	   System displays an error message 			|
+
+#### Scenario 17.4
+
+| Scenario 17.4  | Ask to view information of a sensor whose specified network does not exists	|
+| :-----------: | :--------------------------------------------: 		|
+| Precondition  |       The selected network does not exist        		|
+| Postcondition | 		An error is displayed 				|
+|     Step#     |                  Description                   		|
+|       1       |    User asks to view the information of a sensor 		|
+|       2	| System asks for a networkCode, a gatewayMac and a sensorMac   |
+|       3       | User provides a networkCode, a gatewayMac and a sensorMac     |
+|       4       | System tries to find the corresponding sensor using the networkCode, the gatewayMac and the sensorMac, but no network with the specified networkCode |
+|       5       |  	   System displays an error message 			|
+
+#### Scenario 17.5
+
+| Scenario 17.5  | 		View all sensors 				|
+| :-----------: | :--------------------------------------------: 		|
+| Precondition  | At lest one sensor exists in the specified gateway and network |
+| Postcondition |    The information of all sensors is displayed 		|
+|     Step#     |                  Description                   		|
+|       1       | User asks to view the information of all sensors in a gateway and network	|
+|       2	| 	System asks for a networkCode, a gatewayMac   		|
+|       3       | 	User provides a networkCode, a gatewayMac     		|
+|       4       | System retrieves the information of all sensors in the gateway and network using the specified networkCode and gatewayMac |
+|       5       | System displays the information of all retrieved sensors 	|
+
+#### Scenario 17.6
+
+| Scenario 17.6  | Ask to view information of all sensors in a gateway that does not exist	|
+| :-----------: | :--------------------------------------------: 		|
+| Precondition  |       The selected gateway does not exist        		|
+| Postcondition | 		An error is displayed 				|
+|     Step#     |                  Description                   		|
+|       1       | User asks to view the information of all sensors in a gateway and network	|
+|       2	| 	System asks for a networkCode, a gatewayMac   		|
+|       3       | 	User provides a networkCode, a gatewayMac     		|
+|       4       | System tries to find the information of all sensors using the networkCode and the gatewayMac, but no gateway with the specified gatewayMac exists in the specified network 	|
+|       5       |  	   System displays an error message 			|
+
+#### Scenario 17.7
+
+| Scenario 17.7  | Ask to view information of all sensors in a gateway that does not exist	|
+| :-----------: | :--------------------------------------------: 		|
+| Precondition  |       The selected network does not exist        		|
+| Postcondition | 		An error is displayed 				|
+|     Step#     |                  Description                   		|
+|       1       | User asks to view the information of all sensors in a gateway and network	|
+|       2	| 	System asks for a networkCode, a gatewayMac   		|
+|       3       | 	User provides a networkCode, a gatewayMac     		|
+|       4       | System tries to find the information of all sensors using the networkCode and the gatewayMac, but no network with the specified networkCode exists |
+|       5       | 	 System displays an error message 			|
+
 ### Use case 18, View measurements (UC18)
 
 | Actors Involved  | User                                                                   |
