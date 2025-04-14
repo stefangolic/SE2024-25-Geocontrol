@@ -314,13 +314,13 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 |  Scenario 5.2  |     Invalid Network data                                                                       |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | None |
-| Post condition |  The system wasn't unable to create a network N and an error message is shown  |
+| Post condition |  The system hasn't been able to create a network N and an error message is shown  |
 |     Step#      |                                Description                                 |
 |       1        |  U asks the system to create a new network N                                                                          |
 |       2        |  System: asks to provide code, name and description                                                                          |
 |      3       |    U inserts the data                                                                         |
 |      4       |   System: checks the input. Input error detected                                                                         |
-|      5       |   System: shows a message error                                                                         |
+|      5       |   System: shows an error message                                                                         |
 
 ##### Scenario 5.3
 
@@ -334,14 +334,14 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 |      3       |    U inserts the data                                                                        |
 |      4       |    System: checks the input. Input is valid                                                                        |
 |      5       |    System: finds another network N' with N'.code=code                                                                        |
-|      6       |    System: shows a message error                                                                      |
+|      6       |    System: shows an error message                                                                       |
 
 ### Use case 6, Modify Network (UC6)
 
 | Actors Involved  |                        User                                             |
 | :--------------: | :------------------------------------------------------------------: |
 |   Precondition   | User U is authenticated with the role of operator/admin  |
-|  Post condition  | The system has modified one ore more attributes on network N   |
+|  Post condition  | The system has modified one or more attributes on network N   |
 | Nominal Scenario |        6.1        |
 |     Variants     |                      None                     |
 |    Exceptions    |                        6.2, 6.3, 6.4                       |
@@ -351,7 +351,7 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 |  Scenario 6.1  |                          Modify Network                                                  |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | A Network N exists |
-| Post condition |  The system has modified one ore more attributes on network N   |
+| Post condition |  The system has modified one or more attributes on network N   |
 |     Step#      |                                Description                                 |
 |       1        |  U asks the system to modify one or more attributes of N                                                                          |
 |       2        |  System: asks to provide N.code                                                                          |
@@ -368,7 +368,7 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 |  Scenario 6.2  |                          Invalid Network data                                                |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | A Network N exists |
-| Post condition |  The system hasn't been able to modify one ore more attributes on network N and an error message is shown  |
+| Post condition |  The system hasn't been able to modify one or more attributes on network N and an error message is shown  |
 |     Step#      |                                Description                                 |
 |       1        |  U asks the system to modify one or more attributes of N                                                                          |
 |       2        |  System: asks to provide N.code                                                                          |
@@ -378,7 +378,7 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 |      6       |    U chooses the attributes                                                                       |
 |      7       |    System: asks to provide the new values needed for the modification                                                                        |
 |      8      |     U inserts the data                                                                       |
-|      9      |     System: checks the input and finds an error related to it                                                                     |
+|      9      |     System: checks the input. Input error detected.                                                                      |
 |      10      |     System: shows an error message                                                                 |
 
 ##### Scenario 6.3
@@ -386,7 +386,7 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 |  Scenario 6.3  |                          Network not found                                              |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | A Network N exists |
-| Post condition |  The system hasn't been able to modify one ore more attributes on network N and an error message is shown  |
+| Post condition |  The system hasn't been able to modify one or more attributes on network N and an error message is shown  |
 |     Step#      |                                Description                                 |
 |       1        |  U asks the system to modify one or more attributes of N                                                                          |
 |       2        |  System: asks to provide N.code                                                                          |
@@ -400,7 +400,7 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 |  Scenario 6.4  |                Network already exists                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | A Network N exists |
-| Post condition |  The system hasn't been able to modify one ore more attributes on network N and an error message is shown  |
+| Post condition |  The system hasn't been able to modify one or more attributes on network N and an error message is shown  |
 |     Step#      |                                Description                                 |
 |       1        |  U asks the system to modify one or more attributes of N                                                                          |
 |       2        |  System: asks to provide N.code                                                                          |
@@ -448,6 +448,185 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 |      3       |     U inserts the code                                                                       |
 |      4       |    System: doesn't find an existing N.code                                                                       |
 |      5       |    System: shows an error message                                                                        |
+
+### Use case 8, Add Gateway (UC8)
+
+| Actors Involved  |                      User                                             |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | User U is authenticated with the role of operator/admin |
+|  Post condition  |  The system has created a gateway G  |
+| Nominal Scenario |         8.1        |
+|     Variants     |                      None                     |
+|    Exceptions    |                        8.2, 8.3, 8.4                        |
+
+##### Scenario 8.1
+
+|  Scenario 8.1  |                Add Gateway                                                            |
+| :------------: | :------------------------------------------------------------------------: |
+|  Precondition  | A Network N exists |
+| Post condition |  The system has created a gateway G   |
+|     Step#      |                                Description                                 |
+|       1        | U asks the system to create a new gateway G                                                                          |
+|       2        | System: asks to provide macAddress,name, description and networkCode                                                                           |
+|      3       | U inserts the data                                                                           |
+|      4       | System: check the input. Input is valid                                                                           |
+|      5       | System: creates a gateway G                                                                           |
+
+##### Scenario 8.2
+
+|  Scenario 8.2  |   Invalid Gateway data                                                                         |
+| :------------: | :------------------------------------------------------------------------: |
+|  Precondition  | A Network N exists |
+| Post condition |  The system hasn't been able to create a gateway G and an error message is shown    |
+|     Step#      |                                Description                                 |
+|       1        |  U asks the system to create a new gateway G                                                                                                                  |
+|       2        |  System: asks to provide macAddress,name, description and networkCode                                                                          |
+|      3       |  U inserts the data                                                                          |
+|      4       | System: checks the input. Input error detected.                                                                           |
+|      5       | System: shows an error message                                                                            |
+
+##### Scenario 8.3
+
+|  Scenario 8.3  |   Network not found                                                                         |
+| :------------: | :------------------------------------------------------------------------: |
+|  Precondition  | A Network N exists |
+| Post condition |  The system hasn't been able to create a gateway G and an error message is shown   |
+|     Step#      |                                Description                                 |
+|       1        | U asks the system to create a new gateway G                                                                           |
+|       2        | System: asks to provide macAddress,name, description and networkCode                                                                           |
+|      3       |  U inserts the data                                                                          |
+|      4       |  System: check the input. Input is valid                                                                          |
+|      5       |  System: doesn't find N.code=networkCode                                                                          |
+|      6       | System: shows an error message                                                                           |
+
+##### Scenario 8.4
+
+|  Scenario 8.4  |   Gateway already exists                                                                         |
+| :------------: | :------------------------------------------------------------------------: |
+|  Precondition  | A Network N exists |
+| Post condition |  The system hasn't been able to create a gateway G and an error message is shown   |
+|     Step#      |                                Description                                 |
+|       1        |  U asks the system to create a new gateway G                                                                          |
+|       2        |  System: asks to provide macAddress,name, description and networkCode                                                                          |
+|      3       | U inserts the data                                                                           |
+|      4       | System: check the input. Input is valid                                                                           |
+|      5       | System: finds another gateway G' with G'.macAddress=macAddress                                                                           |
+|      6       | System: shows an error message                                                                           |
+
+### Use case 9, Modify Gateway (UC9)
+
+| Actors Involved  |                      User                                             |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | User U is authenticated with the role of operator/admin |
+|  Post condition  |  The system has modified one or more attributes on gateway G   |
+| Nominal Scenario |         9.1        |
+|     Variants     |                      None                     |
+|    Exceptions    |                        9.2, 9.3, 9.4                        |
+
+##### Scenario 9.1
+
+|  Scenario 9.1  |  Modify Gateway                                                                          |
+| :------------: | :------------------------------------------------------------------------: |
+|  Precondition  | A Network N and a Gateway G exist |
+| Post condition |  The system has modified one or more attributes on gateway G   |
+|     Step#      |                                Description                                 |
+|       1        |  U asks the system to modify one or more attributes of G                                                                          |
+|       2        |  System: asks to provide G.networkCode and G.gatewayMac                                                                          |
+|      3       |  U inserts the data                                                                          |
+|      4       |  System: checks that N.code=G.networkCode and G.gatewayMac are valid                                                                          |
+|      5       | System: asks to choose wich attributes among G.macAddress, G.name and G.description shall be modified                                                                           |
+|      6       | U chooses the attributes                                                                           |
+|      7       | System: asks to provide the new values needed for the modification                                                                           |
+|      8       | U inserts the data                                                                            |
+|      9       | System: checks the input and completes the modifications                                                                           |
+
+##### Scenario 9.2
+
+|  Scenario 9.2  |   Invalid Gateway data                                                                         |
+| :------------: | :------------------------------------------------------------------------: |
+|  Precondition  | A Network N and a Gateway G exist |
+| Post condition |  The system hasn't been able to modify one or more attributes on gateway G and an error message is shown   |
+|     Step#      |                                Description                                 |
+|       1        |  U asks the system to modify one or more attributes of G                                                                          |
+|       2        |  System: asks to provide G.networkCode and G.gatewayMac                                                                          |
+|      3       |  U inserts the data                                                                          |
+|      4       |  System: checks that N.code=G.networkCode and G.gatewayMac are valid                                                                          |
+|      5       | System: asks to choose wich attributes among G.macAddress, G.name and G.description shall be modified                                                                           |
+|      6       | U chooses the attributes                                                                           |
+|      7       | System: asks to provide the new values needed for the modification                                                                           |
+|      8       | U inserts the data                                                                            |
+|      9       | System: checks the input. Input error detected.                                                                       |
+|      10      |     System: shows an error message                                                                 |
+
+
+##### Scenario 9.3
+
+|  Scenario 9.3  |   Gateway or Network not found                                                                         |
+| :------------: | :------------------------------------------------------------------------: |
+|  Precondition  | A Network N and a Gateway G exist |
+| Post condition |  The system hasn't been able to modify one or more attributes on gateway G and an error message is shown   |
+|     Step#      |                                Description                                 |
+|       1        |  U asks the system to modify one or more attributes of G                                                                          |
+|       2        |  System: asks to provide G.networkCode and G.gatewayMac                                                                          |
+|      3       |  U inserts the data                                                                          |
+|      4       |  System: doesn't find that N.code=G.networkCode is valid and/or G.gatewayMac exists                                                                          |
+|      5      |     System: shows an error message                                                                 |
+
+
+##### Scenario 9.4
+
+|  Scenario 9.4  |  Gateway already exists                                                                          |
+| :------------: | :------------------------------------------------------------------------: |
+|  Precondition  | A Network N and a Gateway G exist |
+| Post condition |  The system hasn't been able to modify one or more attributes on gateway G and an error message is shown   |
+|     Step#      |                                Description                                 |
+|       1        |  U asks the system to modify one or more attributes of G                                                                          |
+|       2        |  System: asks to provide G.networkCode and G.gatewayMac                                                                          |
+|      3       |  U inserts the data                                                                          |
+|      4       |  System: checks that N.code=G.networkCode and G.gatewayMac are valid                                                                          |
+|      5       | System: asks to choose wich attributes among G.macAddress, G.name and G.description shall be modified                                                                           |
+|      6       | U chooses the attributes                                                                           |
+|      7       | System: asks to provide the new values needed for the modification                                                                           |
+|      8       | U inserts the data                                                                            |
+|      9       | System: checks the input and finds that the new G.macAddress provided matches with another G'.macAddress                                                                          |
+|      10      |     System: shows an error message
+
+### Use case 10, Delete Gateway (UC10)
+
+| Actors Involved  |                      User                                             |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | User U is authenticated with the role of operator/admin |
+|  Post condition  |  The system has deleted a gateway G   |
+| Nominal Scenario |         10.1        |
+|     Variants     |                      None                     |
+|    Exceptions    |                        10.2                        |
+
+##### Scenario 10.1
+
+|  Scenario 10.1  |  Delete Gateway                                                                         |
+| :------------: | :------------------------------------------------------------------------: |
+|  Precondition  |  A Network N and a Gateway G exist |
+| Post condition |  The system has deleted a gateway G   |
+|     Step#      |                                Description                                 |
+|       1        |  U asks the system to delete a gateway G                                                                          |
+|       2        | System: asks to provide G.networkCode and G.gatewayMac                                                                           |
+|      3       |  U inserts the code                                                                          |
+|      4       |  System: checks that N.code=G.networkCode and G.gatewayMac are validthat                                                                           |
+|      5       |  System: deletes G                                                                          |
+
+##### Scenario 10.2
+
+|  Scenario 10.2  |  Gateway or Network not found                                                                          |
+| :------------: | :------------------------------------------------------------------------: |
+|  Precondition  | A Network N and a Gateway G exist |
+| Post condition | The system hasn't been able to delete a gateway G and an error message is shown   |
+|     Step#      |                                Description                                 |
+|       1        | U asks the system to delete a gateway G                                                                           |
+|       2        | System: asks to provide G.networkCode and G.gatewayMac                                                                           |
+|      3       | U inserts the code                                                                           |
+|      4       |  System: doesn't find that N.code=G.networkCode is valid and/or G.gatewayMac exists                                                                           |
+|      5       |  System: shows an error message                                                                          |
+
 
 # Glossary
 
