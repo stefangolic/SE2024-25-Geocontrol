@@ -400,7 +400,7 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 | 2 | System: Retrieves all user data |
 | 3 | System: Displays the list |
 
-##### Scenario 4.3 | User not found
+##### Scenario 4.3 
 | Scenario 4.3 | User not found |
 |-----------------|:------:|
 | Precondition | User U is authenticated with the role of admin, username does not exist |
