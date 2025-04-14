@@ -125,8 +125,7 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 | :-----: | :------------------------------------------------------------: |
 | **FR1** |                       **Manage account**                       |
 |  FR1.1  |                             Login                              |
-|  FR1.2  |                             Logout                             |
-|  FR1.3  |                   Create a new user account                    |
+|  FR1.2  |                   Create a new user account                    |
 | **FR2** |                        **Manage users**                        |
 |  FR2.1  |                   Show the list of all users                   |
 |  FR2.2  |             Show the information of a single user              |
@@ -161,8 +160,8 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 | **FR7** |               **Compute Measurements statistics**              |
 |  FR7.1  |                 Compute mean given a time span                 |
 |  FR7.2  |               Compute variance given a time span               |
-|  FR7.3  |               Compute upper and lower threasholds               |
-|  FR7.3  | Flag values higher than upper threashold and lower than lower threashold |
+|  FR7.3  |               Compute upper and lower thresholds               |
+|  FR7.4  | Flag values higher than upper threshold and lower than lower threshold |
 
 
 ## Non Functional Requirements
