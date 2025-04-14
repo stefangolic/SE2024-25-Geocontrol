@@ -595,7 +595,7 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 |       1        | U asks the system to create a new gateway G                                                                          |
 |       2        | System: asks to provide macAddress,name, description and networkCode                                                                           |
 |      3       | U inserts the data                                                                           |
-|      4       | System: check the input. Input is valid                                                                           |
+|      4       | System: checks the input. Input is valid                                                                           |
 |      5       | System: creates a gateway G                                                                           |
 
 ##### Scenario 8.2
@@ -621,7 +621,7 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 |       1        | U asks the system to create a new gateway G                                                                           |
 |       2        | System: asks to provide macAddress,name, description and networkCode                                                                           |
 |      3       |  U inserts the data                                                                          |
-|      4       |  System: check the input. Input is valid                                                                          |
+|      4       |  System: checks the input. Input is valid                                                                          |
 |      5       |  System: doesn't find N.code=networkCode                                                                          |
 |      6       | System: shows an error message                                                                           |
 
@@ -635,7 +635,7 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 |       1        |  U asks the system to create a new gateway G                                                                          |
 |       2        |  System: asks to provide macAddress,name, description and networkCode                                                                          |
 |      3       | U inserts the data                                                                           |
-|      4       | System: check the input. Input is valid                                                                           |
+|      4       | System: checks the input. Input is valid                                                                           |
 |      5       | System: finds another gateway G' with G'.macAddress=macAddress                                                                           |
 |      6       | System: shows an error message                                                                           |
 
@@ -695,7 +695,7 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 |       1        |  U asks the system to modify one or more attributes of G                                                                          |
 |       2        |  System: asks to provide G.networkCode and G.gatewayMac                                                                          |
 |      3       |  U inserts the data                                                                          |
-|      4       |  System: doesn't find that N.code=G.networkCode is valid and/or G.gatewayMac exists                                                                          |
+|      4       |  System: doesn't find N.code=G.networkCode is valid and/or G.gatewayMac exists                                                                          |
 |      5      |     System: shows an error message                                                                 |
 
 
@@ -737,7 +737,7 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 |       1        |  U asks the system to delete a gateway G                                                                          |
 |       2        | System: asks to provide G.networkCode and G.gatewayMac                                                                           |
 |      3       |  U inserts the code                                                                          |
-|      4       |  System: checks that N.code=G.networkCode and G.gatewayMac are validthat                                                                           |
+|      4       |  System: checks that N.code=G.networkCode and G.gatewayMac are valid                                                                           |
 |      5       |  System: deletes G                                                                          |
 
 ##### Scenario 10.2
@@ -750,8 +750,189 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 |       1        | U asks the system to delete a gateway G                                                                           |
 |       2        | System: asks to provide G.networkCode and G.gatewayMac                                                                           |
 |      3       | U inserts the code                                                                           |
-|      4       |  System: doesn't find that N.code=G.networkCode is valid and/or G.gatewayMac exists                                                                           |
+|      4       |  System: doesn't find N.code=G.networkCode is valid and/or G.gatewayMac exists                                                                           |
 |      5       |  System: shows an error message                                                                          |
+
+### Use case 11, Add Sensor (UC11)
+
+| Actors Involved  |                      User                                             |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | User U is authenticated with the role of operator/admin |
+|  Post condition  |  The system has created a sensor S   |
+| Nominal Scenario |         11.1        |
+|     Variants     |                      None                     |
+|    Exceptions    |                        11.2, 11.3, 11.4                        |
+
+##### Scenario 11.1
+
+|  Scenario 11.1  |    Add Sensor                                                                        |
+| :------------: | :------------------------------------------------------------------------: |
+|  Precondition  | A Network N and a Gateway G exist |
+| Post condition |  The system has created a sensor S  |
+|     Step#      |                                Description                                 |
+|       1        |  U asks the system to create a new sensor S                                                                          |
+|       2        | System: asks to provide macAddress, name, description, variable, unit, networkCode and gatewayMac                                                                           |
+|      3       |  U inserts the data                                                                          |
+|      4       |  System: checks the input. Input is valid                                                                          |
+|      5       |  System: creates a sensor S                                                                          |
+
+##### Scenario 11.2
+
+|  Scenario 11.2  |   Invalid Sensor data                                                                         |
+| :------------: | :------------------------------------------------------------------------: |
+|  Precondition  | A Network N and a Gateway G exist |
+| Post condition |  The system hasn't been able to create a sensor S and an error message is shown   |
+|     Step#      |                                Description                                 |
+|       1        |  U asks the system to create a new sensor                                                                          |
+|       2        |  System: asks to provide macAddress, name, description, variable, unit, networkCode and gatewayMac                                                                          |
+|      3       |  U inserts the data                                                                          |
+|      4       |   System: checks the input. Input error detected                                                                         |
+|      5       |  System: shows an error message                                                                          |
+
+##### Scenario 11.3
+
+|  Scenario 11.3  |   Gateway or Network not found                                                                         |
+| :------------: | :------------------------------------------------------------------------: |
+|  Precondition  | A Network N and a Gateway G exist |
+| Post condition |  The system hasn't been able to create a sensor S and an error message is shown   |
+|     Step#      |                                Description                                 |
+|       1        |  U asks the system to create a new sensor                                                                          |
+|       2        |  System: asks to provide macAddress, name, description, variable, unit, networkCode and gatewayMac                                                                          |
+|      3       |  U inserts the data                                                                          |
+|      4       |   System: checks the input. Input is valid                                                                         |
+|      5       |  System: doesn't find N.code=networkCode and/or G.gatewayMac=gatewayMac 
+|      6       |  System: shows an error message                                                                          |
+
+##### Scenario 11.4
+
+|  Scenario 11.4  |   Sensor already exists                                                                         |
+| :------------: | :------------------------------------------------------------------------: |
+|  Precondition  | A Network N and a Gateway G exist |
+| Post condition |  The system hasn't been able to create a sensor S and an error message is shown   |
+|     Step#      |                                Description                                 |
+|       1        |  U asks the system to create a new sensor                                                                          |
+|       2        |  System: asks to provide macAddress, name, description, variable, unit, networkCode and gatewayMac                                                                          |
+|      3       |  U inserts the data                                                                          |
+|      4       |   System: checks the input. Input is valid                                                                         |
+|      5       |  System: finds another sensor S' with S'.macAddress=macAddress                                                                          |
+|      6       |  System: shows an error message                                                                          |
+
+### Use case 12, Modify Sensor (UC12)
+
+| Actors Involved  |                      User                                             |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | User U is authenticated with the role of operator/admin |
+|  Post condition  |  The system has modified one or more attributes on sensor S   |
+| Nominal Scenario |         12.1        |
+|     Variants     |                      None                     |
+|    Exceptions    |                        12.2, 12.3, 12.4                        |
+
+##### Scenario 12.1
+
+|  Scenario 12.1  |   Modify Sensor                                                                         |
+| :------------: | :------------------------------------------------------------------------: |
+|  Precondition  | A Network N, Gateway G and a Sensor S exist |
+| Post condition |  The system has modified one or more attributes on sensor S    |
+|     Step#      |                                Description                                 |
+|       1        |  U asks the system to modify one or more attributes of S                                                                          |
+|       2        |  System: asks to provide S.networkCode, S.gatewayMac and S.macAddress                                                                          |
+|      3       |  U inserts the data                                                                          |
+|      4       | System: checks that N.code=S.networkCode and G.gatewayMac=S.gatewayMac are valid and S.macAddress exists                                                                           |
+|      5       |  System: asks to choose wich attributes among S.macAddress, S.name, S.description, S.variable, S.unit shall be modified                                                                          |
+|      6       |  U chooses the attributes                                                                         |
+|      7       |  System: asks to provide the new values needed for the modification                                                                          |
+|      8       |  U inserts the data                                                                          |
+|      9       |  System: checks the input and completes the modifications                                                                          |
+
+
+##### Scenario 12.2
+
+|  Scenario 12.2  |  Invalid Sensor data                                                                          |
+| :------------: | :------------------------------------------------------------------------: |
+|  Precondition  | A Network N, Gateway G and a Sensor S exist |
+| Post condition |  The system hasn't been able to modifiy one or more attributes on sensor S and an error message is shown   |
+|     Step#      |                                Description                                 |
+|       1        |  U asks the system to modify one or more attributes of S                                                                          |
+|       2        |  System: asks to provide S.networkCode, S.gatewayMac and S.macAddress                                                                          |
+|      3       |  U inserts the data                                                                          |
+|      4       | System: checks that N.code=S.networkCode and G.gatewayMac=S.gatewayMac are valid and S.macAddress exists                                                                           |
+|      5       |  System: asks to choose wich attributes among S.macAddress, S.name, S.description, S.variable, S.unit shall be modified                                                                          |
+|      6       |  U chooses the attributes                                                                         |
+|      7       |  System: asks to provide the new values needed for the modification                                                                          |
+|      8       |  U inserts the data                                                                          |
+|      9       |  System: checks the input. Input error detected                                                                           |
+|      10       |  System: shows an error message                                                                          |
+
+##### Scenario 12.3
+
+|  Scenario 12.3  |  Sensor or Gateway or Network not found                                                                          |
+| :------------: | :------------------------------------------------------------------------: |
+|  Precondition  | A Network N, Gateway G and a Sensor S exist |
+| Post condition |  The system hasn't been able to modifiy one or more attributes on sensor S and an error message is shown   |
+|     Step#      |                                Description                                 |
+|       1        |  U asks the system to modify one or more attributes of S                                                                          |
+|       2        |  System: asks to provide S.networkCode, S.gatewayMac and S.macAddress                                                                          |
+|      3       |  U inserts the data                                                                          |
+|      4       | System: doesn't find N.code=S.networkCode and/or G.gatewayMac=S.gatewayMac are valid and/or S.macAddress exists                                                                           |
+|      5       |  System: shows an error message                                                                          |
+
+
+##### Scenario 12.4
+
+|  Scenario 12.4  |   Sensor already exists                                                                         |
+| :------------: | :------------------------------------------------------------------------: |
+|  Precondition  | A Network N, Gateway G and a Sensor S exist |
+| Post condition |  The system hasn't been able to modifiy one or more attributes on sensor S and an error message is shown   |
+|     Step#      |                                Description                                 |
+|       1        |  U asks the system to modify one or more attributes of S                                                                          |
+|       2        |  System: asks to provide S.networkCode, S.gatewayMac and S.macAddress                                                                          |
+|      3       |  U inserts the data                                                                          |
+|      4       | System: checks that N.code=S.networkCode and G.gatewayMac=S.gatewayMac are valid and S.macAddress exists                                                                           |
+|      5       |  System: asks to choose wich attributes among S.macAddress, S.name, S.description, S.variable, S.unit shall be modified                                                                          |
+|      6       |  U chooses the attributes                                                                         |
+|      7       |  System: asks to provide the new values needed for the modification                                                                          |
+|      8       |  U inserts the data                                                                          |
+|      9       |  System: checks the input. Input is valid                                                                           |
+|      10       |  System: finds another sensor S' with S'.macAddress=S.macAddress                                                                          |
+|      11       |  System: shows an error message                                                                          |
+
+
+### Use case 13, Delete Sensor (UC13)
+
+| Actors Involved  |                      User                                             |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | User U is authenticated with the role of operator/admin |
+|  Post condition  |  The system has deleted a sensor S   |
+| Nominal Scenario |         13.1        |
+|     Variants     |                      None                     |
+|    Exceptions    |                        13.2                        |
+
+##### Scenario 13.1
+
+|  Scenario 13.1  |  Delete Sensor                                                                          |
+| :------------: | :------------------------------------------------------------------------: |
+|  Precondition  | A Network N, Gateway G and a Sensor S exist |
+| Post condition |  The system has deleted a sensor S   |
+|     Step#      |                                Description                                 |
+|       1        | U asks the system to delete a sensor                                                                           |
+|       2        |  System: asks to provide S.networkCode, S.gatewayMac and S.macAddress                                                                          |
+|      3       | U inserts the data                                                                           |
+|      4       |  System: checks that N.code=S.networkCode, G.gatewayMac=S.gatewayMac and S.macAddress are valid                                                                          |
+|      5       | System: deletes S                                                                           |
+
+##### Scenario 13.2
+
+|  Scenario 13.2  |  Sensor or Gateway or Network not found                                                                          |
+| :------------: | :------------------------------------------------------------------------: |
+|  Precondition  | A Network N, Gateway G and a Sensor S exist |
+| Post condition |  The system hasn't been able to delete a sensor S and an error message is shown   |
+|     Step#      |                                Description                                 |
+|       1        |  U asks the system to delete a sensor                                                                          |
+|       2        |  System: asks to provide S.networkCode, S.gatewayMac and S.macAddress                                                                          |
+|      3       |  U inserts the data                                                                          |
+|      4       |  System: doesn't find N.code=S.networkCode and/or G.gatewayMac=S.gatewayMac are valid and/or   S.macAddress exists                                                                         |
+|      5       |  System: shows an error message                                                                          |
+
 
 
 # Glossary
