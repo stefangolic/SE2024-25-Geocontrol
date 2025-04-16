@@ -24,12 +24,98 @@ Version: V1 - description of Geocontrol as described in the swagger
   - [Non Functional Requirements](#non-functional-requirements)
 - [Use case diagram and use cases](#use-case-diagram-and-use-cases)
   - [Use case diagram](#use-case-diagram)
-    - [Use case 1, UC1](#use-case-1-uc1)
+    - [Use case 1, Login (UC1)](#use-case-1-login-uc1)
       - [Scenario 1.1](#scenario-11)
       - [Scenario 1.2](#scenario-12)
-      - [Scenario 1.x](#scenario-1x)
-    - [Use case 2, UC2](#use-case-2-uc2)
-    - [Use case x, UCx](#use-case-x-ucx)
+      - [Scenario 1.3](#scenario-13)
+      - [Scenario 1.4](#scenario-14)
+    - [Use case 2, Create User (UC2)](#use-case-2-create-user-uc2)
+      - [Scenario 2.1](#scenario-21)
+      - [Scenario 2.2](#scenario-22)
+      - [Scenario 2.3](#scenario-23)
+    - [Use case 3, Delete User (UC3)](#use-case-3-delete-user-uc3)
+      - [Scenario 3.1](#scenario-31)
+      - [Scenario 3.2](#scenario-32)
+    - [Use case 4, View Users (UC4)](#use-case-4-view-users-uc4)
+      - [Scenario 4.1](#scenario-41)
+      - [Scenario 4.2](#scenario-42)
+      - [Scenario 4.3](#scenario-43)
+    - [Use case 5, Add Network (UC5)](#use-case-5-add-network-uc5)
+      - [Scenario 5.1](#scenario-51)
+      - [Scenario 5.2](#scenario-52)
+      - [Scenario 5.3](#scenario-53)
+    - [Use case 6, Modify Network (UC6)](#use-case-6-modify-network-uc6)
+      - [Scenario 6.1](#scenario-61)
+      - [Scenario 6.2](#scenario-62)
+      - [Scenario 6.3](#scenario-63)
+      - [Scenario 6.4](#scenario-64)
+    - [Use case 7, Delete Network (UC7)](#use-case-7-delete-network-uc7)
+      - [Scenario 7.1](#scenario-71)
+      - [Scenario 7.2](#scenario-72)
+    - [Use case 8, Add Gateway (UC8)](#use-case-8-add-gateway-uc8)
+      - [Scenario 8.1](#scenario-81)
+      - [Scenario 8.2](#scenario-82)
+      - [Scenario 8.3](#scenario-83)
+      - [Scenario 8.4](#scenario-84)
+    - [Use case 9, Modify Gateway (UC9)](#use-case-9-modify-gateway-uc9)
+      - [Scenario 9.1](#scenario-91)
+      - [Scenario 9.2](#scenario-92)
+      - [Scenario 9.3](#scenario-93)
+      - [Scenario 9.4](#scenario-94)
+    - [Use case 10, Delete Gateway (UC10)](#use-case-10-delete-gateway-uc10)
+      - [Scenario 10.1](#scenario-101)
+      - [Scenario 10.2](#scenario-102)
+    - [Use case 11, Add Sensor (UC11)](#use-case-11-add-sensor-uc11)
+      - [Scenario 11.1](#scenario-111)
+      - [Scenario 11.2](#scenario-112)
+      - [Scenario 11.3](#scenario-113)
+      - [Scenario 11.4](#scenario-114)
+    - [Use case 12, Modify Sensor (UC12)](#use-case-12-modify-sensor-uc12)
+      - [Scenario 12.1](#scenario-121)
+      - [Scenario 12.2](#scenario-122)
+      - [Scenario 12.3](#scenario-123)
+      - [Scenario 12.4](#scenario-124)
+    - [Use case 13, Delete Sensor (UC13)](#use-case-13-delete-sensor-uc13)
+      - [Scenario 13.1](#scenario-131)
+      - [Scenario 13.2](#scenario-132)
+    - [Use case 14, Record Measurement (UC14)](#use-case-14-record-measurement-uc14)
+      - [Scenario 14.1](#scenario-141)
+      - [Scenario 14.2](#scenario-142)
+      - [Scenario 14.3](#scenario-143)
+    - [Use case 15, View Networks (UC15)](#use-case-15-view-networks-uc15)
+      - [Scenario 15.1](#scenario-151)
+      - [Scenario 15.2](#scenario-152)
+      - [Scenario 15.3](#scenario-153)
+    - [Use case 16, View Gateways of a Network (UC16)](#use-case-16-view-gateways-of-a-network-uc16)
+      - [Scenario 16.1](#scenario-161)
+      - [Scenario 16.2](#scenario-162)
+      - [Scenario 16.3](#scenario-163)
+      - [Scenario 16.4](#scenario-164)
+      - [Scenario 16.5](#scenario-165)
+    - [Use case 17, View Sensors of a Gateway (UC17)](#use-case-17-view-sensors-of-a-gateway-uc17)
+      - [Scenario 17.1](#scenario-171)
+      - [Scenario 17.2](#scenario-172)
+      - [Scenario 17.3](#scenario-173)
+      - [Scenario 17.4](#scenario-174)
+      - [Scenario 17.5](#scenario-175)
+      - [Scenario 17.6](#scenario-176)
+      - [Scenario 17.7](#scenario-177)
+    - [Use case 18, View Measurements (UC18)](#use-case-18-view-measurements-uc18)
+      - [Scenario 18.1](#scenario-181)
+      - [Scenario 18.2](#scenario-182)
+      - [Scenario 18.3](#scenario-183)
+      - [Scenario 18.4](#scenario-184)
+    - [Use case 19, View Stats (UC19)](#use-case-19-view-stats-uc19)
+      - [Scenario 19.1](#scenario-191)
+      - [Scenario 19.2](#scenario-192)
+      - [Scenario 19.3](#scenario-193)
+      - [Scenario 19.4](#scenario-194)
+    - [Use case 20, View Outliers (UC20)](#use-case-20-view-outliers-uc20)
+      - [Scenario 20.1](#scenario-201)
+      - [Scenario 20.2](#scenario-202)
+      - [Scenario 20.3](#scenario-203)
+      - [Scenario 20.4](#scenario-204)
+
 - [Glossary](#glossary)
 - [System Design](#system-design)
 - [Deployment Diagram](#deployment-diagram)
@@ -61,18 +147,11 @@ The software is free of charge for what concernes buying the product for the ent
 
 ## Context Diagram
 
-\<Define here Context diagram using UML use case diagram>
-
-\<actors are a subset of stakeholders>
-
 ![Context diagram](./images/context_diagram.png)
 
 The gateway actor is outside the system and interacts with it by sending measurements.
 
 ## Interfaces
-
-\<describe here each interface in the context diagram>
-
 
 |   Actor        | Logical Interface    | Physical Interface    |
 | :-------:      | :---------------:    | :----------------:    |
@@ -84,42 +163,24 @@ The gateway actor is outside the system and interacts with it by sending measure
 
 # Stories and personas
 
-\<A Persona is a realistic impersonation of an actor. Define here a few personas and describe in plain text how a persona interacts with the system>
-
-\<Persona is-an-instance-of actor>
-
-\<stories will be formalized later as scenarios in use cases>
-
 Person 1:
 Laura, 29 years old, is an environmental technician working for the regional office. She is responsible for monitoring environmental sensors installed in mountainous areas and analyzing the collected data.
-
 Story:
 Laura wants to check for anomalies in the data. She opens the analysis panel, sets a time range, and views the out-of-threshold values highlighted as outliers.
 
 Person 2:
 Roberta, 45 years old, is the IT manager for a regional agency and is responsible for user management within the GeoControl platform. She oversees who has access to what, based on roles.
-
 Story:
 Roberta receives an access request from a new operator. She goes to the user management section, creates the profile, and assigns the "Operator" role.
 
 Person 3:
 Chiara, 31 years old, is an environmental operator working for an agricultural consortium. She uses GeoControl to monitor data collected from sensors installed in fields and greenhouses.
-
 Story:
 Chiara replaces an old damaged sensor in a greenhouse. She logs into the system, removes the non-functioning device, and registers the new one using its MAC address.
-
-
-
-
-
 
 # Functional and non functional requirements
 
 ## Functional Requirements
-
-\<In the form DO SOMETHING, or VERB NOUN, describe high level capabilities of the system>
-
-\<they match to high level use cases>
 
 |   ID    |                              Name                              |
 | :-----: | :------------------------------------------------------------: |
@@ -166,8 +227,6 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 
 ## Non Functional Requirements
 
-\<Describe constraints on functional requirements>
-
 |   ID    | Type (efficiency, reliability, ..) | Description | Refers to |
 | :-----: | :--------------------------------: | :---------: | :-------: |
 |  NFR1   | Privacy                            | Sensitive data shall be preserved according to GDPR | FR1, FR2          |
@@ -179,52 +238,7 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 
 ## Use case diagram
 
-\<define here UML Use case diagram UCD summarizing all use cases, and their relationships>
-
 ![Use case diagram](./images/use_case_diagram.png)
-
-\<next describe here each use case in the UCD>
-
-### Use case 1, UC1
-
-| Actors Involved  |                                                                      |
-| :--------------: | :------------------------------------------------------------------: |
-|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
-|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
-| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
-|     Variants     |                      \<other normal executions>                      |
-|    Exceptions    |                        \<exceptions, errors >                        |
-
-##### Scenario 1.1
-
-\<describe here scenarios instances of UC1>
-
-\<a scenario is a sequence of steps that corresponds to a particular execution of one use case>
-
-\<a scenario is a more formal description of a story>
-
-\<only relevant scenarios should be described>
-
-|  Scenario 1.1  |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition |  \<Boolean expression, must evaluate to true after scenario is finished>   |
-|     Step#      |                                Description                                 |
-|       1        |                                                                            |
-|       2        |                                                                            |
-|      ...       |                                                                            |
-
-##### Scenario 1.2
-
-##### Scenario 1.x
-
-### Use case 2, UC2
-
-..
-
-### Use case x, UCx
-
-..
 
 ### Use Case 1, Login (UC1)
 
@@ -285,7 +299,7 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 | 3              |                        System reads username, password.                       |
 | 4              | System tries to find the user using the provided username. User is not found. User not authorized |
 
-### Use case 2, UC2 – Create user
+### Use case 2, Create User (UC2)
 
 | Actors Involved | Admin |
 |-----------------|:------:|
@@ -331,7 +345,7 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 | 4 | System: Validates input |
 | 5 | System: Displays error for invalid data |
 
-### Use case 3, UC3 – Delete user
+### Use case 3, Delete User (UC3)
 
 | Actors Involved | Admin |
 |-----------------|:------:|
@@ -367,7 +381,7 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 
 
 
-### Use case 4, UC4 – View users
+### Use case 4, View Users (UC4)
 
 | Actors Involved | Admin |
 |-----------------|:------:|
@@ -932,7 +946,7 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 |      4       |  System: doesn't find N.code=S.networkCode and/or G.gatewayMac=S.gatewayMac are valid and/or   S.macAddress exists                                                                         |
 |      5       |  System: shows an error message                                                                          |
 
-### Use case 14, Record measurement (UC14)
+### Use case 14, Record Measurement (UC14)
 
 | Actors Involved  | User                                                                   |
 | :--------------: | :--------------------------------------------------------------------: |
@@ -981,7 +995,7 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 |       4         | System: checks input values, invalid input, one or both measurement fields are invalid                         |
 |       5         | System: shows the error related to incorrect values ​​entered in input                                           |
 
-### Use Case 15, View networks (UC15)
+### Use Case 15, View Networks (UC15)
 
 | Actors Involved  |                                        User                                        |
 | :--------------: | :--------------------------------------------------------------------------------: |
@@ -992,7 +1006,6 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 |    Exceptions    |                                    Scenario 1.2                                    |
 
 #### Scenario 15.1
-<span style="color: red;">forse bisogna specificare che assieme alle informazioni della network anche quelle dei suoi gateways e dei sensori vengono visualizzati</span>
 
 | Scenario 15.1  | 		View a network 					|
 | :-----------: | :--------------------------------------------: 		|
@@ -1029,7 +1042,7 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 |       2       |    	System retrieves the information of all networks 	|
 |       3       | System displays the information of all retrieved newtork 	|
 
-### Use Case 16, View gateways of a network (UC16)
+### Use Case 16, View Gateways of a Network (UC16)
 
 | Actors Involved  |                                        User                                        |
 | :--------------: | :--------------------------------------------------------------------------------: |
@@ -1040,7 +1053,6 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 |    Exceptions    |                      Scenario 2.2, Scenario 2.3, Scenario 2.5                      |
 
 #### Scenario 16.1
-<span style="color: red;">forse bisogna specificare che assieme alle informazioni del gateway anche quelle dei suoi sensori vengono visualizzati</span>
 
 | Scenario 16.1  | 		View a gateway 					|
 | :-----------: | :--------------------------------------------: 		|
@@ -1105,9 +1117,7 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 |       4       | System tries to find the information of all gateways in the network using the specified networkCode, but no network with specified networkCode exists |
 |       5       | 	 System displays an error message 			|
 
-
-
-### Use Case 17, View sersors of a gateway (UC17)
+### Use Case 17, View Sensors of a Gateway (UC17)
 
 | Actors Involved  |                                        User                                        |
 | :--------------: | :--------------------------------------------------------------------------------: |
@@ -1208,7 +1218,7 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 |       4       | System tries to find the information of all sensors using the networkCode and the gatewayMac, but no network with the specified networkCode exists |
 |       5       | 	 System displays an error message 			|
 
-### Use case 18, View measurements (UC18)
+### Use case 18, View Measurements (UC18)
 
 | Actors Involved  | User                                                                   |
 | :--------------: | :--------------------------------------------------------------------: |
@@ -1272,9 +1282,7 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 |       4         | System: checks input values, invalid input, N.code does not exist                         |
 |       5         | System: shows the error related to the incorrect value entered in input                   |
 
----
-
-### Use case 19, View stats (UC19)
+### Use case 19, View Stats (UC19)
 
 | Actors Involved  | User                                                                   |
 | :--------------: | :--------------------------------------------------------------------: |
@@ -1338,9 +1346,7 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 |       4         | System: checks input values, invalid input, N.code does not exist                                          |
 |       5         | System: shows the error related to the incorrect value entered in input                                    |
 
----
-
-### Use case 20, View outliers (UC20)
+### Use case 20, View Outliers (UC20)
 
 | Actors Involved  | User                                                                   |
 | :--------------: | :--------------------------------------------------------------------: |
@@ -1407,10 +1413,6 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 
 
 # Glossary
-
-\<use UML class diagram to define important terms, or concepts in the domain of the application, and their relationships>
-
-\<concepts must be used consistently all over the document, ex in use cases, requirements etc>
 
 ![Deployment Diagram](./images/glossary.png)
 
