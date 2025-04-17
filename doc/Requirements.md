@@ -9,7 +9,7 @@ Version: V1 - description of Geocontrol as described in the swagger
 | 1.1               | New sections added: Business model, Stakeholders, Context diagram, Functional and Non-Functional requirements       |
 | 1.2               | New sections added: Stories and Personas, Use-Case diagram, Deployment and System design       |
 | 1.3               | Each Use Case with its scenarios added to the documentation       |
-| 1.4               | New sections Glossary added and an overall review was done       |
+| 1.4               | New sections added: Glossary. Overall review was done       |
 
 # Contents
 
@@ -166,19 +166,19 @@ The gateway actor is outside the system and interacts with it by sending measure
 
 # Stories and personas
 
-Person 1:
-Laura, 29 years old, is an environmental technician working for the regional office. She is responsible for monitoring environmental sensors installed in mountainous areas and analyzing the collected data.
-Story:
+Person 1: <br>
+Laura, 29 years old, is an environmental technician working for the regional office. She is responsible for monitoring environmental sensors installed in mountainous areas and analyzing the collected data. <br>
+Story: <br>
 Laura wants to check for anomalies in the data. She opens the analysis panel, sets a time range, and views the out-of-threshold values highlighted as outliers.
 
-Person 2:
-Roberta, 45 years old, is the IT manager for a regional agency and is responsible for user management within the GeoControl platform. She oversees who has access to what, based on roles.
-Story:
+Person 2: <br>
+Roberta, 45 years old, is the IT manager for a regional agency and is responsible for user management within the GeoControl platform. She oversees who has access to what, based on roles. <br>
+Story: <br>
 Roberta receives an access request from a new operator. She goes to the user management section, creates the profile, and assigns the "Operator" role.
 
-Person 3:
-Chiara, 31 years old, is an environmental operator working for an agricultural consortium. She uses GeoControl to monitor data collected from sensors installed in fields and greenhouses.
-Story:
+Person 3: <br>
+Chiara, 31 years old, is an environmental operator working for an agricultural consortium. She uses GeoControl to monitor data collected from sensors installed in fields and greenhouses. <br>
+Story: <br>
 Chiara replaces an old damaged sensor in a greenhouse. She logs into the system, removes the non-functioning device, and registers the new one using its MAC address.
 
 # Functional and non functional requirements
@@ -261,10 +261,10 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 | Post condition |                                        U is logged in                                        |
 |     Step#      |                                         Description                                          |
 |       1        |                              System asks for username, password                              |
-|       2        |                              User provides username, password.                               |
-|       3        |                               System reads username, password.                               |
-|       4        |                            System finds the user using provided username.                            |
-|       5        | System Retrieves password, compares it with the one provided. Passwords match, user is authorized |
+|       2        |                              User provides username, password                                |
+|       3        |                               System reads username, password                                |
+|       4        |                  System uses the username to retrieve the corresponding password             |
+|       5        |              System compares the two passwords. Passwords match, user is authorized          |
 
 #### Scenario 1.2
 
@@ -274,8 +274,8 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 | Post condition |                                             U not logged in                                             |
 |     Step#      |                                               Description                                               |
 |       1        |                                      System asks for username, password                                 |
-|       2        |                                        User provides username, password.                                |
-|       3        |      System is not able to reads username and password due to invalid data. User is not authorized      |
+|       2        |                                        User provides username, password                                 |
+|       3        |      System is not able to read username and password due to invalid data. User is not authorized       |
 
 #### Scenario 1.3
 
@@ -284,11 +284,11 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 |  Precondition  |                                             U is registered                                             |
 | Post condition |                                             U not logged in                                             |
 |     Step#      |                                               Description                                               |
-|       1        |                              System asks for username, password                              |
-|       2        |                              User provides username, password.                               |
-|       3        |                               System reads username, password.                               |
-|       4        |                            System finds the user using provided username.                            |
-|       5        | System Retrieves password, compares it with the one provided. Passwords do not match, user is authorized |
+|       1        |                                System asks for username, password                                       |
+|       2        |                                User provides username, password                                         |
+|       3        |                                   System reads username, password                                       |
+|       4        |                  System uses the username to retrieve the corresponding password                        |
+|       5        |              System compares the two passwords. Passwords do not match, user is not authorized          |
 
 #### Scenario 1.4
 
@@ -297,10 +297,10 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 | Precondition   |                              U is not registered                              |
 | Post condition |                              User not logged in                               |
 | Step#          |                                  Description                                  |
-| 1              |                        System asks username password.                         |
-| 2              |                       User provides username, password.                       |
-| 3              |                        System reads username, password.                       |
-| 4              | System tries to find the user using the provided username. User is not found. User not authorized |
+| 1              |                        System asks username password                          |
+| 2              |                       User provides username, password                        |
+| 3              |        System uses the username to retrieve the corresponding password        |
+| 4              | System tries to find the user using the provided username. User is not found. User is not authorized |
 
 ### Use case 2, Create User (UC2)
 
