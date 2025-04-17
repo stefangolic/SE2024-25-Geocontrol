@@ -13,7 +13,7 @@ These figures will not be used to evaluate neither the project nor the team, the
 |  Mar 24 - 30   | 4                       |        |        |              |                     |                    |                  | 2          |
 | Mar 31 - Apr 6 | 26                      |        |        |              |                     |                    |                  | 2          |
 |   Apr 7 - 13   | 16                      |        |        |              |                     |                    |                  | 4          |
-|  Apr 14 - 20   | 11                      |        |        |              |                     |                    |                  | 3          |
+|  Apr 14 - 20   | 12                      |        |        |              |                     |                    |                  | 3          |
 |  Apr 21 - 27   |                         |        |        |              |                     |                    |                  |            |
 | Apr 28 - May 4 |                         |        |        |              |                     |                    |                  |            |
 |   May 5 - 11   |                         |        |        |              |                     |                    |                  |            |
