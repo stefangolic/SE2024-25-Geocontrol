@@ -6,10 +6,10 @@ Version: V1 - description of Geocontrol as described in the swagger
 
 | Version number | Change |
 | :------------: | :----: |
-| 1.0               | New documents added: Business model, Stakeholders, Context diagram, Functional and Non-Functional requirements       |
-| 2.0               | New documents added: Stories and Personas, Use-Case diagram, Deployment and System design       |
-| 3.0               | Each Use Case with its scenarios added to the documentation       |
-| 4.0               | New document Glossary added and an overall review was done       |
+| 1.1               | New sections added: Business model, Stakeholders, Context diagram, Functional and Non-Functional requirements       |
+| 1.2               | New sections added: Stories and Personas, Use-Case diagram, Deployment and System design       |
+| 1.3               | Each Use Case with its scenarios added to the documentation       |
+| 1.4               | New sections Glossary added and an overall review was done       |
 
 # Contents
 
@@ -131,7 +131,7 @@ GeoControl is a software system designed for monitoring physical and environment
 
 The development of the app is commisioned by the Union of Mountain Communities of the Piedmont region, but thanks to the modularity of the application it is commercialized to public and private entities. Only the software for the backend is implemented and developed, the front end is already implemented, while the hardware and the firmware running on it is provided by another company. 
 
-The software is free of charge for what concernes buying the product for the entity that commisioned it, but for every other entity a software as a service with annual payment is implemented. The payment for the software is done outside the application.
+The software is free of charge for what concernes buying the product for the entity that commissioned it, but for every other entity a software as a service with annual payment is implemented. The payment for the software is done outside the application.
 
 # Stakeholders
 
@@ -264,7 +264,7 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 |       2        |                              User provides username, password.                               |
 |       3        |                               System reads username, password.                               |
 |       4        |                            System finds the user using provided username.                            |
-|       5        | System Retrieves password, compares it with the one provided. Passwords match, user is auhorized |
+|       5        | System Retrieves password, compares it with the one provided. Passwords match, user is authorized |
 
 #### Scenario 1.2
 
@@ -288,7 +288,7 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 |       2        |                              User provides username, password.                               |
 |       3        |                               System reads username, password.                               |
 |       4        |                            System finds the user using provided username.                            |
-|       5        | System Retrieves password, compares it with the one provided. Passwords do not match, user is auhorized |
+|       5        | System Retrieves password, compares it with the one provided. Passwords do not match, user is authorized |
 
 #### Scenario 1.4
 

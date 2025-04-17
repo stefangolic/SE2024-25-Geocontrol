@@ -2,7 +2,7 @@
 
 Date:
 
-Version:
+Version: V1
 
 # Estimation approach
 
@@ -47,7 +47,7 @@ Consider the GeoControl project as described in the swagger, assume that you are
 |**design document**            | **50** |
 | Architecture                  | 20     |
 | Design                        | 30     |
-| Review design                 | 5     |
+| Review design                 | 5      |
 |**code**                       | **55** |
 | Back-end implementation       | 20     |
 | Front-end implementation      | 20     |
@@ -70,11 +70,12 @@ Consider the GeoControl project as described in the swagger, assume that you are
 
 ###
 
-Insert here Gantt chart with above activities
+![Gantt diagram](./images/gantt.png)
 
 # Summary
 
-Report here the results of the three estimation approaches. The estimates may differ. Discuss here the possible reasons for the difference
+The estimated durations are different between each other because different criteria are used in the computation of the effort. Estimation by size only considers the size of the code to be produced, while the others rely more on the experience of who produces the document. Estimation by activity decomposition in particular generates a bigger result because dividing each task in smaller ones it is easier to notice more details.
+
 
 |                                    | Estimated effort (person hours) | Estimated duration (weeks) |
 | ---------------------------------- | ------------------------------- | -------------------------- |
