@@ -1,12 +1,15 @@
 # Requirements Document - GeoControl
 
-Date:
+Date: 17.04.2025
 
 Version: V1 - description of Geocontrol as described in the swagger
 
 | Version number | Change |
 | :------------: | :----: |
-|                |        |
+| 1.0               | New documents added: Business model, Stakeholders, Context diagram, Functional and Non-Functional requirements       |
+| 2.0               | New documents added: Stories and Personas, Use-Case diagram, Deployment and System design       |
+| 3.0               | Each Use Case with its scenarios added to the documentation       |
+| 4.0               | New document Glossary added and an overall review was done       |
 
 # Contents
 
@@ -315,41 +318,41 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 | Precondition | User U is authenticated with the role of admin |
 | Postcondition | New user is successfully created |
 | Step# | Description |
-| 1 | Admin: Accesses the "Create new user" section |
+| 1 | Admin: Asks the system to create a new user |
 | 2 | System: Requests username, password, and role |
 | 3 | Admin: Enters username, password, and role |
-| 4 | System: Validates inputs and checks if the username is available |
-| 5 | System: Creates the new user |
+| 4 | System: Validates the inputs |
+| 5 | System: Creates a new user |
 
 ##### Scenario 2.2 
 | Scenario 2.2 | Username already in use |
 |-----------------|:------:|
-| Precondition | User U is authenticated with the role of admin, username already exists |
-| Postcondition | Operation is blocked and an error is shown |
+| Precondition | User U is authenticated with the role of admin |
+| Postcondition | The system hasn't been able to create a new user and an error message is shown |
 | Step# | Description |
-| 1 | Admin: Accesses the "Create new user" section |
+| 1 | Admin: Asks the system to create a new user |
 | 2 | System: Requests username, password, and role |
 | 3 | Admin: Enters username, email, and role |
 | 4 | System: Validates inputs |
-| 5 | System: Displays "Username already exists" error |
+| 5 | System: Shows an error message |
 
 ##### Scenario 2.3 
 | Scenario 2.3 | Invalid input data |
 |-----------------|:------:|
-| Precondition | User U is authenticated with the role of admin, form has incomplete or incorrect data |
-| Postcondition | System shows errors and asks for corrections |
+| Precondition | User U is authenticated with the role of admin |
+| Postcondition | The system hasn't been able to create a new user and an error message is shown |
 | Step# | Description |
-| 1 | Admin: Accesses the "Create new user" section |
+| 1 | Admin: Asks the system to create a new user |
 | 2 | System: Requests username, password, and role |
-| 3 | Admin: Enters invalid data |
-| 4 | System: Validates input |
-| 5 | System: Displays error for invalid data |
+| 3 | Admin: Provides the data |
+| 4 | System: Checks the input and finds an error |
+| 5 | System: Shows an error message |
 
 ### Use case 3, Delete User (UC3)
 
 | Actors Involved | Admin |
 |-----------------|:------:|
-| Precondition    | User is authenticated with the role of admin |
+| Precondition    | User U is authenticated with the role of admin |
 | Postcondition   | A user  is deleted |
 | Nominal Scenario| Scenario 3.1 |
 | Variants        | None |
@@ -358,10 +361,10 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 ##### Scenario 3.1 
 | Scenario 3.1 | User successfully deleted |
 |-----------------|:------:|
-| Precondition | User  is authenticated with the role of admin, user U exists |
-| Postcondition | User U is removed from the system |
+| Precondition | User U is authenticated with the role of admin, user U exists |
+| Postcondition | Target user is removed from the system |
 | Step# | Description |
-| 1 | Admin: Accesses the "Delete user" section |
+| 1 | Admin: Asks the system to delete a user |
 | 2 | System: Requests the username of the user to delete |
 | 3 | Admin: Provides username |
 | 4 | System: Verifies that user exists |
@@ -370,14 +373,14 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 ##### Scenario 3.2 
 | Scenario 3.2 | User not found |
 |-----------------|:------:|
-| Precondition | User  is authenticated with the role of admin, invalid username |
-| Postcondition | Operation blocked, user not found |
+| Precondition | User U is authenticated with the role of admin |
+| Postcondition | The system hasn't been able to delete the user and an error message is shown|
 | Step# | Description |
-| 1 | Admin: Accesses the "Delete user" section |
+| 1 | Admin: Asks the system to delete a user |
 | 2 | System: Requests the username |
 | 3 | Admin: Provides the username |
 | 4 | System: Checks if the user exists |
-| 5 | System: Displays "User not found" error |
+| 5 | System: Shows an error message |
 
 
 
@@ -385,45 +388,45 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 
 | Actors Involved | Admin |
 |-----------------|:------:|
-| Precondition    | User is authenticated with the role of admin |
+| Precondition    | User U is authenticated with the role of admin |
 | Postcondition   | At least one user is displayed |
-| Nominal Scenario| Scenario 5.1 |
-| Variants        | Scenario 5.2 |
-| Exceptions      | Scenario 5.3 |
+| Nominal Scenario| Scenario 4.1 |
+| Variants        | Scenario 4.2 |
+| Exceptions      | Scenario 4.3 |
 
 ##### Scenario 4.1 
 | Scenario 4.1 | View a specific user |
 |-----------------|:------:|
-| Precondition | User is authenticated with the role of admin, user U exists |
+| Precondition | User U is authenticated with the role of admin, user U' exists |
 | Postcondition | Correct user detail is shown |
 | Step# | Description |
-| 1 | Admin: Requests information about user U |
+| 1 | Admin: Asks the system to provide information about user U' |
 | 2 | System: Requests the username |
 | 3 | Admin: Provides the username |
-| 4 | System: Retrieves information about user U |
+| 4 | System: Retrieves information about user U' |
 | 5 | System: Displays the information |
 
 ##### Scenario 4.2 
 | Scenario 4.2 | View all users |
 |-----------------|:------:|
-| Precondition | User U is authenticated with the role of admin |
+| Precondition | User U is authenticated with the role of admin and at least one User U' exists |
 | Postcondition | Complete list of users is shown |
 | Step# | Description |
-| 1 | Admin: Requests to view all users |
-| 2 | System: Retrieves all user data |
-| 3 | System: Displays the list |
+| 1 | Admin: Asks the system to provide information about all users |
+| 2 | System: Retrieves all users data |
+| 3 | System: Displays the users information |
 
 ##### Scenario 4.3 
 | Scenario 4.3 | User not found |
 |-----------------|:------:|
-| Precondition | User U is authenticated with the role of admin, username does not exist |
-| Postcondition | System shows "User not found" error |
+| Precondition | User U is authenticated with the role of admin |
+| Postcondition | The system hasn't been able to show the user information and an error message is shown |
 | Step# | Description |
-| 1 | Admin: Requests information about user U |
+| 1 | Admin: Asks the system to provide information about a target user  |
 | 2 | System: Requests the username |
 | 3 | Admin: Provides the username |
 | 4 | System: Tries to retrieve data but user is not found |
-| 5 | System: Displays "User not found" message |
+| 5 | System: Shows an error message |
 
 ### Use case 5, Add Network (UC5)
 
@@ -1001,9 +1004,9 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 | :--------------: | :--------------------------------------------------------------------------------: |
 |   Precondition   |                		    User U is logged in            			|
 |  Postcondition   |               	At least one network's information is displayed	        	|
-| Nominal Scenario |                                    Scenario 1.1                                    |
-|     Variants     |                                    Scenario 1.3                                    |
-|    Exceptions    |                                    Scenario 1.2                                    |
+| Nominal Scenario |                                    Scenario 15.1                                    |
+|     Variants     |                                    Scenario 15.3                                    |
+|    Exceptions    |                                    Scenario 15.2                                    |
 
 #### Scenario 15.1
 
@@ -1048,9 +1051,9 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 | :--------------: | :--------------------------------------------------------------------------------: |
 |   Precondition   |                		     User U is logged in                        	|
 |  Postcondition   |                  At least one gateway's information is displayed          		|
-| Nominal Scenario |                                    Scenario 2.1                                    |
-|     Variants     |                                    Scenario 2.4                                    |
-|    Exceptions    |                      Scenario 2.2, Scenario 2.3, Scenario 2.5                      |
+| Nominal Scenario |                                    Scenario 16.1                                    |
+|     Variants     |                                    Scenario 16.4                                    |
+|    Exceptions    |                      Scenario 16.2, Scenario 16.3, Scenario 16.5                      |
 
 #### Scenario 16.1
 
@@ -1123,9 +1126,9 @@ Chiara replaces an old damaged sensor in a greenhouse. She logs into the system,
 | :--------------: | :--------------------------------------------------------------------------------: |
 |   Precondition   |                		     User U is logged in                        	|
 |  Postcondition   |                  At least one sensor's information is displayed          		|
-| Nominal Scenario |                                    Scenario 3.1                                    |
-|     Variants     |                                    Scenario 3.5                                    |
-|    Exceptions    |      Scenario 3.2, scenario 3.3, scenario 3.4, scenario 3.6, scenario 3.7          |
+| Nominal Scenario |                                    Scenario 17.1                                    |
+|     Variants     |                                    Scenario 17.5                                    |
+|    Exceptions    |      Scenario 17.2, scenario 17.3, scenario 17.4, scenario 17.6, scenario 17.7          |
 
 #### Scenario 17.1
 
