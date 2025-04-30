@@ -12,6 +12,8 @@ export class NetworkDAO {
   @Column({ nullable: true })
   description: string;
 
-  @OneToMany(() => GatewayDAO, gateway => gateway.network)
+  @OneToMany(() => GatewayDAO, gateway => gateway.network, {
+    cascade: true
+  })
   gateways: GatewayDAO[];
 } 
