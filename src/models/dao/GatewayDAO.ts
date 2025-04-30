@@ -17,7 +17,10 @@ export class GatewayDAO {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE'
   })
-  @JoinColumn({ name: "networkCode" })
+  @JoinColumn({ 
+    name: "networkCode",
+    referencedColumnName: 'code'
+  })
   network: NetworkDAO;
 
   @OneToMany(() => SensorDAO, sensor => sensor.gateway, {

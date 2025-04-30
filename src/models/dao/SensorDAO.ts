@@ -23,7 +23,10 @@ export class SensorDAO {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE'
   })
-  @JoinColumn({ name: "gatewayMacAddress" })
+  @JoinColumn({ 
+    name: "gatewayMacAddress",
+    referencedColumnName: 'macAddress'
+  })
   gateway: GatewayDAO;
 
   @OneToMany(() => MeasurementDAO, measurement => measurement.sensor, {

@@ -16,6 +16,9 @@ export class MeasurementDAO {
     onDelete: 'CASCADE',
     onUpdate: 'CASCADE'
   })
-  @JoinColumn({ name: "sensorMacAddress" })
+  @JoinColumn({ 
+    name: "sensorMacAddress",
+    referencedColumnName: 'macAddress'
+  })
   sensor: SensorDAO;
 } 
