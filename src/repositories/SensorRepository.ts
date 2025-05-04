@@ -19,4 +19,13 @@ export class SensorRepository {
       `Sensor with macAddress '${sensorMac}' not found in gateway with macAddress '${gatewayMac}' in the network with network code '${networkCode}'`
     );
   }
+
+  async getAllSensors(networkCode: string, gatewayMac: string): Promise<SensorDAO[]> {
+
+    //check on existence of gateway and network TO BE IMPLEMENTED, not sure if i have to do two extra query to check if gateway and network (probably using gateway and network repository) exist or how to implement it
+
+    return await this.repo.find({ relations: { gateway: { network: true } },
+                            where: { gateway: { macAddress: gatewayMac, network: { code: networkCode } } } });
+  }
+
 }

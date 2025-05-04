@@ -2,14 +2,24 @@ import AppError from "@models/errors/AppError";
 import { Router } from "express";
 import { authenticateUser } from "@middlewares/authMiddleware";
 import { UserType } from "@models/UserType";
-import { getSensor } from "@controllers/sensorController";
+import { getSensor, getAllSensors } from "@controllers/sensorController";
 import { SensorFromJSON } from "@dto/Sensor";
 
 const router = Router({ mergeParams: true });
 
 // Get all sensors (Any authenticated user)
-router.get("", (req, res, next) => {
-  throw new AppError("Method not implemented", 500);
+router.get("", async (req, res, next) => {
+  try {
+    const { networkCode, gatewayMac } = req.params as {
+      networkCode: string;
+      gatewayMac: string;
+    };
+
+    res.status(200).json(await getAllSensors(networkCode, gatewayMac));
+
+  } catch (error) {
+    next(error);
+  }
 });
 
 // Create a new sensor (Admin & Operator)
@@ -25,8 +35,6 @@ router.get("/:sensorMac", authenticateUser([UserType.Admin, UserType.Operator, U
       gatewayMac: string;
       sensorMac: string;
     };
-
-console.log(networkCode);
 
     res.status(200).json(await getSensor(networkCode, gatewayMac, sensorMac));
 

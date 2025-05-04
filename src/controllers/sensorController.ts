@@ -6,3 +6,8 @@ export async function getSensor(networkCode: string, gatewayMac: string, sensorM
   const sensorRepo = new SensorRepository();
   return mapSensorDAOToDTO(await sensorRepo.getSensor(networkCode, gatewayMac, sensorMac));
 }
+
+export async function getAllSensors(networkCode: string, gatewayMac: string): Promise<SensorDTO[]> {
+  const sensorRepo = new SensorRepository();
+  return (await sensorRepo.getAllSensors(networkCode, gatewayMac)).map(mapSensorDAOToDTO);
+}
