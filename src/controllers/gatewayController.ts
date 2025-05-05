@@ -1,6 +1,6 @@
 import { Gateway as GatewayDTO } from "@dto/Gateway";
 import { GatewayRepository } from "@repositories/GatewayRepository";
-import { mapGatewayDAOToDTO } from "@services/mapperService";
+import { mapGatewayDAOToDTO } from "@services/gatewayMapperService";
 
 export async function getAllGateways(networkCode: string): Promise<GatewayDTO[]> {
   const gatewayRepo = new GatewayRepository();
@@ -10,4 +10,19 @@ export async function getAllGateways(networkCode: string): Promise<GatewayDTO[]>
 export async function createGateway(gatewayDto: GatewayDTO): Promise<void> {
   const gatewayRepo = new GatewayRepository();
   await gatewayRepo.createGateway(gatewayDto.macAddress, gatewayDto.name, gatewayDto.description);
+}
+
+export async function getGateway(networkCode: string, gatewayMac: string): Promise<GatewayDTO> {
+  const gatewayRepo = new GatewayRepository();
+  return mapGatewayDAOToDTO(await gatewayRepo.getGateway(networkCode, gatewayMac));
+}
+
+export async function updateGateway(networkCode: string, gatewayMac: string,  gatewayDto: GatewayDTO): Promise<void> {
+  const gatewayRepo = new GatewayRepository();
+  await gatewayRepo.updateGateway(networkCode, gatewayMac, gatewayDto.macAddress, gatewayDto.name, gatewayDto.description);
+}
+
+export async function deleteGateway(networkCode: string, gatewayMac: string): Promise<void> {
+  const gatewayRepo = new GatewayRepository();
+  await gatewayRepo.deleteGateway(networkCode, gatewayMac);
 }
