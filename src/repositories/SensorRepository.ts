@@ -4,7 +4,6 @@ import { SensorDAO } from "@dao/SensorDAO";
 import { GatewayDAO } from "@dao/GatewayDAO";
 import { NetworkDAO } from "@dao/NetworkDAO";
 import { GatewayRepository } from "@repositories/GatewayRepository";
-//import { SensorType } from "@models/SensorType";
 import { findOrThrowNotFound, throwConflictIfFound } from "@utils";
 
 export class SensorRepository {
@@ -77,12 +76,12 @@ export class SensorRepository {
       );
   
       return this.repo.save({ 
-        macAddress, 
-        name, 
-        description, 
-        variable, 
-        unit,
-        gateway
+        macAddress: macAddress,
+        name: name ? name : null,
+        description: description ? description : null,
+        variable: variable ? variable : null,
+        unit: unit ? unit : null,
+        gateway: gateway
       });
     }
 
@@ -101,13 +100,6 @@ export class SensorRepository {
     unit: string
   ): Promise<SensorDAO> {
     const gatewayRepo = AppDataSource.getRepository(GatewayDAO);
-    const networkRepo = AppDataSource.getRepository(NetworkDAO);
-
-    const network = findOrThrowNotFound(
-      await networkRepo.find({ where: { code: networkCode } }),
-      () => true,
-      `Network with network code '${networkCode}' not found`
-    );
 
     const gateway = findOrThrowNotFound(
       await gatewayRepo.find({ relations: { network: true },
@@ -117,14 +109,24 @@ export class SensorRepository {
     );
 
     const sensor = await this.getSensor(networkCode, gatewayMac, macAddress);
-    await this.deleteSensor(networkCode, gatewayMac, macAddress)
+    if (newMacAddress) {
+      throwConflictIfFound(
+        await this.repo.find({ relations: { gateway: { network: true } },
+                              where: { macAddress: newMacAddress, gateway: { macAddress: gatewayMac, network: { code: networkCode } } }  }),
+        () => true,
+        `Sensor with macAddress '${newMacAddress}' already exists in gateway with '${gatewayMac}' in network with code '${networkCode}'`
+      );
+      if (newMacAddress != macAddress)
+        await this.deleteSensor(networkCode, gatewayMac, macAddress);
+    }
+    
     sensor.macAddress = newMacAddress ? newMacAddress : macAddress;
-    sensor.name = name? name : sensor.name;
-    sensor.description = description? description : sensor.description;
-    sensor.variable = variable? variable : sensor.variable;
-    sensor.unit = unit? unit : sensor.unit;
+    sensor.name = name ? name : sensor.name;
+    sensor.description = description ? description : sensor.description;
+    sensor.variable = variable ? variable : sensor.variable;
+    sensor.unit = unit ? unit : sensor.unit;
+    sensor.gateway = gateway;
 
-    console.log(sensor);
     return await this.repo.save(sensor);
   }
 
