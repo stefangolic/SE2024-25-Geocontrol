@@ -4,12 +4,13 @@ import { Sensor } from "@models/dto/Sensor";
 import { removeNullAttributes } from "@services/mapperService";
 
 export function createGatewayDTO(
-  macAddress: string,
+  macAddress?: string,
   name?: string,
   description?: string,
   sensors?: Sensor[]
 ): GatewayDTO {
   return removeNullAttributes({
+    macAddress,
     name,
     description,
     sensors
