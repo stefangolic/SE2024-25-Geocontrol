@@ -44,6 +44,15 @@ export class NetworkRepository {
     // chi controlla se il network esiste e quali parametri sono nulli?
     async updateNetwork(code: string, newCode: string, newName: string, newDescription: string): Promise<void> {
         const network = await this.getNetwork(code);
+        
+        if (newCode){
+            throwConflictIfFound(
+                await this.repo.find({ where: { code: newCode } }),
+                () => true,
+                `Network with code '${newCode}' already exists`
+            );
+        }
+
         await this.deleteNetwork(code);
         network.code = newCode ? newCode : network.code;
         network.name = newName ? newName : network.name;
