@@ -109,15 +109,14 @@ export class SensorRepository {
     );
 
     const sensor = await this.getSensor(networkCode, gatewayMac, macAddress);
-    if (newMacAddress) {
+    if (newMacAddress && newMacAddress != macAddress) {
       throwConflictIfFound(
         await this.repo.find({ relations: { gateway: { network: true } },
                               where: { macAddress: newMacAddress, gateway: { macAddress: gatewayMac, network: { code: networkCode } } }  }),
         () => true,
         `Sensor with macAddress '${newMacAddress}' already exists in gateway with '${gatewayMac}' in network with code '${networkCode}'`
       );
-      if (newMacAddress != macAddress)
-        await this.deleteSensor(networkCode, gatewayMac, macAddress);
+      await this.deleteSensor(networkCode, gatewayMac, macAddress);
     }
     
     sensor.macAddress = newMacAddress ? newMacAddress : macAddress;
