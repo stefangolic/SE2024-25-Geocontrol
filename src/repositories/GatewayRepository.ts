@@ -67,8 +67,13 @@ export class GatewayRepository {
     );
     
     return findOrThrowNotFound(
-      await this.repo.find({ relations: { network: true },
-                             where: { macAddress: gatewayMac, network: { code: networkCode } } }),
+      await this.repo.find({ where: {
+        macAddress: gatewayMac,
+        network: {
+          code: networkCode,
+        },
+      },
+      relations: ["network", "sensors"], }),
       () => true,
       `Gateway with MAC address '${gatewayMac}' not found in the network with code '${networkCode}'`
     );
@@ -77,22 +82,21 @@ export class GatewayRepository {
   async updateGateway(networkCode: string, gatewayMac: string, newMacAddress: string, newName: string, newDescription: string): Promise<void> {
     
     const gateway = await this.getGateway(networkCode, gatewayMac);
-    
-    const macAddress = newMacAddress;
-    if(macAddress) { throwConflictIfFound(
 
-      await this.repo.find({ where: { macAddress } }),
-      () => true,
-      `Gateway with MAC address '${macAddress}' already exists`
-      );
+    if(newMacAddress && gateway.macAddress!== newMacAddress) {
 
-      if(newMacAddress !== gateway.macAddress) {
-        await this.deleteGateway(networkCode, gatewayMac);
-      }
-      
-    }
+          // check if the new mac address is already in use
+          throwConflictIfFound(
+            await this.repo.find({ where: { macAddress: newMacAddress } }),
+            () => true,
+            `Gateway with MAC address '${newMacAddress}' already exists`
+          );
 
-    gateway.macAddress = newMacAddress ? newMacAddress : gateway.macAddress;
+          this.deleteGateway(networkCode, newMacAddress);  
+
+          gateway.macAddress = newMacAddress ? newMacAddress : gateway.macAddress;
+    } 
+
     gateway.name = newName ? newName : gateway.name;
     gateway.description = newDescription ? newDescription : gateway.description;
 
