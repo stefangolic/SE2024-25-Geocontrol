@@ -78,7 +78,7 @@ export function MeasurementToJSONTyped(
   }
 
   return {
-    createdAt: value["createdAt"].toISOString(),
+    createdAt: value["createdAt"].toISOString().split('.')[0] + 'Z',
     value: value["value"],
     isOutlier: value["isOutlier"]
   };

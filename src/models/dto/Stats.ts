@@ -105,9 +105,9 @@ export function StatsToJSONTyped(
 
   return {
     startDate:
-      value["startDate"] == null ? undefined : value["startDate"].toISOString(),
+      value["startDate"] == null ? undefined : value["startDate"].toISOString().split('.')[0] + 'Z',
     endDate:
-      value["endDate"] == null ? undefined : value["endDate"].toISOString(),
+      value["endDate"] == null ? undefined : value["endDate"].toISOString().split('.')[0] + 'Z',
     mean: value["mean"],
     variance: value["variance"],
     upperThreshold: value["upperThreshold"],

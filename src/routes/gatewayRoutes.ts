@@ -8,7 +8,7 @@ import { GatewayFromJSON } from "@dto/Gateway";
 const router = Router({ mergeParams: true });
 
 // Get all gateways (Any authenticated user)
-router.get("", async (req, res, next) => {
+router.get("", authenticateUser([UserType.Admin, UserType.Operator, UserType.Viewer]), async (req, res, next) => {
   try {
     const { networkCode } = req.params as {
       networkCode: string;
@@ -22,7 +22,10 @@ router.get("", async (req, res, next) => {
 // Create a new gateway (Admin & Operator)
 router.post("", authenticateUser([UserType.Admin, UserType.Operator]) , async (req, res, next) => {
   try {
-    await createGateway(GatewayFromJSON(req.body));
+    const { networkCode } = req.params as {
+      networkCode: string;
+    };
+    await createGateway(networkCode, GatewayFromJSON(req.body));
     res.status(201).send();
   } catch (error) {
     next(error);
@@ -30,7 +33,7 @@ router.post("", authenticateUser([UserType.Admin, UserType.Operator]) , async (r
 });
 
 // Get a specific gateway (Any authenticated user)
-router.get("/:gatewayMac", async (req, res, next) => {
+router.get("/:gatewayMac", authenticateUser([UserType.Admin, UserType.Operator, UserType.Viewer]), async (req, res, next) => {
   try {
     const { networkCode, gatewayMac } = req.params as {
       networkCode: string;

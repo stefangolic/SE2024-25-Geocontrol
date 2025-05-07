@@ -7,9 +7,9 @@ export async function getAllGateways(networkCode: string): Promise<GatewayDTO[]>
   return (await gatewayRepo.getAllGateways(networkCode)).map(mapGatewayDAOToDTO);
 }
 
-export async function createGateway(gatewayDto: GatewayDTO): Promise<void> {
+export async function createGateway(networkCode: string, gatewayDto: GatewayDTO): Promise<void> {
   const gatewayRepo = new GatewayRepository();
-  await gatewayRepo.createGateway(gatewayDto.macAddress, gatewayDto.name, gatewayDto.description);
+  await gatewayRepo.createGateway(networkCode, gatewayDto.macAddress, gatewayDto.name, gatewayDto.description);
 }
 
 export async function getGateway(networkCode: string, gatewayMac: string): Promise<GatewayDTO> {
