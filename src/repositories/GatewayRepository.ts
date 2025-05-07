@@ -28,7 +28,7 @@ export class GatewayRepository {
                 code: networkCode
                 },
             },
-            relations: ["network", "sensors"], // da dire agli altri la differenza tra relations e relations: { network: true }
+            relations: ["network", "sensors"], 
         });
   }
 
@@ -47,10 +47,13 @@ export class GatewayRepository {
       `Gateway with MAC address '${macAddress}' already exists`
     );
 
-    return this.repo.save({  // anche networkCode è da salvare?
+
+
+    return this.repo.save({
       macAddress: macAddress,
       name: name ? name : null,
       description: description ? description : null,
+      network: network,
     });
   }
 
@@ -77,13 +80,18 @@ export class GatewayRepository {
     
     const macAddress = newMacAddress;
     if(macAddress) { throwConflictIfFound(
+
       await this.repo.find({ where: { macAddress } }),
       () => true,
       `Gateway with MAC address '${macAddress}' already exists`
-    );}
+      );
 
-    await this.deleteGateway(networkCode, gatewayMac);
-    
+      if(newMacAddress !== gateway.macAddress) {
+        await this.deleteGateway(networkCode, gatewayMac);
+      }
+      
+    }
+
     gateway.macAddress = newMacAddress ? newMacAddress : gateway.macAddress;
     gateway.name = newName ? newName : gateway.name;
     gateway.description = newDescription ? newDescription : gateway.description;
