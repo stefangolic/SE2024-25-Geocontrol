@@ -74,13 +74,13 @@ export class GatewayRepository {
   async updateGateway(networkCode: string, gatewayMac: string, newMacAddress: string, newName: string, newDescription: string): Promise<void> {
     
     const gateway = await this.getGateway(networkCode, gatewayMac);
-    const macAddress = gateway.macAddress;
-
-    throwConflictIfFound(
+    
+    const macAddress = newMacAddress;
+    if(macAddress) { throwConflictIfFound(
       await this.repo.find({ where: { macAddress } }),
       () => true,
       `Gateway with MAC address '${macAddress}' already exists`
-    );
+    );}
 
     await this.deleteGateway(networkCode, gatewayMac);
     
