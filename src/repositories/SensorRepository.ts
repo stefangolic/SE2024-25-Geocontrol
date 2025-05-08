@@ -1,5 +1,5 @@
 import { AppDataSource } from "@database";
-import { Repository } from "typeorm";
+import { Repository, UpdateResult} from "typeorm";
 import { SensorDAO } from "@dao/SensorDAO";
 import { GatewayDAO } from "@dao/GatewayDAO";
 import { NetworkDAO } from "@dao/NetworkDAO";
@@ -98,7 +98,7 @@ export class SensorRepository {
     description: string, 
     variable: string, 
     unit: string
-  ): Promise<SensorDAO> {
+  ): Promise<UpdateResult> {
     const gatewayRepo = AppDataSource.getRepository(GatewayDAO);
 
     const gateway = findOrThrowNotFound(
@@ -116,7 +116,6 @@ export class SensorRepository {
         () => true,
         `Sensor with macAddress '${newMacAddress}' already exists in gateway with '${gatewayMac}' in network with code '${networkCode}'`
       );
-      await this.deleteSensor(networkCode, gatewayMac, macAddress);
     }
     
     sensor.macAddress = newMacAddress ? newMacAddress : macAddress;
@@ -126,7 +125,7 @@ export class SensorRepository {
     sensor.unit = unit ? unit : sensor.unit;
     sensor.gateway = gateway;
 
-    return await this.repo.save(sensor);
+    return await this.repo.update({ macAddress: macAddress }, sensor);
   }
 
 }
