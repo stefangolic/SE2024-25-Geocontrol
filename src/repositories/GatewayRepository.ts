@@ -92,15 +92,13 @@ export class GatewayRepository {
             `Gateway with MAC address '${newMacAddress}' already exists`
           );
 
-          this.deleteGateway(networkCode, newMacAddress);  
-
           gateway.macAddress = newMacAddress ? newMacAddress : gateway.macAddress;
     } 
 
     gateway.name = newName ? newName : gateway.name;
     gateway.description = newDescription ? newDescription : gateway.description;
 
-    await this.repo.save(gateway);
+    await this.repo.update(gateway.macAddress, gateway);
   }
 
   async deleteGateway(networkCode: string, gatewayMac: string): Promise<void> {
