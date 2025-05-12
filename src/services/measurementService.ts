@@ -3,58 +3,22 @@ import { Stats as StatsDTO } from "@dto/Stats";
 import { MeasurementRepository } from "@repositories/MeasurementRepository";
 import { MeasurementDAO } from "@dao/MeasurementDAO";
 import { AppDataSource } from "@database";
-import { Repository } from "typeorm";
-import { SensorDAO } from "@dao/SensorDAO";
-import { GatewayDAO } from "@dao/GatewayDAO";
-import { NetworkDAO } from "@dao/NetworkDAO";
 import { NotFoundError } from "@models/errors/NotFoundError";
+import { SensorRepository } from "@repositories/SensorRepository";
+import { NetworkRepository } from "@repositories/NetworkRepository";
+import { GatewayRepository } from "@repositories/GatewayRepository";
 
 export class MeasurementService {
   private measurementRepository: MeasurementRepository;
-  private sensorRepo: Repository<SensorDAO>;
-  private gatewayRepo: Repository<GatewayDAO>;
-  private networkRepo: Repository<NetworkDAO>;
+  private sensorRepo: SensorRepository;
+  private gatewayRepo: GatewayRepository;
+  private networkRepo: NetworkRepository;
 
   constructor() {
     this.measurementRepository = new MeasurementRepository();
-    this.sensorRepo = AppDataSource.getRepository(SensorDAO);
-    this.gatewayRepo = AppDataSource.getRepository(GatewayDAO);
-    this.networkRepo = AppDataSource.getRepository(NetworkDAO);
-  }
-
-  // Helper methods for error checking
-  private async checkNetworkExists(networkCode: string): Promise<void> {
-    const network = await this.networkRepo.findOne({ where: { code: networkCode } });
-    if (!network) {
-      throw new NotFoundError(`Entity not found`);
-    }
-  }
-
-  private async checkGatewayExists(networkCode: string, gatewayMac: string): Promise<void> {
-    const gateway = await this.gatewayRepo.findOne({ 
-      where: { 
-        macAddress: gatewayMac,
-        network: { code: networkCode }
-      } 
-    });
-    if (!gateway) {
-      throw new NotFoundError(`Entity not found`);
-    }
-  }
-
-  private async checkSensorExists(networkCode: string, gatewayMac: string, sensorMac: string): Promise<void> {
-    const sensor = await this.sensorRepo.findOne({ 
-      where: { 
-        macAddress: sensorMac,
-        gateway: { 
-          macAddress: gatewayMac,
-          network: { code: networkCode }
-        }
-      } 
-    });
-    if (!sensor) {
-      throw new NotFoundError(`Entity not found`);
-    }
+    this.sensorRepo = new SensorRepository();
+    this.gatewayRepo = new GatewayRepository();
+    this.networkRepo = new NetworkRepository();
   }
 
   async createMeasurement(
@@ -64,16 +28,14 @@ export class MeasurementService {
     measurements: { value: number; createdAt: Date }[]
   ): Promise<void> {
     // Check if all entities exist
-    await this.checkNetworkExists(networkCode);
-    await this.checkGatewayExists(networkCode, gatewayMac);
-    await this.checkSensorExists(networkCode, gatewayMac, sensorMac);
+    await this.networkRepo.getNetwork(networkCode);
+    await this.gatewayRepo.getGateway(networkCode, gatewayMac);
+    const sensor = await this.sensorRepo.getSensor(networkCode, gatewayMac, sensorMac);
 
     await Promise.all(
       measurements.map(measurement => 
         this.measurementRepository.createMeasurement(
-          networkCode,
-          gatewayMac,
-          sensorMac,
+          sensor,
           measurement.value,
           measurement.createdAt
         )
@@ -89,9 +51,9 @@ export class MeasurementService {
     endDate?: Date
   ): Promise<MeasurementDTO[]> {
     // Check if all entities exist
-    await this.checkNetworkExists(networkCode);
-    await this.checkGatewayExists(networkCode, gatewayMac);
-    await this.checkSensorExists(networkCode, gatewayMac, sensorMac);
+    await this.networkRepo.getNetwork(networkCode);
+    await this.gatewayRepo.getGateway(networkCode, gatewayMac);
+    await this.sensorRepo.getSensor(networkCode, gatewayMac, sensorMac);
 
     const measurements = await this.measurementRepository.getMeasurementsBySensor(
       networkCode,
@@ -104,8 +66,8 @@ export class MeasurementService {
   }
 
   async getSensorsGatewaysByNetwork(networkCode: string): Promise<{ sensorMac: string; gatewayMac: string }[]> {
-    await this.checkNetworkExists(networkCode);
-    return this.measurementRepository.getSensorsGatewaysByNetwork(networkCode);
+    await this.networkRepo.getNetwork(networkCode);
+    return this.sensorRepo.getSensorsGatewaysByNetwork(networkCode);
   }
 
   async calculateStats(

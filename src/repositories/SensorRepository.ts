@@ -128,4 +128,20 @@ export class SensorRepository {
     return await this.repo.update({ macAddress: macAddress }, sensor);
   }
 
+  async getSensorsGatewaysByNetwork(networkCode: string): Promise<{ sensorMac: string; gatewayMac: string }[]> {
+    const sensors = await this.repo.find({
+      where: {
+        gateway: {
+          network: { code: networkCode }
+        }
+      },
+      relations: ['gateway']
+    });
+
+    return sensors.map(sensor => ({
+      sensorMac: sensor.macAddress,
+      gatewayMac: sensor.gateway.macAddress
+    }));
+  }
+
 }
