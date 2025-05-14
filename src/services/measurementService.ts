@@ -27,9 +27,7 @@ export class MeasurementService {
     sensorMac: string,
     measurements: { value: number; createdAt: Date }[]
   ): Promise<void> {
-    // Check if all entities exist
-    await this.networkRepo.getNetwork(networkCode);
-    await this.gatewayRepo.getGateway(networkCode, gatewayMac);
+    //no getNetwork, getGateway because getSensor already checks if all entities exist
     const sensor = await this.sensorRepo.getSensor(networkCode, gatewayMac, sensorMac);
 
     await Promise.all(
@@ -50,9 +48,7 @@ export class MeasurementService {
     startDate?: Date,
     endDate?: Date
   ): Promise<MeasurementDTO[]> {
-    // Check if all entities exist
-    await this.networkRepo.getNetwork(networkCode);
-    await this.gatewayRepo.getGateway(networkCode, gatewayMac);
+
     await this.sensorRepo.getSensor(networkCode, gatewayMac, sensorMac);
 
     const measurements = await this.measurementRepository.getMeasurementsBySensor(
@@ -75,8 +71,9 @@ export class MeasurementService {
     gatewayMac: string,
     sensorMac: string,
     startDate?: Date,
-    endDate?: Date
-  ): Promise<StatsDTO> {
+    endDate?: Date,
+    allowUndefined: boolean = false
+  ): Promise<StatsDTO | undefined> {
     const measurements = await this.getMeasurementsBySensor(
       networkCode,
       gatewayMac,
@@ -86,6 +83,9 @@ export class MeasurementService {
     );
 
     if (measurements.length === 0) {
+      if (allowUndefined) {
+        return undefined;
+      }
       return {
         startDate,
         endDate,

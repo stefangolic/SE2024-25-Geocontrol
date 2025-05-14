@@ -22,6 +22,7 @@ export class MeasurementRepository {
     });
   }
 
+  /*
   // Filtered queries
   async getMeasurementsByNetwork(
     networkCode: string,
@@ -57,6 +58,7 @@ export class MeasurementRepository {
       relations: ['sensor', 'sensor.gateway', 'sensor.gateway.network']
     });
   }
+  */
 
   async getMeasurementsBySensor(
     networkCode: string,

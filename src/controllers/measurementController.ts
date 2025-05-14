@@ -61,7 +61,8 @@ export async function getMeasurementsByNetwork(
             gatewayMac,
             sensorMac,
             startDate,
-            endDate
+            endDate,
+            true
           );
           return {
             sensorMacAddress: sensorMac,
@@ -76,8 +77,6 @@ export async function getMeasurementsByNetwork(
             startDate,
             endDate
           );
-        default:
-          throw new Error(`Invalid endpoint type: ${endpointType}`);
       }
     })
   );
@@ -129,15 +128,17 @@ export async function getStats(
   gatewayMac: string,
   sensorMac: string,
   startDate?: Date,
-  endDate?: Date
-): Promise<StatsDTO> {
+  endDate?: Date,
+  allowUndefined: boolean = false
+): Promise<StatsDTO | undefined> {
   const measurementService = new MeasurementService();
   return measurementService.calculateStats(
     networkCode,
     gatewayMac,
     sensorMac,
     startDate,
-    endDate
+    endDate,
+    allowUndefined
   );
 }
 
