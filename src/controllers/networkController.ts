@@ -1,6 +1,6 @@
 import { Network as NetworkDTO } from "@dto/Network";
 import {NetworkRepository } from "@repositories/NetworkRepository";
-import { mapGatewayDAOToDTO } from "@services/gatewayMapperService";
+import { mapGatewayDAOToDTO } from "@services/gatewayService";
 import { mapNetworkDAOToDTO } from "@services/networkMapperService";
 
 export async function getAllNetworks(): Promise<NetworkDTO[]> {
