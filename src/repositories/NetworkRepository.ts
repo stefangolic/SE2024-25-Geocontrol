@@ -11,24 +11,18 @@ export class NetworkRepository {
         this.repo = AppDataSource.getRepository(NetworkDAO);
     }
     
-    getAllNetworks(): Promise<NetworkDAO[]> {
-        return this.repo.find({ relations: { gateways: { sensors: true } } });
+    async getAllNetworks(): Promise<NetworkDAO[]> {
+        return  await this.repo.find({ relations: { gateways: { sensors: true } } });
     }
     
     async createNetwork( code: string, name: string, description: string): Promise<NetworkDAO> {
-        throwConflictIfFound(
-          await this.repo.find({ where: { code } }),
-          () => true,
-          `Network with code '${code}' already exists`
-        );
-      
+       
         const network = new NetworkDAO();
         network.code = code;
         network.name = name ? name : null;
         network.description = description ? description : null;
-      
-        
-      
+
+    
         return this.repo.save(network); 
       }
       
@@ -41,28 +35,36 @@ export class NetworkRepository {
         );
     }
     
-    // chi controlla se il network esiste e quali parametri sono nulli?
-    async updateNetwork(code: string, newCode: string, newName: string, newDescription: string): Promise<void> {
-        const network = await this.getNetwork(code);
-        
-        if (newCode){
-            throwConflictIfFound(
-                await this.repo.find({ where: { code: newCode } }),
-                () => true,
-                `Network with code '${newCode}' already exists`
-            );
-        }
 
-        await this.deleteNetwork(code);
-        network.code = newCode ? newCode : network.code;
-        network.name = newName ? newName : network.name;
-        network.description = newDescription ? newDescription : network.description;
-    
-        await this.repo.save(network);
-    }
-    
-    // chi controlla se il network esiste?
     async deleteNetwork(code: string): Promise<void> {
         await this.repo.remove(await this.getNetwork(code));
     }
+
+
+    // chi controlla se il network esiste e quali parametri sono nulli?
+    async updateNetwork(
+        oldCode: string,
+        newCode: string,
+        name: string,
+        description: string
+      ): Promise<void> {
+         await this.repo.update(
+          { code: oldCode },
+          {
+            code: newCode,
+            name: name,
+            description: description
+          }
+        );
+      }
+    
+    
+
+    async throwIfNetworkExists(code: string): Promise<void> {
+        throwConflictIfFound(
+          await this.repo.find({ where: { code } }),
+          () => true,
+          `Network with code '${code}' already exists`
+        );
+      }
 }
