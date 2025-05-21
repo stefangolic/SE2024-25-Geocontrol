@@ -35,7 +35,6 @@ export class SensorService {
   }
 
   async getSensor(networkCode: string, gatewayMac: string, sensorMac: string): Promise<SensorDTO> {
-    await this.gatewayRepo.getGateway(networkCode, gatewayMac); //only needed if we must specify which entity causes the error (if network doesnt exist or if it's the gateway)
     return mapSensorDAOToDTO(await this.sensorRepo.getSensor(networkCode, gatewayMac, sensorMac));
   }
 
@@ -56,7 +55,6 @@ export class SensorService {
   }
 
   async deleteSensor(networkCode: string, gatewayMac: string, sensorMac: string): Promise<void> {
-    await this.getSensor(networkCode, gatewayMac, sensorMac); //only needed if we must specify which entity causes the error (if network doesnt exist or if it's the gateway or sensor)
     await this.sensorRepo.deleteSensor(networkCode, gatewayMac, sensorMac);
   }
 
