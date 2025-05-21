@@ -39,7 +39,6 @@ export function mapGatewayDAOToDTO(gatewayDAO: GatewayDAO): GatewayDTO {
     }
 
     async getGateway(networkCode: string, gatewayMac: string): Promise<GatewayDTO> {
-      await this.networkRepo.getNetwork(networkCode); //only needed if we must specify which entity causes the error (if network doesnt exist or if it's the gateway)
       return mapGatewayDAOToDTO(await this.gatewayRepo.getGateway(networkCode, gatewayMac));
     }
 
@@ -60,7 +59,6 @@ export function mapGatewayDAOToDTO(gatewayDAO: GatewayDAO): GatewayDTO {
     }
 
     async deleteGateway(networkCode: string, gatewayMac: string): Promise<void> {
-      await this.getGateway(networkCode, gatewayMac); //only needed if we must specify which entity causes the error (if network doesnt exist or if it's the gateway)
       await this.gatewayRepo.deleteGateway(networkCode, gatewayMac);
     }
 
