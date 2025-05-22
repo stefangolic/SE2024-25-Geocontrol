@@ -48,10 +48,8 @@ export class SensorService {
   async createSensor(networkCode: string, gatewayMac: string, sensor: SensorDTO): Promise<void> {
     //retrieve gateway, also throws an exeption if the gateway or the network dont exist
     const gateway = await this.gatewayRepo.getGateway(networkCode, gatewayMac);
-    //check if a sensor with macAddress = sensor.macAddress already exists
-    await this.sensorRepo.throwIfSensorExists(networkCode, gatewayMac, sensor.macAddress);
-    //create new sensor
-    await this.sensorRepo.createSensor(sensor.macAddress, sensor.name, sensor.description, sensor.variable, sensor.unit, gateway);
+    //create new sensor or throw if sensor already exists
+    await this.sensorRepo.createSensor(networkCode, gatewayMac, sensor.macAddress, sensor.name, sensor.description, sensor.variable, sensor.unit, gateway);
   }
 
   async deleteSensor(networkCode: string, gatewayMac: string, sensorMac: string): Promise<void> {
@@ -59,10 +57,7 @@ export class SensorService {
   }
 
   async updateSensor(networkCode: string, gatewayMac: string, sensorMac: string, newSensor: SensorDTO): Promise <void>{
-    //if a new macAddress is specified check if it's different from the previous one and check if there exists a sensor with macAddress = newSensor.macAddress
-    if (newSensor.macAddress && newSensor.macAddress != sensorMac)
-      await this.sensorRepo.throwIfSensorExists(networkCode, gatewayMac, newSensor.macAddress);
-    //retrieve sensor to update
+    //retrieve sensor to update or throw if not found
     const sensor = await this.sensorRepo.getSensor(networkCode, gatewayMac, sensorMac); 
     //update fields of retrieved sensor if they are not null in the provided newSensor
     sensor.macAddress = newSensor.macAddress ? newSensor.macAddress : sensor.macAddress;
