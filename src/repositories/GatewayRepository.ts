@@ -33,6 +33,14 @@ export class GatewayRepository {
   }
 
   async createGateway(network: NetworkDAO, macAddress: string, name: string, description: string): Promise<GatewayDAO> { 
+    
+    throwConflictIfFound(
+      await this.repo.find({ where: { macAddress: macAddress, network: { code: network.code } } }),
+      () => true,
+      `Gateway with MAC address '${macAddress}' already exists in the network with code '${network.code}'`
+    );
+    
+
     return this.repo.save({
       macAddress: macAddress,
       name: name,
@@ -57,6 +65,12 @@ export class GatewayRepository {
 
   async updateGateway(networkCode: string, gatewayMac: string, newMacAddress: string, name: string, description: string): Promise<void> {
     
+    throwConflictIfFound(
+      await this.repo.find({ where: { macAddress: newMacAddress, network: { code: networkCode } } }),
+      () => true,
+      `Gateway with MAC address '${newMacAddress}' already exists in the network with code '${networkCode}'`
+    );
+    
     await this.repo.update(
       { macAddress: gatewayMac, network: { code: networkCode } },
       {
@@ -68,14 +82,6 @@ export class GatewayRepository {
 
   async deleteGateway(networkCode: string, gatewayMac: string): Promise<void> {
     await this.repo.remove(await this.getGateway(networkCode, gatewayMac));
-  }
-
-  async throwIfGatewayExists(networkCode: string, gatewayMac: string): Promise<void> {
-    throwConflictIfFound(
-      await this.repo.find({ where: { macAddress: gatewayMac, network: { code: networkCode } } }),
-      () => true,
-      `Gateway with MAC address '${gatewayMac}' already exists in the network with code '${networkCode}'`
-    );
   }
 
 }    

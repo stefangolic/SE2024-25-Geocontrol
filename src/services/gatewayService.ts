@@ -52,9 +52,7 @@ export function mapGatewayDAOToDTO(gatewayDAO: GatewayDAO): GatewayDTO {
     async createGateway(networkCode: string, gateway: GatewayDTO): Promise<void> {
       //check if the network exists, throw an exeption if the network doesnt exist
       const network = await this.networkRepo.getNetwork(networkCode);
-      //check if a gateway with macAddress = gateway.macAddress already exists
-      await this.gatewayRepo.throwIfGatewayExists(networkCode, gateway.macAddress);
-      //create new gateway
+      //create new gateway or throw if gateway already exists
       await this.gatewayRepo.createGateway(network, gateway.macAddress, gateway.name, gateway.description);
     }
 
@@ -63,15 +61,12 @@ export function mapGatewayDAOToDTO(gatewayDAO: GatewayDAO): GatewayDTO {
     }
 
     async updateGateway(networkCode: string, gatewayMac: string, newGateway: GatewayDTO): Promise<void> {
-      if(newGateway.macAddress && gatewayMac !== newGateway.macAddress) {
-        //check if a gateway with macAddress = newGateway.macAddress already exists
-        await this.gatewayRepo.throwIfGatewayExists(networkCode, newGateway.macAddress);
-      }
-
+      
       const gateway = await this.getGateway(networkCode, gatewayMac);
       gateway.macAddress = newGateway.macAddress ? newGateway.macAddress : gatewayMac;
       gateway.name = newGateway.name ? newGateway.name : gateway.name;
       gateway.description = newGateway.description ? newGateway.description : gateway.description;
+      // il networkCode del gateway è da cambiare anche?
       await this.gatewayRepo.updateGateway(networkCode, gatewayMac, gateway.macAddress, gateway.name, gateway.description);
     }
   }
