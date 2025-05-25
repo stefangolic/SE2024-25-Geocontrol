@@ -14,11 +14,11 @@ These figures will not be used to evaluate neither the project nor the team, the
 | Mar 31 - Apr 6 | 26                      |        |        |              |                     |                    |                  | 2          |
 |   Apr 7 - 13   | 16                      |        |        |              |                     |                    |                  | 4          |
 |  Apr 14 - 20   | 12                      |        |        |              |                     |                    |                  | 3          |
-|  Apr 21 - 27   |                         |        |        |              |                     |                    |                  |            |
-| Apr 28 - May 4 |                         |        |        |              |                     |                    |                  |            |
-|   May 5 - 11   |                         |        |        |              |                     |                    |                  |            |
-|  May 12 - 18   |                         |        |        |              |                     |                    |                  |            |
-|  May 19 - 25   |                         |        |        |              |                     |                    |                  |            |
+|  Apr 21 - 27   |                         |        |        |              |                     |                    |                  | 1          |
+| Apr 28 - May 4 |                         |        | 16     |              |                     |                    |                  | 4          |
+|   May 5 - 11   |                         |        | 22     |              |                     |                    |                  | 2          |
+|  May 12 - 18   |                         |        | 12     |              |                     |                    |                  | 2          |
+|  May 19 - 25   |                         |        |        | 16           | 12                  |                    |                  | 4          |
 | May 26 - Jun 1 |                         |        |        |              |                     |                    |                  |            |
 |   Jun 2 - 8    |                         |        |        |              |                     |                    |                  |            |
 |   Jun 9 - 15   |                         |        |        |              |                     |                    |                  |            |
