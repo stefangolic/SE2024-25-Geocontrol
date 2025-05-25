@@ -63,10 +63,10 @@ export function mapGatewayDAOToDTO(gatewayDAO: GatewayDAO): GatewayDTO {
     async updateGateway(networkCode: string, gatewayMac: string, newGateway: GatewayDTO): Promise<void> {
       
       const gateway = await this.getGateway(networkCode, gatewayMac);
+      
       gateway.macAddress = newGateway.macAddress ? newGateway.macAddress : gatewayMac;
       gateway.name = newGateway.name ? newGateway.name : gateway.name;
-      gateway.description = newGateway.description ? newGateway.description : gateway.description;
-      // il networkCode del gateway è da cambiare anche?
+      gateway.description = newGateway.description ? newGateway.description : gateway.description;   
       await this.gatewayRepo.updateGateway(networkCode, gatewayMac, gateway.macAddress, gateway.name, gateway.description);
     }
   }

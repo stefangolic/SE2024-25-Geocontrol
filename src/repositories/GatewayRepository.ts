@@ -59,17 +59,18 @@ export class GatewayRepository {
       },
       relations: ["network", "sensors"], }),
       () => true,
-      `Gateway with MAC address '${gatewayMac}' not found in the network with code '${networkCode}'`
+      `Gateway with MAC address '${gatewayMac}' not found'`
     );
   }
 
   async updateGateway(networkCode: string, gatewayMac: string, newMacAddress: string, name: string, description: string): Promise<void> {
     
+    if(newMacAddress && gatewayMac !== newMacAddress) {
     throwConflictIfFound(
       await this.repo.find({ where: { macAddress: newMacAddress} }),
       () => true,
       `Gateway with MAC address '${newMacAddress}' already exists'`
-    );
+    );}
     
     await this.repo.update(
       { macAddress: gatewayMac, network: { code: networkCode } },

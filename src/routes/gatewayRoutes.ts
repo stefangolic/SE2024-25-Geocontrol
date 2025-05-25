@@ -28,7 +28,7 @@ router.post("", authenticateUser([UserType.Admin, UserType.Operator]) , async (r
     await createGateway(networkCode, GatewayFromJSON(req.body));
     res.status(201).send();
   } catch (error) {
-    next(error);
+    next(error); 
   }
 });
 
@@ -41,7 +41,7 @@ router.get("/:gatewayMac", authenticateUser([UserType.Admin, UserType.Operator, 
     };
     res.status(200).json(await getGateway(networkCode, gatewayMac));
   } catch (error) {
-    next(error);
+    next(error); 
   }
 });
 
@@ -57,7 +57,7 @@ router.patch("/:gatewayMac", authenticateUser([UserType.Admin, UserType.Operator
     res.status(204).send();
 
   } catch (error) {
-    next(error);
+    next(error); 
   }
 });
 
@@ -71,7 +71,7 @@ router.delete("/:gatewayMac", authenticateUser([UserType.Admin, UserType.Operato
     await deleteGateway(networkCode, gatewayMac);
     res.status(204).send();
   } catch (error) {
-    next(error);
+    next(error); 
   }
 });
 
