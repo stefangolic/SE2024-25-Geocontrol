@@ -1,3 +1,4 @@
+import { BadRequestError } from "@models/errors/BadRequestError";
 import { ConflictError } from "@models/errors/ConflictError";
 import { NotFoundError } from "@models/errors/NotFoundError";
 import { isValid, parseISO } from "date-fns";
@@ -24,11 +25,22 @@ export function throwConflictIfFound<T>(
   }
 }
 
+/*
 export function parseISODateParamToUTC(param: unknown): Date | undefined {
   if (typeof param !== "string") return undefined;
 
   const date = parseISO(decodeURIComponent(param));
   return isValid(date) ? new Date(date.getTime()) : undefined;
+}*/
+
+export function parseISODateParamToUTC(param: unknown): Date | undefined {
+  if (typeof param !== "string") return undefined;
+
+  const date = parseISO(decodeURIComponent(param));
+  if (!isValid(date)) {
+    throw new BadRequestError(`Invalid date format: ${param}`);
+  }
+  return new Date(date.getTime());
 }
 
 export function parseStringArrayParam(param?: unknown): string[] | undefined {

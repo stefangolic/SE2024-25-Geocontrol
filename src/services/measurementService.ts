@@ -2,22 +2,20 @@ import { Measurement as MeasurementDTO } from "@dto/Measurement";
 import { Stats as StatsDTO } from "@dto/Stats";
 import { MeasurementRepository } from "@repositories/MeasurementRepository";
 import { MeasurementDAO } from "@dao/MeasurementDAO";
-import { AppDataSource } from "@database";
-import { NotFoundError } from "@models/errors/NotFoundError";
 import { SensorRepository } from "@repositories/SensorRepository";
 import { NetworkRepository } from "@repositories/NetworkRepository";
-import { GatewayRepository } from "@repositories/GatewayRepository";
+//import { GatewayRepository } from "@repositories/GatewayRepository";
 
 export class MeasurementService {
   private measurementRepository: MeasurementRepository;
   private sensorRepo: SensorRepository;
-  private gatewayRepo: GatewayRepository;
+  //private gatewayRepo: GatewayRepository;
   private networkRepo: NetworkRepository;
 
   constructor() {
     this.measurementRepository = new MeasurementRepository();
     this.sensorRepo = new SensorRepository();
-    this.gatewayRepo = new GatewayRepository();
+    //this.gatewayRepo = new GatewayRepository();
     this.networkRepo = new NetworkRepository();
   }
 
