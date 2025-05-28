@@ -27,6 +27,36 @@
 
     <One step will  correspond to API testing, or testing unit route.js>
 
+    To create the tests a Bottom-Up approach was followed in particular the sequence adopted was:
+    -measurements:
+      -Unit tests on measurementRepository
+      -Unit tests on measurementService
+      -Unit tests on measurementController
+      -Integration tests on measurementService + sensorRepository, networkRepository, measurementRepository
+      -Integration tests on measurementController + measurementService + sensorRepository, networkRepository, measurementRepository
+      -Unit tests on measurementRoutes
+      -e2e tests on measurementRoutes
+    -network:
+      -Unit tests on networkRepository
+      -Integration tests on networkService + networkRepository
+      -Integration tests on networkController + networkService + networkRepository
+      -Unit tests on networkRoutes
+      -e2e tests on networkRoutes
+    -gateway:
+      -Unit tests on gatewayRepository
+      -Integration tests on gatewayService + gatewayRepository, networkRepository, sensorRepository
+      -Integration tests on gatewayController + gatewayService + gatewayRepository, networkRepository, sensorRepository
+      -Unit tests on gatewayRoutes
+      -e2e tests on gatewayRoutes
+    -sensor:
+      -Unit tests on sensorRepository
+      -Integration tests on sensorService + sensorRepository, gatewayRepository
+      -Integration tests on sensorController + sensorService + sensorRepository, gatewayRepository
+      -Unit tests on sensorRoutes
+      -e2e tests on sensorRoutes
+    -users:
+      -
+
 # Tests
 
 <in the table below list the test cases defined For each test report the object tested, the test level (API, integration, unit) and the technique used to define the test case (BB/ eq partitioning, BB/ boundary, WB/ statement coverage, etc)> <split the table if needed>
@@ -46,6 +76,42 @@
 |                FRx                 |         |
 |                FRy                 |         |
 |                ...                 |         |
+
+| Functional Requirement or scenario | Test(s) |
+| :--------------------------------: | :-----: |
+|                FR1                 |         |
+|               FR1.1                |         |
+|                FR2                 |         |
+|               FR2.1                |         |
+|               FR2.2                |         |
+|               FR2.3                |         |
+|               FR2.4                |         |
+|                FR3                 |         |
+|               FR3.1                |         |
+|               FR3.2                |         |
+|               FR3.3                |         |
+|               FR3.4                |         |
+|               FR3.5                |         |
+|                FR4                 |         |
+|               FR4.1                |         |
+|               FR4.2                |         |
+|               FR4.3                |         |
+|               FR4.4                |         |
+|               FR4.5                |         |
+|                FR5                 |         |
+|               FR5.1                |         |
+|               FR5.2                |         |
+|               FR5.3                |         |
+|               FR5.4                |         |
+|               FR5.5                |         |
+|                FR6                 |         |
+|               FR6.1                |         |
+|               FR6.2                |         |
+|               FR6.3                |         |
+|               FR6.4                |         |
+|               FR6.5                |         |
+|               FR6.6                |         |
+|               FR6.7                |         |
 
 ## Coverage white box
 
