@@ -38,10 +38,9 @@ export class SensorRepository {
     ): Promise<SensorDAO> {
       
       throwConflictIfFound(
-        await this.repo.find({ relations: { gateway: { network: true } },
-                              where: { macAddress: macAddress, gateway: { macAddress: gatewayMac, network: { code: networkCode } } }  }),
+        await this.repo.find({ where: { macAddress: macAddress}  }),
         () => true,
-        `Sensor with macAddress '${macAddress}' already exists in gateway with '${gatewayMac}' in network with code '${networkCode}'`
+        `Sensor with macAddress '${macAddress}' already exists`
       );
 
       return this.repo.save({ 
@@ -71,8 +70,7 @@ export class SensorRepository {
 
     if (newMacAddress && newMacAddress != sensorMac)
       throwConflictIfFound(
-        await this.repo.find({ relations: { gateway: { network: true } },
-                              where: { macAddress: newMacAddress, gateway: { macAddress: gatewayMac, network: { code: networkCode } } }  }),
+        await this.repo.find({ where: { macAddress: newMacAddress }  }),
         () => true,
         `Sensor with macAddress '${newMacAddress}' already exists in gateway with '${gatewayMac}' in network with code '${networkCode}'`
       );
@@ -100,6 +98,14 @@ export class SensorRepository {
       sensorMac: sensor.macAddress,
       gatewayMac: sensor.gateway.macAddress
     }));
+  }
+
+  async throwIfSensorExists(sensorMac: string): Promise<void> {
+    throwConflictIfFound(
+        await this.repo.find({ where: { macAddress: sensorMac } }),
+        () => true,
+        `A Sensor with macAddress '${sensorMac}' already exists`
+      );
   }
 
 }
