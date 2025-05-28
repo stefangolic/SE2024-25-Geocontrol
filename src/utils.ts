@@ -1,7 +1,7 @@
-import { BadRequestError } from "@models/errors/BadRequestError";
 import { ConflictError } from "@models/errors/ConflictError";
 import { NotFoundError } from "@models/errors/NotFoundError";
 import { isValid, parseISO } from "date-fns";
+import { InternalServerError } from "@models/errors/InternalServerError";
 
 export function findOrThrowNotFound<T>(
   array: T[],
@@ -38,7 +38,7 @@ export function parseISODateParamToUTC(param: unknown): Date | undefined {
 
   const date = parseISO(decodeURIComponent(param));
   if (!isValid(date)) {
-    throw new BadRequestError(`Invalid date format: ${param}`);
+    throw new InternalServerError("Internal server error");
   }
   return new Date(date.getTime());
 }

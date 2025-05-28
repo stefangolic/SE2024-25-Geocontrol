@@ -22,44 +22,6 @@ export class MeasurementRepository {
     });
   }
 
-  /*
-  // Filtered queries
-  async getMeasurementsByNetwork(
-    networkCode: string,
-    sensorMacs?: string[],
-    startDate?: Date,
-    endDate?: Date
-  ): Promise<MeasurementDAO[]> {
-    const where: any = { 
-      sensor: { 
-        gateway: { 
-          network: { code: networkCode }
-        }
-      } 
-    };
-
-    if (sensorMacs && sensorMacs.length > 0) {
-      where.sensor.macAddress = In(sensorMacs);
-    }
-    //if If the sensorMacs array is not provided (undefined) or is empty,
-    //the query will return measurements from ALL sensors in the specified network
-    
-    if (startDate && endDate) {
-      where.createdAt = Between(startDate, endDate);
-    } else if (startDate) {
-      where.createdAt = Between(startDate, new Date());
-    } else if (endDate) {
-      where.createdAt = Between(new Date(0), endDate);
-    }
-    //if startDate and endDate are not provided, the query will return measurements from ALL dates
-
-    return this.measurementRepo.find({ 
-      where,
-      relations: ['sensor', 'sensor.gateway', 'sensor.gateway.network']
-    });
-  }
-  */
-
   async getMeasurementsBySensor(
     networkCode: string,
     gatewayMac: string,
