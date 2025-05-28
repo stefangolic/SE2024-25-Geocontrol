@@ -46,6 +46,8 @@ export class SensorService {
   }
 
   async createSensor(networkCode: string, gatewayMac: string, sensor: SensorDTO): Promise<void> {
+    //throw if macAddress not unique
+    await this.gatewayRepo.throwIfGatewayFound(sensor.macAddress);
     //retrieve gateway, also throws an exeption if the gateway or the network dont exist
     const gateway = await this.gatewayRepo.getGateway(networkCode, gatewayMac);
     //create new sensor or throw if sensor already exists
@@ -57,6 +59,9 @@ export class SensorService {
   }
 
   async updateSensor(networkCode: string, gatewayMac: string, sensorMac: string, newSensor: SensorDTO): Promise <void>{
+    //throw if macAddress not unique
+    if (newSensor.macAddress)
+      await this.gatewayRepo.throwIfGatewayFound(newSensor.macAddress);
     //retrieve sensor to update or throw if not found
     const sensor = await this.sensorRepo.getSensor(networkCode, gatewayMac, sensorMac); 
     //update fields of retrieved sensor if they are not null in the provided newSensor
