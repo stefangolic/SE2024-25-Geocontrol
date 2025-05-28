@@ -85,4 +85,12 @@ export class GatewayRepository {
     await this.repo.remove(await this.getGateway(networkCode, gatewayMac));
   }
 
+  async throwIfGatewayFound(networkCode: string, gatewayMac: string): Promise<void> {
+    throwConflictIfFound(
+      await this.repo.find({ where: { macAddress: gatewayMac, network: { code: networkCode } } }),
+      () => true,
+      `Gateway with MAC address '${gatewayMac}' already exists'`
+    );
+  }
+
 }    
