@@ -1,5 +1,5 @@
 import { AppDataSource } from "@database";
-import { Repository } from "typeorm";
+import { Repository, UpdateResult } from "typeorm";
 import { NetworkDAO } from "@dao/NetworkDAO";
 import { GatewayDAO } from "@dao/GatewayDAO";
 import { findOrThrowNotFound, throwConflictIfFound } from "@utils";
@@ -16,7 +16,13 @@ export class NetworkRepository {
     }
     
     async createNetwork( code: string, name: string, description: string): Promise<NetworkDAO> {
-       
+     
+      throwConflictIfFound(
+        await this.repo.find({ where: { code } }),
+        () => true,
+        `Network with code '${code}' already exists`
+      );
+      
         const network = new NetworkDAO();
         network.code = code;
         network.name = name ? name : null;
@@ -47,8 +53,16 @@ export class NetworkRepository {
         newCode: string,
         name: string,
         description: string
-      ): Promise<void> {
-         await this.repo.update(
+      ): Promise<UpdateResult> {
+        if (newCode && newCode !== oldCode) {
+          throwConflictIfFound(
+              await this.repo.find({ where: { code: newCode } }),
+              () => true,
+              `Network with code '${newCode}' already exists`
+          );
+      }
+
+      return await this.repo.update(
           { code: oldCode },
           {
             code: newCode,

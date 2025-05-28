@@ -42,22 +42,16 @@ export class NetworkService {
   }
 
   async createNetwork(network: NetworkDTO): Promise<void> {
-    await this.networkRepo.throwIfNetworkExists(network.code);
+    // Create network (repository will check for conflicts)
     await this.networkRepo.createNetwork(network.code, network.name, network.description);
   }
 
   async deleteNetwork(code: string): Promise<void> {
-    //check if a network with code already exists
-    await this.networkRepo.getNetwork(code);
     await this.networkRepo.deleteNetwork(code);
   }
 
   async updateNetwork(code: string, newNetwork: NetworkDTO): Promise<void> {
-    // Se viene specificato un nuovo code, ed è diverso da quello corrente, controlla che non esista già un network con quel nuovo code
-    if (newNetwork.code && newNetwork.code !== code) {
-      await this.networkRepo.throwIfNetworkExists(newNetwork.code); // solleva eccezione se già esiste
-    }
-  
+    
     // Recupera il network attuale (lancia eccezione se non esiste)
     const network = await this.networkRepo.getNetwork(code);
   
