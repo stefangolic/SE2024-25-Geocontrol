@@ -53,10 +53,10 @@ export function mapGatewayDAOToDTO(gatewayDAO: GatewayDAO): GatewayDTO {
     }
 
     async createGateway(networkCode: string, gateway: GatewayDTO): Promise<void> {
-      //check if the network exists, throw an exeption if the network doesnt exist
-      const network = await this.networkRepo.getNetwork(networkCode);
       // check if the gateways macAddress is already used by a sensor, throw an exception if it is
       await this.sensorRepo.throwIfSensorExists(gateway.macAddress); // TO-DO TEST THIS
+      //check if the network exists, throw an exeption if the network doesnt exist
+      const network = await this.networkRepo.getNetwork(networkCode);
       //create new gateway or throw if gateway already exists
       await this.gatewayRepo.createGateway(network, gateway.macAddress, gateway.name, gateway.description);
     }
@@ -67,8 +67,10 @@ export function mapGatewayDAOToDTO(gatewayDAO: GatewayDAO): GatewayDTO {
 
     async updateGateway(networkCode: string, gatewayMac: string, newGateway: GatewayDTO): Promise<void> {
       
+      if(newGateway.macAddress){
+        await this.sensorRepo.throwIfSensorExists(newGateway.macAddress);
+      }
       const gateway = await this.getGateway(networkCode, gatewayMac);
-      await this.sensorRepo.throwIfSensorExists(newGateway.macAddress); // TO-DO TEST THIS
       gateway.macAddress = newGateway.macAddress ? newGateway.macAddress : gatewayMac;
       gateway.name = newGateway.name ? newGateway.name : gateway.name;
       gateway.description = newGateway.description ? newGateway.description : gateway.description;   
