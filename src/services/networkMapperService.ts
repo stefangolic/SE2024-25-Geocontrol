@@ -3,6 +3,7 @@ import { NetworkDAO } from "@models/dao/NetworkDAO";
 import { removeNullAttributes } from "@services/mapperService";
 import { NetworkRepository } from "@repositories/NetworkRepository";
 import { Gateway } from "@dto/Gateway";
+import { InternalServerError } from "@models/errors/InternalServerError";
 
 export function createNetworkDTO(
   code: string,
@@ -43,6 +44,10 @@ export class NetworkService {
 
   async createNetwork(network: NetworkDTO): Promise<void> {
     // Create network (repository will check for conflicts)
+    if (!network.code.trim()) {
+      throw new InternalServerError("Network code cannot be empty or contain only spaces");
+    }
+
     await this.networkRepo.createNetwork(network.code, network.name, network.description);
   }
 
@@ -56,7 +61,8 @@ export class NetworkService {
     const network = await this.networkRepo.getNetwork(code);
   
     // Aggiorna i campi del network solo se specificati nel nuovo DTO
-    network.code = newNetwork.code ? newNetwork.code : network.code;
+    
+    network.code = newNetwork.code.trim() ? newNetwork.code.trim()  : network.code;
     network.name = newNetwork.name ? newNetwork.name : network.name;
     network.description = newNetwork.description ? newNetwork.description : network.description;
   
