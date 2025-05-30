@@ -94,7 +94,6 @@ describe("GatewayService Integration", () => {
     );
   });
 
-  // problema su foreign key da risolvere
   it("Should throw an error when creating a gateway with a macAddress already used by a sensor", async () => {
     const networkRepo = new NetworkRepository();
     const gatewayRepo = new GatewayRepository();
@@ -137,7 +136,6 @@ describe("GatewayService Integration", () => {
 
     });  
 
-  // a caso anche quello sotto è in errore  
   it("should retrieve a gateway by macAddress", async () => {
     const networkRepo = new NetworkRepository();
     const gatewayRepo = new GatewayRepository();
