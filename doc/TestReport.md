@@ -15,7 +15,7 @@
 
 # Dependency graph
 
-     <report the here the dependency graph of EzElectronics>
+![Context diagram](./images/Dependency-graph.png)
 
 # Integration approach
 
