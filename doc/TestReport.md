@@ -115,4 +115,10 @@
 
 ## Coverage white box
 
+![Context diagram](./images/coverage.png)
+
+Utils.ts 57-60 never reached because req.query.sensorMacs is an array
+
+networkRoutes.ts 21 cannot be tested because the only time it is covered is due to a database malfunciton
+
 Report here the screenshot of coverage values obtained with jest-- coverage
