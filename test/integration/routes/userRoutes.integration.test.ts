@@ -63,4 +63,156 @@ describe("UserRoutes integration", () => {
     expect(response.status).toBe(403);
     expect(response.body.message).toMatch(/Insufficient rights/);
   });
+
+  it("create a new user", async () => {
+    const newUserData = {
+      username: "newuser",
+      password: "testpassword",
+      type: UserType.Operator
+    };
+
+    (authService.processToken as jest.Mock).mockResolvedValue(undefined);
+    (userController.createUser as jest.Mock).mockResolvedValue(undefined);
+
+    const response = await request(app)
+      .post("/api/v1/users")
+      .set("Authorization", token)
+      .send(newUserData);
+
+    expect(response.status).toBe(201);
+    expect(response.body).toEqual({});
+    expect(authService.processToken).toHaveBeenCalledWith(token, [
+      UserType.Admin
+    ]);
+    expect(userController.createUser).toHaveBeenCalledWith(newUserData);
+  });
+
+  it("create user: 403 InsufficientRightsError", async () => {
+    const newUserData = {
+      username: "newuser",
+      password: "testpassword",
+      type: UserType.Operator
+    };
+
+    (authService.processToken as jest.Mock).mockImplementation(() => {
+      throw new InsufficientRightsError("Forbidden: Insufficient rights");
+    });
+
+    const response = await request(app)
+      .post("/api/v1/users")
+      .set("Authorization", token)
+      .send(newUserData);
+
+    expect(response.status).toBe(403);
+    expect(response.body.name).toBe("InsufficientRightsError");
+  });
+
+  it("create user: 401 UnauthorizedError", async () => {
+    const newUserData = {
+      username: "newuser",
+      password: "testpassword",
+      type: UserType.Operator
+    };
+
+    (authService.processToken as jest.Mock).mockImplementation(() => {
+      throw new UnauthorizedError("Unauthorized: Invalid token format");
+    });
+
+    const response = await request(app)
+      .post("/api/v1/users")
+      .set("Authorization", "Bearer invalid")
+      .send(newUserData);
+
+    expect(response.status).toBe(401);
+    expect(response.body.name).toBe("UnauthorizedError");
+  });
+ 
+  it("get specific user", async () => {
+    const mockUser: UserDTO = {
+      username: "testuser",
+      type: UserType.Operator
+    };
+ 
+    (authService.processToken as jest.Mock).mockResolvedValue(undefined);
+    (userController.getUser as jest.Mock).mockResolvedValue(mockUser);
+ 
+    const response = await request(app)
+      .get("/api/v1/users/testuser")
+      .set("Authorization", token);
+ 
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual(mockUser);
+    expect(authService.processToken).toHaveBeenCalledWith(token, [
+      UserType.Admin
+    ]);
+    expect(userController.getUser).toHaveBeenCalledWith("testuser");
+  });
+ 
+  it("get specific user: 403 InsufficientRightsError", async () => {
+    (authService.processToken as jest.Mock).mockImplementation(() => {
+      throw new InsufficientRightsError("Forbidden: Insufficient rights");
+    });
+ 
+    const response = await request(app)
+      .get("/api/v1/users/testuser")
+      .set("Authorization", token);
+ 
+    expect(response.status).toBe(403);
+    expect(response.body.name).toBe("InsufficientRightsError");
+  });
+ 
+  it("get specific user: 401 UnauthorizedError", async () => {
+    (authService.processToken as jest.Mock).mockImplementation(() => {
+      throw new UnauthorizedError("Unauthorized: Invalid token format");
+    });
+ 
+    const response = await request(app)
+      .get("/api/v1/users/testuser")
+      .set("Authorization", "Bearer invalid");
+ 
+    expect(response.status).toBe(401);
+    expect(response.body.name).toBe("UnauthorizedError");
+  });
+ 
+  it("delete user", async () => {
+    (authService.processToken as jest.Mock).mockResolvedValue(undefined);
+    (userController.deleteUser as jest.Mock).mockResolvedValue(undefined);
+ 
+    const response = await request(app)
+      .delete("/api/v1/users/testuser")
+      .set("Authorization", token);
+ 
+    expect(response.status).toBe(204);
+    expect(response.body).toEqual({});
+    expect(authService.processToken).toHaveBeenCalledWith(token, [
+      UserType.Admin
+    ]);
+    expect(userController.deleteUser).toHaveBeenCalledWith("testuser");
+  });
+ 
+  it("delete user: 403 InsufficientRightsError", async () => {
+    (authService.processToken as jest.Mock).mockImplementation(() => {
+      throw new InsufficientRightsError("Forbidden: Insufficient rights");
+    });
+ 
+    const response = await request(app)
+      .delete("/api/v1/users/testuser")
+      .set("Authorization", token);
+ 
+    expect(response.status).toBe(403);
+    expect(response.body.name).toBe("InsufficientRightsError");
+  });
+ 
+  it("delete user: 401 UnauthorizedError", async () => {
+    (authService.processToken as jest.Mock).mockImplementation(() => {
+      throw new UnauthorizedError("Unauthorized: Invalid token format");
+    });
+ 
+    const response = await request(app)
+      .delete("/api/v1/users/testuser")
+      .set("Authorization", "Bearer invalid");
+ 
+    expect(response.status).toBe(401);
+    expect(response.body.name).toBe("UnauthorizedError");
+  });
 });
