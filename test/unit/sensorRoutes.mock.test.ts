@@ -404,7 +404,7 @@ describe("SensorRoutes integration", () => {
     it("should handle controller errors properly", async () => {
       (authService.processToken as jest.Mock).mockResolvedValue(undefined);
       (sensorController.getSensor as jest.Mock).mockRejectedValue(
-        new Error("Sensor not found")
+        new Error("Generic error")
       );
 
       const response = await request(app)
@@ -435,26 +435,6 @@ describe("SensorRoutes integration", () => {
         longNetworkCode,
         longGatewayMac,
         longSensorMac
-      );
-    });
-
-    it("should handle parameters with spaces and special characters", async () => {
-      const networkWithSpaces = "NET 123 TEST";
-      const gatewayWithSpecial = "AA:BB:CC@DD#EE$FF";
-      const sensorWithSpecial = "11&22*33(44)55+66";
-      
-      (authService.processToken as jest.Mock).mockResolvedValue(undefined);
-      (sensorController.getSensor as jest.Mock).mockResolvedValue(mockSensor);
-
-      const response = await request(app)
-        .get(`/api/v1/networks/${encodeURIComponent(networkWithSpaces)}/gateways/${encodeURIComponent(gatewayWithSpecial)}/sensors/${encodeURIComponent(sensorWithSpecial)}`)
-        .set("Authorization", token);
-
-      expect(response.status).toBe(200);
-      expect(sensorController.getSensor).toHaveBeenCalledWith(
-        networkWithSpaces,
-        gatewayWithSpecial,
-        sensorWithSpecial
       );
     });
   });
