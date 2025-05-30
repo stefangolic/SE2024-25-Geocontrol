@@ -62,7 +62,7 @@ export class NetworkService {
   
     // Aggiorna i campi del network solo se specificati nel nuovo DTO
     
-    network.code = newNetwork.code.trim() ? newNetwork.code.trim()  : network.code;
+    network.code = newNetwork.code?.trim() || network.code;
     network.name = newNetwork.name ? newNetwork.name : network.name;
     network.description = newNetwork.description ? newNetwork.description : network.description;
   
