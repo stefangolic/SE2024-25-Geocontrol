@@ -17,8 +17,8 @@
 
 # Integration approach
 
-    To create the tests a Bottom-up integration approach was followed, so, for each layer starting from
-    the repositories, first unit tests were performed and then real integration tests.
+    To create the tests a Bottom-up integration approach was followed so, for each layer starting from
+    the repositories, first unit tests were performed and then real integration tests with the lower layers.
     In general, for the unit tests a mocking technique was used while for real integration tests an in-memory db strategy was followed. Sometimes, for unit tests on repositories, an in-memory strategy was also used.
     In particular the sequence adopted was:
 
