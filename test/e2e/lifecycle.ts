@@ -97,7 +97,7 @@ export async function beforeAllE2eSensor() {
 }
 
 export async function beforeEachE2eSensor() {
-    await initializeTestDataSource();
+    await TestDataSource.getRepository(SensorDAO).clear();
 }
 
 export async function beforeAllE2eGateway() {
