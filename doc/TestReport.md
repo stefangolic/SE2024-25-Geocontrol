@@ -157,7 +157,38 @@ For a more effective and clear presentation of the metodologies used to create t
 | throws NotFoundError/ConflictError | UserRepository | Unit | WB/ statement |
 | **Authentication API E2E Tests** |
 | POST /auth | Authentication API | API | WB/ statement coverage |
-
+| **Networks API E2E Tests** |
+| POST /api/v1/networks | Networks API create network | API | BB/eq partitioning, boundary |
+| GET /api/v1/networks | Networks API get all networks | API | BB/eq partitioning, boundary |
+| GET /api/v1/networks/:networkCode | Networks API get specific network | API | BB/eq partitioning, boundary |
+| PATCH /api/v1/networks/:networkCode | Networks API update network | API | BB/eq partitioning, boundary |
+| DELETE /api/v1/networks/:networkCode | Networks API delete network | API | BB/eq partitioning, boundary |
+| **NetworkRoutes Unit Tests** |
+| GET /api/v1/networks | NetworkRoutes getAllNetworks endpoint | Unit | WB/statement, decision coverage |
+| POST /api/v1/networks | NetworkRoutes createNetwork endpoint | Unit | WB/statement, decision coverage |
+| GET /api/v1/networks/:networkCode | NetworkRoutes getNetwork endpoint | Unit | WB/statement, decision coverage |
+| PATCH /api/v1/networks/:networkCode | NetworkRoutes updateNetwork endpoint | Unit | WB/statement, decision coverage |
+| DELETE /api/v1/networks/:networkCode | NetworkRoutes deleteNetwork endpoint | Unit | WB/statement, decision coverage |
+| **NetworkController Integration Tests** |
+| create-read round trip via controller | NetworkController | Integration | WB/statement coverage |
+| update with code change via controller | NetworkController | Integration | WB/statement, decision coverage |
+| delete and verify via controller | NetworkController | Integration | WB/statement coverage |
+| Controller Layer Error Propagation | NetworkController | Integration | WB/path coverage |
+| Controller Integration Edge Cases | NetworkController | Integration | WB/statement, decision coverage |
+| **NetworkService Integration Tests** |
+| DAO to DTO mapping and removeNullAttributes | NetworkService | Integration | WB/statement coverage |
+| Service Business Logic Integration | NetworkService | Integration | WB/statement, decision coverage |
+| Service-Repository Error Propagation | NetworkService | Integration | WB/path coverage |
+| Service Method Specific Integration | NetworkService | Integration | WB/statement coverage |
+| Data Flow Integration Scenarios | NetworkService | Integration | WB/statement coverage |
+| **NetworkRepository Database Tests** |
+| create network | NetworkRepository | Unit | WB/statement, decision coverage |
+| get network | NetworkRepository | Unit | WB/statement, decision coverage |
+| get all networks | NetworkRepository | Unit | WB/statement coverage |
+| delete network | NetworkRepository | Unit | WB/statement, decision coverage |
+| update network | NetworkRepository | Unit | WB/statement, decision coverage |
+| throwIfNetworkExists | NetworkRepository | Unit | WB/statement coverage |
+| Edge cases and validation scenarios | NetworkRepository | Unit | WB/boundary, statement coverage |
 
 
 
