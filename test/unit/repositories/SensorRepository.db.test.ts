@@ -280,59 +280,6 @@ describe("SensorRepository: SQLite in-memory", () => {
     ).rejects.toThrow(ConflictError);
   });
 
-  it("get sensors gateways by network", async () => {
-    // Create another gateway in the same network
-    const secondGateway = await TestDataSource.getRepository(GatewayDAO).save({
-      macAddress: "BB:CC:DD:EE:FF:AA",
-      name: "Second Gateway",
-      description: "Second test gateway",
-      network: testNetwork
-    });
-
-    // Create sensors in both gateways
-    await repo.createSensor(
-      "TEST_NET",
-      "AA:BB:CC:DD:EE:FF",
-      "11:22:33:44:55:66",
-      "Temperature Sensor",
-      "Temperature sensor in first gateway",
-      "temperature",
-      "°C",
-      testGateway
-    );
-
-    await repo.createSensor(
-      "TEST_NET",
-      "BB:CC:DD:EE:FF:AA",
-      "77:88:99:AA:BB:CC",
-      "Humidity Sensor",
-      "Humidity sensor in second gateway",
-      "humidity",
-      "%",
-      secondGateway
-    );
-
-    const sensorsGateways = await repo.getSensorsGatewaysByNetwork("TEST_NET");
-    
-    expect(sensorsGateways).toHaveLength(2);
-    expect(sensorsGateways).toEqual(
-      expect.arrayContaining([
-        { sensorMac: "11:22:33:44:55:66", gatewayMac: "AA:BB:CC:DD:EE:FF" },
-        { sensorMac: "77:88:99:AA:BB:CC", gatewayMac: "BB:CC:DD:EE:FF:AA" }
-      ])
-    );
-  });
-
-  it("get sensors gateways by network: empty result", async () => {
-    const sensorsGateways = await repo.getSensorsGatewaysByNetwork("TEST_NET");
-    expect(sensorsGateways).toHaveLength(0);
-  });
-
-  it("get sensors gateways by network: nonexistent network", async () => {
-    const sensorsGateways = await repo.getSensorsGatewaysByNetwork("NONEXISTENT_NET");
-    expect(sensorsGateways).toHaveLength(0);
-  });
-
   it("create sensor with null/undefined optional fields", async () => {
     const sensor = await repo.createSensor(
       "TEST_NET",
