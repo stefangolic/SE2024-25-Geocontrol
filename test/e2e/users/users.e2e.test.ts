@@ -6,10 +6,12 @@ import { UserType } from "@models/UserType";
 
 describe("GET /users (e2e)", () => {
   let token: string;
+  let tokenViewer: string;
 
   beforeAll(async () => {
     await beforeAllE2e();
     token = generateToken(TEST_USERS.admin);
+    tokenViewer = generateToken(TEST_USERS.viewer);
   });
 
   afterAll(async () => {
@@ -75,6 +77,20 @@ describe("GET /users (e2e)", () => {
     expect(res.status).toBe(409);
     expect(res.body.code).toBe(409);
     expect(res.body.name).toBe("ConflictError");
+  });
+
+  it("Create user: insufficiet rights", async () => {
+    const testUser = { username: "admin",
+                      password: "adminpass",
+                      type: UserType.Admin }
+    const res = await request(app)
+      .post("/api/v1/users")
+      .set("Authorization", `Bearer ${tokenViewer}`)
+      .send(testUser);
+
+    expect(res.status).toBe(403);
+    expect(res.body.code).toBe(403);
+    expect(res.body.name).toBe("InsufficientRightsError");
   });
 
   it("Delete user", async () => {
