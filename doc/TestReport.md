@@ -165,10 +165,12 @@ For a more effective and clear presentation of the metodologies used to create t
 
 ## Coverage of FR
 
+Total number of tests = 378
+
 | Functional Requirement or scenario | Test(s) |
 | :--------------------------------: | :-----: |
-|                FR1                 |    56   |
-|               FR1.1                |    56   |
+|                FR1                 |    58  |
+|               FR1.1                |    58  |
 |                FR2                 |    25   |
 |               FR2.1                |    5    |
 |               FR2.2                |    8    |
@@ -204,9 +206,5 @@ For a more effective and clear presentation of the metodologies used to create t
 ## Coverage white box
 
 ![Context diagram](./images/coverage.png)
-
-Utils.ts 57-60 never reached because req.query.sensorMacs is an array
-
-networkRoutes.ts 21 cannot be tested because the only time it is covered is due to a database malfunciton
 
 Report here the screenshot of coverage values obtained with jest-- coverage

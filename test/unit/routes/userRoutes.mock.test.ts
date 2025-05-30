@@ -6,12 +6,14 @@ import { UserType } from "@models/UserType";
 import { User as UserDTO } from "@dto/User";
 import { UnauthorizedError } from "@models/errors/UnauthorizedError";
 import { InsufficientRightsError } from "@models/errors/InsufficientRightsError";
+import { InternalServerError } from "@models/errors/InternalServerError";
 
 jest.mock("@services/authService");
 jest.mock("@controllers/userController");
 
 describe("UserRoutes integration", () => {
   const token = "Bearer faketoken";
+  const adminToken = "Bearer admin-token"; 
 
   afterEach(() => {
     jest.clearAllMocks();
@@ -62,6 +64,20 @@ describe("UserRoutes integration", () => {
 
     expect(response.status).toBe(403);
     expect(response.body.message).toMatch(/Insufficient rights/);
+  });
+
+  it("get all users: internal error", async () => {
+    (authService.processToken as jest.Mock).mockResolvedValue(undefined);
+    (userController.getAllUsers as jest.Mock).mockRejectedValue(
+      new InternalServerError("Internal server error")
+    );
+
+    const response = await request(app)
+      .get("/api/v1/users")
+      .set("Authorization", adminToken);
+
+    expect(response.status).toBe(500);
+    expect(response.body.code).toBe(500);
   });
 
   it("create a new user", async () => {
