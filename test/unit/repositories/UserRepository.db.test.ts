@@ -24,7 +24,7 @@ beforeEach(async () => {
 describe("UserRepository: SQLite in-memory", () => {
   const repo = new UserRepository();
 
-  it("create user", async () => {
+  it("create user and get", async () => {
     const user = await repo.createUser("john", "pass123", UserType.Admin);
     expect(user).toMatchObject({
       username: "john",
@@ -34,6 +34,23 @@ describe("UserRepository: SQLite in-memory", () => {
 
     const found = await repo.getUserByUsername("john");
     expect(found.username).toBe("john");
+  });
+
+  it("delete user", async () => {
+    const user = await repo.createUser("john", "pass123", UserType.Admin);
+    await repo.deleteUser("john");
+
+    await expect(
+      repo.getUserByUsername("john")
+    ).rejects.toThrow(NotFoundError);
+  });
+
+  it("get all users", async () => {
+    const user1 = await repo.createUser("john", "pass123", UserType.Admin);
+    const user2 = await repo.createUser("mark", "pass123", UserType.Admin);
+
+    const users = await repo.getAllUsers();
+    expect(users).toHaveLength(2);  
   });
 
   it("find user by username: not found", async () => {
