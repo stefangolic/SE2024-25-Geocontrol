@@ -217,6 +217,41 @@ describe("SensorRoutes integration", () => {
       expect(response.body.code).toBe(401);
       expect(response.body.name).toBe("UnauthorizedError");
     });
+
+    it("should handle controller errors properly", async () => {
+      (authService.processToken as jest.Mock).mockResolvedValue(undefined);
+      (sensorController.getSensor as jest.Mock).mockRejectedValue(
+        new Error("Generic error")
+      );
+
+      const response = await request(app)
+        .get(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors/${sensorMac}`)
+        .set("Authorization", token);
+
+      expect(response.status).toBe(500);
+      expect(response.body.code).toBe(500);
+      expect(response.body.name).toBe("InternalServerError");
+    });
+
+    it("should handle very long parameters", async () => {
+      const longNetworkCode = "A".repeat(255);
+      const longGatewayMac = "B".repeat(255);
+      const longSensorMac = "C".repeat(255);
+      
+      (authService.processToken as jest.Mock).mockResolvedValue(undefined);
+      (sensorController.getSensor as jest.Mock).mockResolvedValue(mockSensor);
+
+      const response = await request(app)
+        .get(`/api/v1/networks/${encodeURIComponent(longNetworkCode)}/gateways/${encodeURIComponent(longGatewayMac)}/sensors/${encodeURIComponent(longSensorMac)}`)
+        .set("Authorization", token);
+
+      expect(response.status).toBe(200);
+      expect(sensorController.getSensor).toHaveBeenCalledWith(
+        longNetworkCode,
+        longGatewayMac,
+        longSensorMac
+      );
+    });
   });
 
   describe("PATCH /api/v1/networks/:networkCode/gateways/:gatewayMac/sensors/:sensorMac", () => {
@@ -397,45 +432,6 @@ describe("SensorRoutes integration", () => {
       expect(response.status).toBe(403);
       expect(response.body.code).toBe(403);
       expect(response.body.name).toBe("InsufficientRightsError");
-    });
-  });
-
-  describe("Error handling", () => {
-    it("should handle controller errors properly", async () => {
-      (authService.processToken as jest.Mock).mockResolvedValue(undefined);
-      (sensorController.getSensor as jest.Mock).mockRejectedValue(
-        new Error("Generic error")
-      );
-
-      const response = await request(app)
-        .get(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors/${sensorMac}`)
-        .set("Authorization", token);
-
-      expect(response.status).toBe(500);
-      expect(response.body.code).toBe(500);
-      expect(response.body.name).toBe("InternalServerError");
-    });
-  });
-
-  describe("Parameter edge cases", () => {
-    it("should handle very long parameters", async () => {
-      const longNetworkCode = "A".repeat(255);
-      const longGatewayMac = "B".repeat(255);
-      const longSensorMac = "C".repeat(255);
-      
-      (authService.processToken as jest.Mock).mockResolvedValue(undefined);
-      (sensorController.getSensor as jest.Mock).mockResolvedValue(mockSensor);
-
-      const response = await request(app)
-        .get(`/api/v1/networks/${encodeURIComponent(longNetworkCode)}/gateways/${encodeURIComponent(longGatewayMac)}/sensors/${encodeURIComponent(longSensorMac)}`)
-        .set("Authorization", token);
-
-      expect(response.status).toBe(200);
-      expect(sensorController.getSensor).toHaveBeenCalledWith(
-        longNetworkCode,
-        longGatewayMac,
-        longSensorMac
-      );
     });
   });
 });

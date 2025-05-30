@@ -65,6 +65,46 @@
 | :------------: | :--------------: | :--------: | :------------: |
 |                |                  |            |                |
 
+For a more effective and clear presentation of the metodologies used to create the tests we grouped tests and specified the technique used together with the object tested and the level of the test.
+
+| Test case name | Object(s) tested | Test level | Technique used |
+| :------------: | :--------------: | :--------: | :------------: |
+| **Sensors API E2E Tests** |
+| GET /networks/{networkCode}/gateways/{gatewayMac}/sensors | Sensors API retrieve all sensors | API | BB/ eq partitioning, boundary |
+| POST /networks/{networkCode}/gateways/{gatewayMac}/sensors | Sensors API create sensor | API | BB/ eq partitioning, boundary |
+| GET /networks/{networkCode}/gateways/{gatewayMac}/sensors/{sensorMac} | Sensors API retrieve specific sensor | API | BB/ eq partitioning, boundary |
+| PATCH /networks/{networkCode}/gateways/{gatewayMac}/sensors/{sensorMac} | Sensors API update sensor | API | BB/ eq partitioning, boundary |
+| DELETE /networks/{networkCode}/gateways/{gatewayMac}/sensors/{sensorMac} | Sensors API delete sensor | API | BB/ eq partitioning, boundary |
+| **SensorRoutes Unit Tests** |
+| GET /api/v1/networks/:networkCode/gateways/:gatewayMac/sensors | SensorRoutes getAllSensors endpoint | Unit | WB/ statement, decision coverage |
+| POST /api/v1/networks/:networkCode/gateways/:gatewayMac/sensors | SensorRoutes createSensor endpoint | Unit | WB/ statement, decision coverage |
+| GET /api/v1/networks/:networkCode/gateways/:gatewayMac/sensors/:sensorMac | SensorRoutes getSensor endpoint | Unit | WB/ statement, decision coverage |
+| PATCH /api/v1/networks/:networkCode/gateways/:gatewayMac/sensors/:sensorMac | SensorRoutes updateSensor endpoint | Unit | WB/ statement, decision coverage |
+| DELETE /api/v1/networks/:networkCode/gateways/:gatewayMac/sensors/:sensorMac | SensorRoutes deleteSensor endpoint | Unit | WB/ statement, decision coverage |
+| **SensorController Integration Tests** |
+| getSensor | SensorController | Integration | WB/ statement, decision coverage |
+| getAllSensors | SensorController | Integration | WB/ statement, decision coverage |
+| createSensor | SensorController | Integration | WB/ statement, decision coverage |
+| deleteSensor | SensorController | Integration | WB/ statement, decision coverage |
+| updateSensor | SensorController | Integration | WB/ statement, decision coverage |
+| **SensorService Integration Tests** |
+| DTO Mapping Functions | SensorService | Integration | WB/ statement, decision coverage |
+| getSensor | SensorService | Integration | WB/ statement, decision coverage |
+| getAllSensors | SensorService | Integration | WB/ statement, decision coverage |
+| createSensor | SensorService | Integration | WB/ statement, decision coverage |
+| deleteSensor | SensorService | Integration | WB/ statement, decision coverage |
+| updateSensor | SensorService | Integration | WB/ statement, decision coverage |
+| Cross-layer Error Propagation | SensorService | Integration | WB/ statement, decision coverage |
+| **SensorRepository Database Tests** |
+| create sensor | SensorRepository | Integration | WB/ statement, decision coverage |
+| get sensor | SensorRepository | Integration | WB/ statement, decision coverage |
+| get all sensors | SensorRepository | Integration | WB/ statement, decision coverage |
+| delete sensor | SensorRepository | Integration | WB/ statement, decision coverage |
+| update sensor | SensorRepository | Integration | WB/ statement, decision coverage |
+| throwIfSensorExists | SensorRepository | Integration | WB/ statement, decision coverage |
+
+
+
 # Coverage
 
 ## Coverage of FR
@@ -79,39 +119,39 @@
 
 | Functional Requirement or scenario | Test(s) |
 | :--------------------------------: | :-----: |
-|                FR1                 |  56      |
-|               FR1.1                |  56       |
-|                FR2                 |    25     |
-|               FR2.1                |     5    |
-|               FR2.2                |      8   |
-|               FR2.3                |       6  |
-|               FR2.4                |       6  |
+|                FR1                 |    56   |
+|               FR1.1                |    56   |
+|                FR2                 |    25   |
+|               FR2.1                |    5    |
+|               FR2.2                |    8    |
+|               FR2.3                |    6    |
+|               FR2.4                |    6    |
 |                FR3                 |    74   |
 |               FR3.1                |    10   |
 |               FR3.2                |    22   |
 |               FR3.3                |    14   |
 |               FR3.4                |    18   |
 |               FR3.5                |    10   |
-|                FR4                 |    54     |
-|               FR4.1                |    10     |
-|               FR4.2                |    11     |
-|               FR4.3                |     8    |
-|               FR4.4                |     17    |
-|               FR4.5                |     8    |
-|                FR5                 |    100     |
-|               FR5.1                |    20     |
-|               FR5.2                |    18     |
-|               FR5.3                |    21     |
-|               FR5.4                |    27     |
-|               FR5.5                |    14     |
-|                FR6                 |      67  |
-|               FR6.1                |        14 |
-|               FR6.2                |        9 |
-|               FR6.3                |        9 |
-|               FR6.4                |        10 |
-|               FR6.5                |         9|
-|               FR6.6                |         8|
-|               FR6.7                |         8|
+|                FR4                 |    54   |
+|               FR4.1                |    10   |
+|               FR4.2                |    11   |
+|               FR4.3                |    8    |
+|               FR4.4                |    17   |
+|               FR4.5                |    8    |
+|                FR5                 |    100  |
+|               FR5.1                |    20   |
+|               FR5.2                |    18   |
+|               FR5.3                |    21   |
+|               FR5.4                |    27   |
+|               FR5.5                |    14   |
+|                FR6                 |    67   |
+|               FR6.1                |    14   |
+|               FR6.2                |    9    |
+|               FR6.3                |    9    |
+|               FR6.4                |    10   |
+|               FR6.5                |    9    |
+|               FR6.6                |    8    |
+|               FR6.7                |    8    |
 
 ## Coverage white box
 

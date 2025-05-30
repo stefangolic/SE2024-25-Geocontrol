@@ -81,6 +81,41 @@ describe("SensorController Integration Tests", () => {
         getSensor("CTRL_TEST_NET", "CC:DD:EE:FF:00:11", "NONEXISTENT")
       ).rejects.toThrow(NotFoundError);
     });
+
+    it("should maintain parameter integrity through service calls", async () => {
+      // Test that all parameters are correctly passed through to service layer
+      const sensorDTO: SensorDTO = {
+        macAddress: "AA:BB:CC:DD:EE:FF",
+        name: "Parameter Test Sensor"
+      };
+
+      await createSensor("CTRL_TEST_NET", "CC:DD:EE:FF:00:11", sensorDTO);
+
+      // Verify that the specific network and gateway context is maintained
+      const retrievedSensor = await getSensor("CTRL_TEST_NET", "CC:DD:EE:FF:00:11", "AA:BB:CC:DD:EE:FF");
+      
+      expect(retrievedSensor.macAddress).toBe("AA:BB:CC:DD:EE:FF");
+      expect(retrievedSensor.name).toBe("Parameter Test Sensor");
+
+      // Verify that wrong network/gateway context fails
+      await expect(
+        getSensor("WRONG_NET", "CC:DD:EE:FF:00:11", "AA:BB:CC:DD:EE:FF")
+      ).rejects.toThrow(NotFoundError);
+
+      await expect(
+        getSensor("CTRL_TEST_NET", "WRONG:GATEWAY", "AA:BB:CC:DD:EE:FF")
+      ).rejects.toThrow(NotFoundError);
+    });
+
+    it("should not catch or transform service layer errors", async () => {
+      // Ensure controller layer is transparent for error propagation
+      await expect(getSensor("NONEXISTENT", "CC:DD:EE:FF:00:11", "AA:BB:CC:DD:EE:FF"))
+      .rejects.toThrow(NotFoundError);
+      await expect(getSensor("CTRL_TEST_NET", "NONEXISTENT", "AA:BB:CC:DD:EE:FF"))
+      .rejects.toThrow(NotFoundError);
+      await expect(getSensor("CTRL_TEST_NET", "CC:DD:EE:FF:00:11", "NONEXISTENT"))
+      .rejects.toThrow(NotFoundError);
+    });
   });
 
   describe("getAllSensors", () => {
@@ -282,45 +317,6 @@ describe("SensorController Integration Tests", () => {
           updateDTO
         )
       ).rejects.toThrow(ConflictError);
-    });
-  });
-
-  describe("Controller-Service Integration", () => {
-    it("should maintain parameter integrity through service calls", async () => {
-      // Test that all parameters are correctly passed through to service layer
-      const sensorDTO: SensorDTO = {
-        macAddress: "AA:BB:CC:DD:EE:FF",
-        name: "Parameter Test Sensor"
-      };
-
-      await createSensor("CTRL_TEST_NET", "CC:DD:EE:FF:00:11", sensorDTO);
-
-      // Verify that the specific network and gateway context is maintained
-      const retrievedSensor = await getSensor("CTRL_TEST_NET", "CC:DD:EE:FF:00:11", "AA:BB:CC:DD:EE:FF");
-      
-      expect(retrievedSensor.macAddress).toBe("AA:BB:CC:DD:EE:FF");
-      expect(retrievedSensor.name).toBe("Parameter Test Sensor");
-
-      // Verify that wrong network/gateway context fails
-      await expect(
-        getSensor("WRONG_NET", "CC:DD:EE:FF:00:11", "AA:BB:CC:DD:EE:FF")
-      ).rejects.toThrow(NotFoundError);
-
-      await expect(
-        getSensor("CTRL_TEST_NET", "WRONG:GATEWAY", "AA:BB:CC:DD:EE:FF")
-      ).rejects.toThrow(NotFoundError);
-    });
-  });
-
-  describe("Error Handling", () => {
-    it("should not catch or transform service layer errors", async () => {
-      // Ensure controller layer is transparent for error propagation
-      await expect(getSensor("NONEXISTENT", "CC:DD:EE:FF:00:11", "AA:BB:CC:DD:EE:FF"))
-      .rejects.toThrow(NotFoundError);
-      await expect(getSensor("CTRL_TEST_NET", "NONEXISTENT", "AA:BB:CC:DD:EE:FF"))
-      .rejects.toThrow(NotFoundError);
-      await expect(getSensor("CTRL_TEST_NET", "CC:DD:EE:FF:00:11", "NONEXISTENT"))
-      .rejects.toThrow(NotFoundError);
     });
   });
 });
