@@ -38,7 +38,7 @@ export function mapUserDAOToDTO(userDAO: UserDAO): UserDTO {
   return createUserDTO(userDAO.username, userDAO.type);
 }
 
-function removeNullAttributes<T>(dto: T): Partial<T> {
+export function removeNullAttributes<T>(dto: T): Partial<T> {
   return Object.fromEntries(
     Object.entries(dto).filter(
       ([_, value]) =>

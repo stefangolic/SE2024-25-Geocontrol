@@ -11,6 +11,9 @@ import measurementRouter from "@routes/measurementRoutes";
 import networkRouter from "@routes/networkRoutes";
 import cors from "cors";
 
+// Added this import to use OpenApiValidator
+import * as OpenApiValidator from 'express-openapi-validator';
+
 export const app = express();
 
 app.use(express.json());
@@ -21,6 +24,16 @@ app.use(
   swaggerUi.serve,
   swaggerUi.setup(YAML.load(CONFIG.SWAGGER_V1_FILE_PATH))
 );
+
+// Added the validator middleware to validate requests and responses
+app.use(
+  OpenApiValidator.middleware({
+    apiSpec: CONFIG.SWAGGER_V1_FILE_PATH,
+    validateRequests: true,
+    validateResponses: true,
+  })
+);
+
 
 app.use(CONFIG.ROUTES.V1_AUTH, authenticationRouter);
 app.use(CONFIG.ROUTES.V1_USERS, userRouter);
