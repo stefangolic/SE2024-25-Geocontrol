@@ -268,3 +268,5 @@ Total number of tests = 378
 ## Coverage white box
 
 ![Context diagram](./images/Coverage.png)
+
+"dead code" not tested singularly
