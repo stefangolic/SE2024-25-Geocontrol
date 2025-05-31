@@ -189,6 +189,37 @@ For a more effective and clear presentation of the metodologies used to create t
 | update network | NetworkRepository | Unit | WB/statement, decision coverage |
 | throwIfNetworkExists | NetworkRepository | Unit | WB/statement coverage |
 | Edge cases and validation scenarios | NetworkRepository | Unit | WB/boundary, statement coverage |
+| **Gateways API E2E Tests** |
+| GET /networks/{networkCode}/gateways | Gateways API retrieve all gateways | API | BB/ eq partitioning, boundary |
+| POST /networks/{networkCode}/gateways | Gateways API create gateway | API | BB/ eq partitioning, boundary |
+| GET /networks/{networkCode}/gateways/{gatewayMac} | Gateways API retrieve specific gateway | API | BB/ eq partitioning, boundary |
+| PATCH /networks/{networkCode}/gateways/{gatewayMac} | Gateways API update gateway | API | BB/ eq partitioning, boundary |
+| DELETE /networks/{networkCode}/gateways/{gatewayMac} | Gateways API delete gateway | API | BB/ eq partitioning, boundary |
+| **GatewayRoutes Unit Tests** |
+| GET /api/v1/networks/:networkCode/gateways | GatewayRoutes getAllGateways endpoint | Unit | WB/ statement, decision coverage |
+| POST /api/v1/networks/:networkCode/gateways | GatewayRoutes createGateway endpoint | Unit | WB/ statement, decision coverage |
+| GET /api/v1/networks/:networkCode/gateways/:gatewayMac | GatewayRoutes getGateway endpoint | Unit | WB/ statement, decision coverage |
+| PATCH /api/v1/networks/:networkCode/gateways/:gatewayMac | GatewayRoutes updateGateway endpoint | Unit | WB/ statement, decision coverage |
+| DELETE /api/v1/networks/:networkCode/gateways/:gatewayMac | GatewayRoutes deleteGateway endpoint | Unit | WB/ statement, decision coverage |
+| **GatewayController Integration Tests** |
+| getGateway | GatewayController | Integration | WB/ statement, decision coverage |
+| getAllGateways | GatewayController | Integration | WB/ statement, decision coverage |
+| createGateway | GatewayController | Integration | WB/ statement, decision coverage |
+| deleteGateway | GatewayController | Integration | WB/ statement, decision coverage |
+| updateGateway | GatewayController | Integration | WB/ statement, decision coverage |
+| **GatewayService Integration Tests** |
+| getGateway | GatewayService| Integration | WB/ statement, decision coverage |
+| getAllGateways | GatewayService | Integration | WB/ statement, decision coverage |
+| createGateway | GatewayService | Integration | WB/ statement, decision coverage |
+| deleteGateway | GatewayService | Integration | WB/ statement, decision coverage |
+| updateGateway | GatewayService | Integration | WB/ statement, decision coverage |
+| **GatewayRepository Database Tests** |
+| create gateway | GatewayRepository | Unit | WB/ statement, decision coverage |
+| get gateway | GatewayRepository | Unit  | WB/ statement, decision coverage |
+| get all gateways | GatewayRepository | Unit  | WB/ statement, decision coverage |
+| delete gateway | GatewayRepository | Unit  | WB/ statement, decision coverage |
+| update gateway | GatewayRepository | Unit  | WB/ statement, decision coverage |
+| throwIfGatewayFound | GatewayRepository | Unit  | WB/ statement, decision coverage |
 
 
 
@@ -236,6 +267,4 @@ Total number of tests = 378
 
 ## Coverage white box
 
-![Context diagram](./images/coverage.png)
-
-Report here the screenshot of coverage values obtained with jest-- coverage
+![Context diagram](./images/Coverage.png)
