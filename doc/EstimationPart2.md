@@ -23,22 +23,28 @@ Compute two separate values of size
 ## Computation of effort 
 From timesheet.md sum all effort spent, in **ALL** activities (task1, task2, task3) at the end of the project on June 7. Exclude task4
 
+effort = 212 hours
+
 ## Computation of productivity
 
 productivity = ((LOC of production code)+ (LOC of test code)) / effort
+
+productivity = (2270 + 10677) / 212 = 61,07 LOC/hour
 
 
 ## Comparison
 
 |                                        | Estimated (end of task 1) | Actual (june 7, end of task 3)|
 | -------------------------------------------------------------------------------- | -------- |----|
-| production code size | unknown  ||
-| test code size | unknown ||
-| total size  |||
-| effort |||
-| productivity  | 10 loc / hour ||
+| production code size                    | 2000                                    | 2270         |
+| test code size                          | unknown                                 | 10677        |
+| total size                              | unknown                                 | 12947        |
+| effort                                  | 200                                     | 212          |
+| productivity                            | 10 loc / hour                           | 61,07        |
 
 
 Report, as estimate of effort, the value obtained via activity decomposition technique.
+
+235
 
 
