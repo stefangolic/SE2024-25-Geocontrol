@@ -26,14 +26,16 @@ describe("UserRepository: mocked database", () => {
   });
 
   it("create user", async () => {
-    mockFind.mockResolvedValue([]);
+    mockFind.mockResolvedValue([]); //simulo mio db non contiene utenti con lo username "john", vedi find in createUser
+                                    //cioè simulo che si restituisce [] (find che restituisce array vuoto)
 
     const savedUser = new UserDAO();
     savedUser.username = "john";
     savedUser.password = "pass123";
     savedUser.type = UserType.Admin;
 
-    mockSave.mockResolvedValue(savedUser);
+    mockSave.mockResolvedValue(savedUser); //corrisponde a save in createUser, salvo virtualmente nel mio db e ritornato l'oggetto savedUser
+                                           //This simulates a successful save operation
 
     const result = await repo.createUser("john", "pass123", UserType.Admin);
 

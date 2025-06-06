@@ -245,6 +245,23 @@ describe("SensorService Integration Tests", () => {
         sensorService.getAllSensors("NONEXISTENT_NET", "AA:BB:CC:DD:EE:FF")
       ).rejects.toThrow(NotFoundError);
     });
+
+    it("should fail when gateway validation fails in getAllSensors", async () => {
+      // Create sensors in database directly (bypassing service validation)
+      await TestDataSource.getRepository(SensorDAO).save({
+        macAddress: "11:22:33:44:55:66",
+        name: "Orphaned Sensor",
+        gateway: testGateway
+      });
+
+      // Now delete the gateway to simulate inconsistent state
+      await TestDataSource.getRepository(GatewayDAO).delete({ macAddress: "AA:BB:CC:DD:EE:FF" });
+
+      // getAllSensors should fail because gateway validation happens first
+      await expect(
+        sensorService.getAllSensors("INT_TEST_NET", "AA:BB:CC:DD:EE:FF")
+      ).rejects.toThrow(NotFoundError);
+    });
   });
 
   describe("createSensor", () => {
@@ -322,6 +339,27 @@ describe("SensorService Integration Tests", () => {
       expect(createdSensor).toBeTruthy();
       expect(createdSensor.name).toBeNull();
       expect(createdSensor.description).toBeNull();
+    });
+
+    it("should coordinate between SensorRepository and GatewayRepository", async () => {
+      // This test ensures that createSensor properly retrieves gateway info
+      const sensorDTO: SensorDTO = {
+        macAddress: "11:22:33:44:55:66",
+        name: "Coordinated Sensor"
+      };
+
+      await sensorService.createSensor("INT_TEST_NET", "AA:BB:CC:DD:EE:FF", sensorDTO);
+
+      // Verify that the sensor was created with correct gateway reference
+      const createdSensor = await TestDataSource.getRepository(SensorDAO).findOne({
+        where: { macAddress: "11:22:33:44:55:66" },
+        relations: ["gateway", "gateway.network"]
+      });
+
+      expect(createdSensor).toBeTruthy();
+      expect(createdSensor.gateway).toBeTruthy();
+      expect(createdSensor.gateway.macAddress).toBe("AA:BB:CC:DD:EE:FF");
+      expect(createdSensor.gateway.network.code).toBe("INT_TEST_NET");
     });
   });
 
@@ -518,8 +556,8 @@ describe("SensorService Integration Tests", () => {
   });
 
   describe("Cross-layer Error Propagation", () => {
-    it("should propagate repository errors without modification", async () => {
-      // Test that service layer doesn't catch and re-throw errors
+    it("should not catch or transform repository layer errors", async () => {
+      // Test that service layer propagates repository errors without modification
       const nonExistentNetworkCode = "DOES_NOT_EXIST";
       
       await expect(
@@ -533,46 +571,6 @@ describe("SensorService Integration Tests", () => {
       const sensorDTO: SensorDTO = { macAddress: "11:22:33:44:55:66" };
       await expect(
         sensorService.createSensor(nonExistentNetworkCode, "AA:BB:CC:DD:EE:FF", sensorDTO)
-      ).rejects.toThrow(NotFoundError);
-    });
-  });
-
-  describe("Service Layer Dependencies", () => {
-    it("should coordinate between SensorRepository and GatewayRepository", async () => {
-      // This test ensures that createSensor properly retrieves gateway info
-      const sensorDTO: SensorDTO = {
-        macAddress: "11:22:33:44:55:66",
-        name: "Coordinated Sensor"
-      };
-
-      await sensorService.createSensor("INT_TEST_NET", "AA:BB:CC:DD:EE:FF", sensorDTO);
-
-      // Verify that the sensor was created with correct gateway reference
-      const createdSensor = await TestDataSource.getRepository(SensorDAO).findOne({
-        where: { macAddress: "11:22:33:44:55:66" },
-        relations: ["gateway", "gateway.network"]
-      });
-
-      expect(createdSensor).toBeTruthy();
-      expect(createdSensor.gateway).toBeTruthy();
-      expect(createdSensor.gateway.macAddress).toBe("AA:BB:CC:DD:EE:FF");
-      expect(createdSensor.gateway.network.code).toBe("INT_TEST_NET");
-    });
-
-    it("should fail gracefully when gateway validation fails in getAllSensors", async () => {
-      // Create sensors in database directly (bypassing service validation)
-      await TestDataSource.getRepository(SensorDAO).save({
-        macAddress: "11:22:33:44:55:66",
-        name: "Orphaned Sensor",
-        gateway: testGateway
-      });
-
-      // Now delete the gateway to simulate inconsistent state
-      await TestDataSource.getRepository(GatewayDAO).delete({ macAddress: "AA:BB:CC:DD:EE:FF" });
-
-      // getAllSensors should fail because gateway validation happens first
-      await expect(
-        sensorService.getAllSensors("INT_TEST_NET", "AA:BB:CC:DD:EE:FF")
       ).rejects.toThrow(NotFoundError);
     });
   });

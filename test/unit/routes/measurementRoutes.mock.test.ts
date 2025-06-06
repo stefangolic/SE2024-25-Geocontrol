@@ -21,7 +21,7 @@ describe("measurementRoutes integration", () => {
     (authService.processToken as jest.Mock).mockResolvedValue(undefined);
   });
 
-  //bb eq partitioning
+  
   it("stores measurements", async () => {
     const measurements = [
       { value: 10, createdAt: new Date("2024-05-01T10:00:00Z") },
@@ -45,7 +45,7 @@ describe("measurementRoutes integration", () => {
     );
   });
 
-  //bb boundary
+  
   it("returns 401 if not authenticated", async () => {
     (authService.processToken as jest.Mock).mockImplementation(() => {
       throw new UnauthorizedError("Unauthorized: No token provided");
@@ -60,7 +60,7 @@ describe("measurementRoutes integration", () => {
     expect(res.body.message).toMatch(/Unauthorized/);
   });
 
-  //bb boundary
+  
   it("returns 403 if insufficient rights", async () => {
     (authService.processToken as jest.Mock).mockImplementation(() => {
       throw new InsufficientRightsError("Forbidden: Insufficient rights");
@@ -78,7 +78,7 @@ describe("measurementRoutes integration", () => {
 
   //////////////////////
 
-  //bb eq partitioning
+  
   it("returns measurements for a single sensor", async () => {
     const mockMeasurements = {
       sensorMacAddress: sensorMac,
@@ -115,7 +115,7 @@ describe("measurementRoutes integration", () => {
     );
   });
 
-  //bb boundary
+  
   it("returns 401 when getting measurements for a single sensor without authentication", async () => {
     (authService.processToken as jest.Mock).mockImplementation(() => {
       throw new UnauthorizedError("Unauthorized: No token provided");
@@ -131,7 +131,7 @@ describe("measurementRoutes integration", () => {
 
   /////////////////////
 
-  //bb eq partitioning
+  
   it("returns measurements for all sensors", async () => {
     const mockResults = [
       {
@@ -182,7 +182,7 @@ describe("measurementRoutes integration", () => {
     );
   });
 
-  //bb boundary
+  
   it("returns 401 when getting measurements for all sensors without authentication", async () => {
     (authService.processToken as jest.Mock).mockImplementation(() => {
       throw new UnauthorizedError("Unauthorized: No token provided");

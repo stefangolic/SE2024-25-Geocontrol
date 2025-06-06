@@ -8,6 +8,7 @@ import { UnauthorizedError } from "@models/errors/UnauthorizedError";
 import { InsufficientRightsError } from "@models/errors/InsufficientRightsError";
 import { NotFoundError } from "@models/errors/NotFoundError";
 import { ConflictError } from "@models/errors/ConflictError";
+import { InternalServerError } from "@models/errors/InternalServerError";
 
 jest.mock("@services/authService");
 jest.mock("@controllers/networkController");
@@ -91,6 +92,20 @@ describe("NetworkRoutes integration", () => {
       expect(response.status).toBe(401);
       expect(response.body.name).toBe("UnauthorizedError");
     });
+
+    it("should return all networks for admin user", async () => {
+    (authService.processToken as jest.Mock).mockResolvedValue(undefined);
+    (networkController.getAllNetworks as jest.Mock).mockRejectedValue(
+          new InternalServerError("Internal server error"));
+
+      const response = await request(app)
+        .get("/api/v1/networks")
+        .set("Authorization", adminToken);
+
+      expect(response.status).toBe(500);
+      expect(response.body.code).toBe(500);
+});
+
   });
 
   describe("POST /api/v1/networks", () => {
@@ -451,6 +466,7 @@ describe("NetworkRoutes integration", () => {
         expect(response.status).toBe(401);
         expect(response.body.name).toBe("UnauthorizedError");
       });
+
   });
 
 });

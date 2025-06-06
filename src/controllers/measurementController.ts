@@ -105,7 +105,7 @@ export async function getMeasurementsBySensor(
   };
 
   // Only include stats if there are measurements to calculate them from
-  if (measurements.length > 0) {
+  //if (measurements.length > 0) {
     result.stats = await measurementService.calculateStats(
       networkCode,
       gatewayMac,
@@ -113,7 +113,7 @@ export async function getMeasurementsBySensor(
       startDate,
       endDate
     );
-  }
+ // }
 
   // Only include measurements if there are any
   if (measurements.length > 0) {
@@ -162,7 +162,7 @@ export async function getOutliers(
   if (measurements.length === 0) {
     return {
       sensorMacAddress: sensorMac,
-      stats: undefined,
+      stats: await measurementService.calculateStats(networkCode,gatewayMac,sensorMac,startDate,endDate,true),
       measurements: undefined
     };
   }
