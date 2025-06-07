@@ -23,7 +23,7 @@ Compute two separate values of size
 ## Computation of effort 
 From timesheet.md sum all effort spent, in **ALL** activities (task1, task2, task3) at the end of the project on June 7. Exclude task4
 
-effort = 212 hours
+effort = 212 person/hour
 
 ## Computation of productivity
 
@@ -42,9 +42,10 @@ productivity = (2270 + 10677) / 212 = 61,07 LOC/hour
 | effort                                  | 200                                     | 212          |
 | productivity                            | 10 loc / hour                           | 61,07        |
 
+loc/hour result higher with respect to the initial estimation because tests were not taken into account and it ended up being a big part of the project in terms of size.
 
 Report, as estimate of effort, the value obtained via activity decomposition technique.
 
-235
+effort = 235 person/hour
 
 
