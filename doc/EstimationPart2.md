@@ -36,11 +36,11 @@ productivity = (2270 + 10677) / 212 = 61,07 LOC/hour
 
 |                                        | Estimated (end of task 1) | Actual (june 7, end of task 3)|
 | -------------------------------------------------------------------------------- | -------- |----|
-| production code size                    | 2000                                    | 2270         |
-| test code size                          | unknown                                 | 10677        |
-| total size                              | unknown                                 | 12947        |
-| effort                                  | 200                                     | 212          |
-| productivity                            | 10 loc / hour                           | 61,07        |
+| production code size (loc)             | 2000                                    | 2270         |
+| test code size (loc)                   | unknown                                 | 10677        |
+| total size (loc)                       | unknown                                 | 12947        |
+| effort (person/hour)                   | 200                                     | 212          |
+| productivity (loc/hour)                | 10                                      | 61,07        |
 
 loc/hour result higher with respect to the initial estimation because tests were not taken into account and it ended up being a big part of the project in terms of size.
 
