@@ -81,7 +81,7 @@ export class MeasurementService {
     );
 
     if (measurements.length === 0) {
-      if (allowUndefined) {
+      if (allowUndefined && !startDate && !endDate) {
         return undefined;
       }
       return {
